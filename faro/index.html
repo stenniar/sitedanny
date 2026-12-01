@@ -163,6 +163,18 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
 .resumo-plano ul { margin: 10px 0 6px; padding-left: 18px; color: var(--suave); font-size: 13.5px; }
 .resumo-plano p { margin: 6px 0 0; font-size: 12.5px; color: var(--suave); }
 .modal { overflow-y: auto; }
+.seg-l { display: inline-flex; border: 1px solid var(--ln2); border-radius: 999px; padding: 2px; background: #fff; }
+.seg-l button { border: 0; background: none; padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--suave); }
+.seg-l button.on { background: var(--petroleo); color: var(--linho); }
+.kb { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 12px; overflow-x: auto; margin-top: 12px; padding-bottom: 8px; align-items: start; }
+.kb-col { background: rgba(15,42,51,.05); border-radius: 16px; padding: 10px; min-height: 160px; }
+.kb-col.alvo { outline: 2px dashed var(--latao); outline-offset: -4px; }
+.kb-cab { display: flex; justify-content: space-between; padding: 2px 4px 10px; font-size: 13.5px; }
+.kb-cab span { color: var(--suave); }
+.kb-card { background: #fff; border: 1px solid var(--ln); border-radius: 12px; padding: 10px 11px; margin-bottom: 8px; cursor: grab; display: grid; gap: 2px; }
+.kb-card:hover { border-color: var(--latao); }
+.kb-card b { font-size: 14px; }
+.kb-card small { color: var(--suave); font-size: 12px; }
 .selo-demo { background: rgba(201,164,110,.2); color: var(--latao-cl); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 </style>
 </head>
@@ -190,7 +202,8 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
         <h1>Digite um segmento e uma cidade.<br><em>O Faro mostra quem vale a pena procurar.</em></h1>
         <p class="lead">Empresas da região, os sócios que decidem, os contatos que elas mesmas publicam e uma nota de oportunidade dizendo onde cada uma está perdendo venda.</p>
         <div class="acs">
-          <a class="bt pri" href="#planos">Ver planos</a>
+          <button class="bt pri" type="button" data-teste>Testar grátis por 7 dias</button>
+          <a class="bt fant" href="#planos">Ver planos</a>
           <a class="bt fant" href="#como-funciona">Como funciona</a>
           <a class="bt fant" href="?demo=1">Ver demonstração</a>
         </div>
@@ -241,6 +254,7 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
       <h2>Planos</h2>
       <p>Assinatura mensal pelo Mercado Pago, sem fidelidade. O acesso é liberado assim que o pagamento é aprovado, e o convite chega no seu e-mail.</p>
       <div class="planos" id="lista-planos"><p class="vazio">Carregando os planos...</p></div>
+      <div class="card" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:1050px"><div><b style="font-size:17px">Ainda em dúvida?</b><div style="color:var(--suave);font-size:14px">Teste grátis por 7 dias, sem cartão.</div></div><button class="bt pri" type="button" data-teste>Testar grátis</button></div>
       <p style="margin-top:18px;font-size:14px;color:var(--suave)">Precisa de mais consultas ou de acesso para a equipe? <a id="cta-acesso-3" href="#">Fale comigo</a>.</p>
     </div>
   </section>
@@ -322,6 +336,60 @@ function anosDesde(d) { return d ? Math.floor((Date.now() - new Date(d).getTime(
 function diasDesde(d) { return d ? Math.floor((Date.now() - new Date(d).getTime()) / 864e5) : null; }
 function linkWa(n) { n = String(n || '').replace(/\D/g, ''); if (n.length === 10 || n.length === 11) n = '55' + n; return 'https://wa.me/' + n; }
 function linkLinkedin(nome, empresa) { return 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(nome + (empresa ? ' ' + empresa : '')); }
+
+/* =====================================================================
+   DIAGNÓSTICO COMERCIAL 360°: maturidade em 4 pilares + argumento de venda + abordagem pelo perfil do decisor.
+   Feito com regras (sem IA paga): cada ponto vem de um dado público mostrado na ficha.
+   ===================================================================== */
+function diagnostico(item, det) {
+  det = det || {};
+  var rf = det.receita && !det.receita.erro ? det.receita : null, st = det.site, ig = det.instagram;
+  var tels = telefonesDe(item, det), av = +item.avaliacoes || 0, nota = +item.nota || 0;
+  var temSite = !!(item.site || (st && st.url)), temIg = !!(ig || item.instagram), diasIg = ig && ig.ultimo_post ? diasDesde(ig.ultimo_post) : null;
+  var emails = [].concat(st && st.emails || [], rf && rf.email ? [rf.email] : []);
+  var emailProprio = emails.some(function (e) { return !/@(gmail|hotmail|outlook|live|yahoo|icloud|uol|bol|terra)\./i.test(e); });
+  var anos = rf ? anosDesde(rf.abertura) : null;
+  var p = {};
+  p.presenca = { nome: 'Presença digital', n: Math.min(100, (temSite ? 40 : 0) + (temIg ? 25 : 0) + (diasIg != null && diasIg <= 30 ? 20 : 0) + ((item.facebook || (st && (st.facebook || st.linkedin))) ? 15 : 0)) };
+  p.atendimento = { nome: 'Atendimento e conversão', n: Math.min(100, (tels.some(podeWhats) ? 35 : 0) + (st && (st.whatsapps || []).length ? 25 : 0) + (emailProprio ? 20 : 0) + (tels.length ? 20 : 0)) };
+  p.reputacao = item.fonte === 'google' || av ? { nome: 'Reputação', n: Math.min(100, (nota >= 4.5 ? 50 : nota >= 4.0 ? 35 : nota ? 15 : 0) + (av >= 100 ? 50 : av >= 30 ? 35 : av >= 10 ? 20 : av ? 10 : 0)) } : null;
+  p.estrutura = rf ? { nome: 'Estrutura da empresa', n: Math.min(100, (anos >= 3 ? 30 : anos >= 1 ? 15 : 0) + (rf.mei ? 0 : 25) + ((rf.socios || []).length >= 2 ? 15 : 0) + (+rf.capital >= 50000 ? 15 : 0) + ((rf.cnaes_secundarios || []).length ? 15 : 0)) } : null;
+  var lista = ['presenca', 'atendimento', 'reputacao', 'estrutura'].filter(function (k) { return p[k]; }).map(function (k) { return p[k]; });
+  var geral = lista.length ? Math.round(lista.reduce(function (s, x) { return s + x.n; }, 0) / lista.length) : 0;
+  var nivel = geral >= 70 ? 'Estruturada' : geral >= 40 ? 'Em desenvolvimento' : 'Iniciante';
+
+  // lacunas -> argumento de venda (o que dói + o que resolver)
+  var lac = [];
+  if (!temSite) lac.push({ dor: 'não tem site, então quem procura no Google não encontra onde comparar e decidir', saida: 'uma página simples com prova social e botão de WhatsApp' });
+  if (temSite && st && st.lido && !(st.whatsapps || []).length) lac.push({ dor: 'o site não tem botão de WhatsApp, e o visitante desiste no meio do caminho', saida: 'botão de WhatsApp com mensagem pronta em todas as páginas' });
+  if (!temIg) lac.push({ dor: 'não aparece no Instagram, onde o cliente confere se a empresa é confiável', saida: 'um perfil com o básico: o que faz, provas e como comprar' });
+  if (diasIg != null && diasIg > 30) lac.push({ dor: 'o Instagram está parado há ' + diasIg + ' dias, o que passa a impressão de empresa fechada', saida: 'uma rotina leve de posts e respostas' });
+  if (nota && nota < 4.3 && av >= 10) lac.push({ dor: 'a nota no Google é ' + String(nota).replace('.', ',') + ', e isso afasta quem compara opções', saida: 'pedir avaliação a cada cliente satisfeito e responder as críticas' });
+  if (av >= 30 && !tels.some(podeWhats)) lac.push({ dor: 'tem procura (' + av + ' avaliações), mas nenhum WhatsApp público para atender rápido', saida: 'WhatsApp comercial com resposta em até 15 minutos' });
+  if (rf && rf.mei) lac.push({ dor: 'é MEI, e o dono provavelmente atende, vende e entrega sozinho', saida: 'organizar o atendimento para não perder contato no meio do dia' });
+  if (!lac.length) lac.push({ dor: 'já tem boa presença; o ganho está em converter mais de quem já chega', saida: 'medir de onde vêm os clientes e acompanhar cada contato até fechar' });
+  var principais = lac.slice(0, 2);
+  var nomeEmp = item.nome || (rf && rf.fantasia);
+  var argumento = 'Olhando a ' + nomeEmp + ' de fora: ' + principais.map(function (l) { return l.dor; }).join('; além disso, ') + '. O caminho mais rápido: ' + principais.map(function (l) { return l.saida; }).join(' e ') + '.';
+
+  // perfil do decisor -> abordagem
+  var perfil, abordagem;
+  var nSocios = rf ? (rf.socios || []).length : 0;
+  if (rf && (rf.titular || rf.mei)) { perfil = 'Dono que faz tudo (titular)'; abordagem = 'Mensagem curta e direta no WhatsApp, no fim da tarde. Fale de tempo e de vendas perdidas, não de tecnologia. Ofereça algo pronto e barato para começar.'; }
+  else if (rf && /DEMAIS/i.test(rf.porte || '')) { perfil = 'Empresa de maior porte'; abordagem = 'Procure o gerente comercial ou de marketing no LinkedIn antes de ligar. Leve números: quanto a demora no atendimento custa por mês.'; }
+  else if (nSocios >= 2) { perfil = 'Sociedade (' + nSocios + ' sócios)'; abordagem = 'Fale com o sócio-administrador e proponha uma conversa com os sócios juntos. Mostre processo e números; decisões passam por mais de uma pessoa.'; }
+  else if (nSocios === 1) { perfil = 'Sócio único'; abordagem = 'Ele decide sozinho e rápido. Mostre o ponto de melhoria e convide para 15 minutos de conversa ainda nesta semana.'; }
+  else { perfil = 'Decisor ainda não identificado'; abordagem = 'Ligue ou mande mensagem perguntando quem cuida das vendas e do atendimento. Depois, abra a conversa com o diagnóstico.'; }
+  return { pilares: lista, geral: geral, nivel: nivel, argumento: argumento, perfil: perfil, abordagem: abordagem, lacunas: lac };
+}
+function diagnosticoHtml(item, det) {
+  var d = diagnostico(item, det);
+  var cor = function (n) { return n >= 70 ? 'var(--verde)' : n >= 40 ? 'var(--latao)' : 'var(--verm)'; };
+  return '<div class="card"><div class="tit">Diagnóstico comercial 360° <span class="pill ' + (d.geral >= 70 ? 'verde' : d.geral >= 40 ? 'amar' : 'verm') + '">' + esc(d.nivel) + ' · ' + d.geral + '/100</span></div>' +
+    d.pilares.map(function (p) { return '<div style="display:grid;grid-template-columns:170px 1fr 34px;gap:10px;align-items:center;font-size:13.5px;margin:5px 0"><span>' + esc(p.nome) + '</span><i style="display:block;height:8px;border-radius:6px;background:rgba(15,42,51,.08);overflow:hidden"><b style="display:block;height:100%;width:' + p.n + '%;background:' + cor(p.n) + '"></b></i><b style="text-align:right">' + p.n + '</b></div>'; }).join('') +
+    '<div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(176,138,85,.1)"><b style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7E5F33">Argumento de venda</b><p style="margin:4px 0 0">' + esc(d.argumento) + '</p></div>' +
+    '<div style="margin-top:10px;font-size:14px"><b>Perfil do decisor:</b> ' + esc(d.perfil) + '<br><b>Abordagem:</b> ' + esc(d.abordagem) + '</div></div>';
+}
 
 /* Nota de oportunidade: quanto maior, mais a empresa tem procura e perde venda. Cada ponto tem um motivo. */
 function oportunidade(item, det) {
@@ -492,9 +560,48 @@ function cartao(i) {
 }
 
 var ETAPAS_LISTA = [['nova', 'Nova'], ['contatar', 'Contatar'], ['em_contato', 'Em contato'], ['cliente', 'Virou cliente'], ['descartada', 'Descartada']];
+var LISTA_MODO = localStorage.getItem('faro_lista_modo') || 'quadro';
+function cabecalhoLista() {
+  return '<div class="tit" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><span>Minha lista de prospecção</span>' +
+    '<span style="display:flex;gap:6px;flex-wrap:wrap">' +
+    (LISTA.length ? '<span class="seg-l"><button data-lmodo="quadro" class="' + (LISTA_MODO === 'quadro' ? 'on' : '') + '">Quadro</button><button data-lmodo="tabela" class="' + (LISTA_MODO === 'tabela' ? 'on' : '') + '">Tabela</button></span>' +
+      '<button class="bt pri sm" data-fila>💬 Conversar com a lista</button><button class="bt sm" data-csv>Baixar planilha (CSV)</button>' : '') +
+    '<button class="bt sm" data-mensagens>Mensagens</button></span></div>';
+}
+/* Pipeline visual: arraste a empresa entre as etapas */
+function desenharQuadro() {
+  $('#area').innerHTML = '<div class="card">' + cabecalhoLista() + '</div>' +
+    '<div class="kb">' + ETAPAS_LISTA.map(function (e) {
+      var ls = LISTA.filter(function (l) { return l.etapa === e[0]; });
+      return '<div class="kb-col" data-kbcol="' + e[0] + '"><div class="kb-cab"><b>' + e[1] + '</b><span>' + ls.length + '</span></div>' +
+        ls.map(function (l) {
+          var it = l.dados.item || {}, det = l.dados.det, dg = diagnostico(it, det), conv = (l.dados.conversas || []).slice(-1)[0];
+          var wa = telefonesDe(it, det).some(podeWhats);
+          return '<div class="kb-card" draggable="true" data-kbid="' + l.id + '" data-labrir="' + l.id + '"><b>' + esc(it.nome) + '</b>' +
+            '<small>' + esc([it.categoria, (it.endereco || '').split(',').slice(-3, -2).join('').trim()].filter(Boolean).join(' · ')) + '</small>' +
+            '<div class="pills"><span class="pill ' + (dg.geral >= 70 ? 'verde' : dg.geral >= 40 ? 'amar' : 'verm') + '">' + esc(dg.nivel) + '</span>' + (wa ? '<span class="pill verde">WhatsApp</span>' : '') +
+            (conv ? '<span class="pill">💬 ' + fmtData(conv.em) + '</span>' : '') + '</div>' + (l.anotacao ? '<small style="margin-top:6px">📝 ' + esc(l.anotacao) + '</small>' : '') + '</div>';
+        }).join('') + '</div>';
+    }).join('') + '</div>';
+  var arr = null;
+  document.querySelectorAll('[data-kbid]').forEach(function (c) {
+    c.addEventListener('dragstart', function () { arr = c.dataset.kbid; c.style.opacity = '.45'; });
+    c.addEventListener('dragend', function () { c.style.opacity = ''; });
+  });
+  document.querySelectorAll('[data-kbcol]').forEach(function (col) {
+    col.addEventListener('dragover', function (ev) { ev.preventDefault(); col.classList.add('alvo'); });
+    col.addEventListener('dragleave', function () { col.classList.remove('alvo'); });
+    col.addEventListener('drop', function (ev) {
+      ev.preventDefault(); col.classList.remove('alvo');
+      var l = LISTA.find(function (x) { return String(x.id) === String(arr); });
+      if (!l || l.etapa === col.dataset.kbcol) return;
+      listaStore.editar(l, { etapa: col.dataset.kbcol }).then(function () { toast('Movida para ' + col.querySelector('b').textContent); desenharQuadro(); }).catch(function (e) { toast(e.message); });
+    });
+  });
+}
 function desenharLista() {
-  $('#area').innerHTML = '<div class="card"><div class="tit" style="justify-content:space-between"><span>Minha lista de prospecção</span>' +
-    '<span style="display:flex;gap:6px;flex-wrap:wrap">' + (LISTA.length ? '<button class="bt pri sm" data-fila>💬 Conversar com a lista</button><button class="bt sm" data-csv>Baixar planilha (CSV)</button>' : '') + '<button class="bt sm" data-mensagens>Mensagens</button></span></div>' +
+  if (LISTA_MODO === 'quadro' && LISTA.length) return desenharQuadro();
+  $('#area').innerHTML = '<div class="card">' + cabecalhoLista() +
     (LISTA.length ? '<div class="rolar"><table class="tab"><thead><tr><th>Empresa</th><th>Oport.</th><th>Contato</th><th>Etapa</th><th>Anotação</th><th></th></tr></thead><tbody>' +
       LISTA.map(function (l) {
         var d = l.dados || {}, i = d.item || {}, det = d.det || null, op = oportunidade(i, det);
@@ -534,6 +641,7 @@ function abrir(item) {
       '<div class="card"><div class="tit">Nota de oportunidade <span class="pill ' + (op.nivel === 'alta' ? 'verde' : op.nivel === 'media' ? 'amar' : '') + '">' + op.n + ' de 100</span></div>' +
         (op.motivos.length ? '<ul class="motivos">' + op.motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '<p class="vazio" style="padding:0">Nenhum sinal forte de oportunidade ainda.</p>') +
         (det ? '' : '<p class="vazio" style="padding:6px 0 0">A nota completa aparece depois da consulta.</p>') + '</div>' +
+      (det ? diagnosticoHtml(item, det) : '') +
       corpo + '</div></aside>';
 }
 function linha(k, v) { return v || v === 0 ? '<div><span>' + esc(k) + '</span><span>' + v + '</span></div>' : ''; }
@@ -638,6 +746,7 @@ function telefonesDe(item, det) {
 function podeWhats(t) { return t.wa || t.celular; }
 var ROTEIROS_PADRAO = [
   { t: 'Primeiro contato', x: '{saudacao} Aqui é {meu_nome}. Encontrei a {empresa} e gostei do trabalho de vocês. Posso te mandar uma ideia rápida para atrair mais clientes? Se preferir não receber mensagens, é só me avisar.' },
+  { t: 'Com o diagnóstico', x: '{saudacao} Aqui é {meu_nome}. Fiz uma análise rápida da {empresa} na internet e notei que {lacuna}. Dá para resolver com {solucao}. Posso te mostrar em 10 minutos como fazer?' },
   { t: 'Com o ponto de melhoria', x: '{saudacao} Aqui é {meu_nome}. Olhando a {empresa} na internet, notei um ponto que costuma custar vendas: {motivo}. Se fizer sentido, te explico em 10 minutos como ajustar. Pode ser?' },
   { t: 'Retomada', x: '{saudacao} Passando para saber se você viu minha mensagem sobre a {empresa}. Se não for o momento, sem problema, é só me avisar.' }
 ];
@@ -652,7 +761,9 @@ function contatoDe(det) {
 function montarMensagem(modelo, item, det) {
   var c = contatoDe(det), op = oportunidade(item, det);
   var motivo = op.motivos[0] ? op.motivos[0].replace(/:.*$/, '').toLowerCase() : 'organizar o atendimento para não perder clientes';
+  var dg = diagnostico(item, det), l0 = dg.lacunas[0];
   return modelo.replace(/\{saudacao\}/g, c ? 'Olá, ' + c + '!' : 'Olá!').replace(/\{empresa\}/g, item.nome || 'sua empresa')
+    .replace(/\{lacuna\}/g, l0 ? l0.dor : '').replace(/\{solucao\}/g, l0 ? l0.saida : '').replace(/\{argumento\}/g, dg.argumento)
     .replace(/\{meu_nome\}/g, meuNome() || '(seu nome)').replace(/\{motivo\}/g, motivo).replace(/\{contato\}/g, c);
 }
 function cartaoWhatsapp(item, det, tels) {
@@ -701,7 +812,7 @@ function modalMensagens() {
   $('#camada').innerHTML = '<div class="modal"><form class="card" id="form-rot" style="width:min(620px,100%)"><h2 style="font-size:24px">Mensagens do WhatsApp</h2>' +
     '<div class="campo"><label>Seu nome (assina as mensagens)</label><input name="meu_nome" value="' + esc(meuNome()) + '" placeholder="Ex.: Danny Araújo, da Danny Araújo Consultoria"></div>' +
     rs.map(function (r, i) { return '<div class="campo"><label>Mensagem ' + (i + 1) + '</label><input name="t' + i + '" value="' + esc(r.t) + '"><textarea name="x' + i + '" rows="3" style="margin-top:4px">' + esc(r.x) + '</textarea></div>'; }).join('') +
-    '<p style="margin:0;font-size:12.5px;color:var(--suave)">Use {saudacao} (Olá, Ana!), {empresa}, {meu_nome}, {motivo} (o ponto de melhoria da nota) e {contato} (primeiro nome do sócio).</p>' +
+    '<p style="margin:0;font-size:12.5px;color:var(--suave)">Use {saudacao} (Olá, Ana!), {empresa}, {meu_nome}, {contato} (primeiro nome do sócio), {lacuna} e {solucao} (do diagnóstico), {argumento} (o argumento completo) e {motivo} (o ponto da nota).</p>' +
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt esc" type="submit">Salvar</button><button class="bt" type="button" data-rot-padrao>Voltar ao padrão</button><button class="bt" type="button" data-fechar>Cancelar</button></div></form></div>';
 }
 
@@ -789,6 +900,7 @@ document.addEventListener('click', function (ev) {
     registrarConversa(it0, DET[it0.id], num, rot).then(function () { toast('Conversa registrada na sua lista'); desenhar(); }).catch(function (e) { toast(e.message || 'Não consegui registrar'); });
     return;
   }
+  if ((el = t.closest('[data-lmodo]'))) { LISTA_MODO = el.dataset.lmodo; localStorage.setItem('faro_lista_modo', LISTA_MODO); desenhar(); return; }
   if ((el = t.closest('[data-cnpj-escolher]'))) { escolherCnpj(el.dataset.cnpjEscolher); return; }
   if (t.closest('[data-fila]')) { filaMontar(); if (!FILA.length) { toast('Nenhuma empresa "Nova" ou "Contatar" com WhatsApp na lista'); return; } filaDesenhar(); return; }
   if (t.closest('[data-fila-abrir]')) {
@@ -861,8 +973,9 @@ $('#bt-link').addEventListener('click', function () {
 /* ---------- planos e assinatura (Mercado Pago) ---------- */
 var PLANOS = [];
 var PLANOS_EXEMPLO = [
-  { codigo: 'essencial', nome: 'Essencial', valor: 97, buscas_mes: 300, descricao: 'Para quem prospecta toda semana', destaque: false },
-  { codigo: 'profissional', nome: 'Profissional', valor: 197, buscas_mes: 1000, descricao: 'Para equipes e agências', destaque: true }
+  { codigo: 'start', nome: 'Start', valor: 147, buscas_mes: 200, descricao: 'Para autônomos, consultores e agências começando', destaque: false },
+  { codigo: 'pro', nome: 'Pro', valor: 247, buscas_mes: 800, descricao: 'Para pequenas empresas e times comerciais enxutos', destaque: true },
+  { codigo: 'agencia', nome: 'Agência', valor: 497, buscas_mes: 2500, descricao: 'Para agências e times com mais volume', destaque: false }
 ];
 function carregarPlanos() {
   var mostrar = function (l) { PLANOS = l; desenharPlanos(); };
@@ -874,7 +987,7 @@ function desenharPlanos() {
     return '<div class="card plano' + (p.destaque ? ' dest' : '') + '">' + (p.destaque ? '<span class="fita">Mais escolhido</span>' : '') +
       '<h3>' + esc(p.nome) + '</h3><div class="preco">R$ ' + Number(p.valor).toLocaleString('pt-BR') + ' <small>/mês</small></div>' +
       (p.descricao ? '<p style="margin:0;color:var(--suave)">' + esc(p.descricao) + '</p>' : '') +
-      '<ul><li>' + Number(p.buscas_mes).toLocaleString('pt-BR') + ' consultas por mês (buscas repetidas não contam)</li><li>Sócios, contatos públicos e Instagram</li><li>Nota de oportunidade e lista com planilha</li><li>Cancele quando quiser</li></ul>' +
+      '<ul>' + (p.recursos ? String(p.recursos).split('\n').filter(Boolean) : [Number(p.buscas_mes).toLocaleString('pt-BR') + ' consultas por mês', 'Diagnóstico comercial 360° de cada empresa', 'Sócios, contatos públicos e redes', 'WhatsApp com mensagem pronta e pipeline']).concat(['Cancele quando quiser']).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
       '<button class="bt ' + (p.destaque ? 'pri' : 'esc') + '" data-assinar="' + esc(p.codigo) + '">Assinar o ' + esc(p.nome) + '</button></div>';
   }).join('');
 }
@@ -904,7 +1017,30 @@ function modalAssinar(codigo) {
     }).catch(function (e) { $('#a-erro').textContent = /fetch|network/i.test(e.message) ? 'Não consegui falar com o pagamento. Verifique a internet e tente de novo.' : e.message; $('#bt-assinar').disabled = false; $('#bt-assinar').textContent = 'Ir para o pagamento'; });
   });
 }
-document.addEventListener('click', function (ev) { var el = ev.target.closest('[data-assinar]'); if (el) modalAssinar(el.dataset.assinar); });
+document.addEventListener('click', function (ev) { var el = ev.target.closest('[data-assinar]'); if (el) modalAssinar(el.dataset.assinar); if (ev.target.closest('[data-teste]')) modalTeste(); });
+
+/* Teste grátis: 7 dias, uma vez por e-mail. O convite de acesso chega por e-mail. */
+function modalTeste() {
+  $('#camada').innerHTML = '<div class="modal"><form class="card" id="form-teste"><h2 style="font-size:24px">Teste o Faro grátis por 7 dias</h2>' +
+    '<p style="margin:0;color:var(--suave);font-size:14px">Sem cartão. Você recebe um convite por e-mail e já pode buscar empresas, ver os sócios e o diagnóstico 360°. Ao fim do teste, escolha um plano se quiser continuar.</p>' +
+    '<div class="campo"><label>Seu nome</label><input name="nome" autocomplete="name"></div>' +
+    '<div class="campo"><label>E-mail *</label><input name="email" type="email" required autocomplete="email"></div>' +
+    '<p class="erro" id="t-erro"></p><p class="ok" id="t-ok"></p>' +
+    '<div style="display:flex;gap:8px"><button class="bt pri" type="submit" id="bt-teste">Começar o teste</button><button class="bt" type="button" data-fechar>Cancelar</button></div></form></div>';
+  $('#form-teste').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = new FormData(ev.target), b = $('#bt-teste');
+    b.disabled = true; $('#t-erro').textContent = ''; $('#t-ok').textContent = '';
+    fetch(CONFIG.supabaseUrl + '/functions/v1/faro-pagamento', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + CONFIG.supabaseAnonKey },
+      body: JSON.stringify({ acao: 'teste', email: String(f.get('email')).trim(), nome: String(f.get('nome')).trim() })
+    }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (d) {
+      if (!d.ok) throw new Error(d.erro || 'Não consegui liberar o teste agora.');
+      $('#t-ok').textContent = 'Pronto! Seu teste vale ' + d.dias + ' dias, com ' + d.consultas + ' consultas. Abra o seu e-mail e clique no convite para entrar.';
+      b.textContent = 'Teste liberado ✓';
+    }).catch(function (e) { $('#t-erro').textContent = /fetch|network/i.test(e.message) ? 'Não consegui conectar. Verifique a internet.' : e.message; b.disabled = false; });
+  });
+}
 
 function entrar() {
   chamar({ acao: 'conta' }).then(function () { telaApp(); }).catch(function (e) { if (e.message !== 'sem acesso') { toast(e.message); telaFora(); } });

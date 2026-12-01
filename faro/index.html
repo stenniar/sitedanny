@@ -155,6 +155,12 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
 .aviso-pago { background: rgba(46,125,91,.16); border: 1px solid rgba(46,125,91,.5); color: var(--linho); border-radius: 14px; padding: 12px 16px; margin-bottom: 22px; font-size: 15px; }
 .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(9,23,30,.55); padding: 16px; }
 .modal .card { width: min(440px, 100%); display: grid; gap: 12px; }
+.resumo-plano { background: #fff; border: 1px solid var(--ln); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.resumo-plano .rp-linha { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--ln); }
+.resumo-plano .rp-linha span { color: var(--suave); }
+.resumo-plano ul { margin: 10px 0 6px; padding-left: 18px; color: var(--suave); font-size: 13.5px; }
+.resumo-plano p { margin: 6px 0 0; font-size: 12.5px; color: var(--suave); }
+.modal { overflow-y: auto; }
 .selo-demo { background: rgba(201,164,110,.2); color: var(--latao-cl); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 </style>
 </head>
@@ -687,7 +693,12 @@ function desenharPlanos() {
 function modalAssinar(codigo) {
   var p = PLANOS.find(function (x) { return x.codigo === codigo; }); if (!p) return;
   $('#camada').innerHTML = '<div class="modal"><form class="card" id="form-assinar"><h2 style="font-size:24px">Assinar o Faro ' + esc(p.nome) + '</h2>' +
-    '<p style="margin:0;color:var(--suave);font-size:14px">R$ ' + Number(p.valor).toLocaleString('pt-BR') + ' por mês pelo Mercado Pago. O acesso é liberado para o e-mail abaixo assim que o pagamento for aprovado.</p>' +
+    '<div class="resumo-plano"><div class="rp-linha"><span>Plano</span><b>Faro ' + esc(p.nome) + '</b></div>' +
+      '<div class="rp-linha"><span>Valor</span><b>R$ ' + Number(p.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + ' por mês</b></div>' +
+      '<div class="rp-linha"><span>Consultas</span><b>' + Number(p.buscas_mes).toLocaleString('pt-BR') + ' por mês</b></div>' +
+      '<div class="rp-linha"><span>Cobrança</span><b>Cartão de crédito, todo mês</b></div>' +
+      '<ul><li>Empresas por segmento, nome ou CNPJ, com nota de oportunidade</li><li>Sócios da Receita, contatos públicos e Instagram comercial</li><li>Lista de prospecção com etapas e planilha</li><li>Buscas repetidas não gastam consultas</li></ul>' +
+      '<p>Sem fidelidade: cancele quando quiser no Mercado Pago, e o acesso vale até o fim do mês pago. O acesso é liberado para o e-mail abaixo assim que o pagamento for aprovado.</p></div>' +
     '<div class="campo"><label>Seu nome</label><input name="nome" autocomplete="name"></div>' +
     '<div class="campo"><label>E-mail de acesso ao Faro *</label><input name="email" type="email" required autocomplete="email"></div>' +
     '<p class="erro" id="a-erro"></p><div style="display:flex;gap:8px"><button class="bt pri" type="submit" id="bt-assinar">Ir para o pagamento</button><button class="bt" type="button" data-fechar>Cancelar</button></div>' +

@@ -297,13 +297,13 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
       </div>
       <form class="busca" id="form-busca">
         <input id="b-termo" placeholder="Ex.: clínica odontológica, imobiliária, academia" autocomplete="off" required>
-        <input id="b-local" placeholder="Cidade ou bairro. Ex.: Natal RN, Ponta Negra" autocomplete="off" value="Natal, RN">
+        <input id="b-local" placeholder="Cidade ou bairro. Ex.: Natal RN, João Pessoa PB, Recife PE" autocomplete="off" value="Natal, RN">
         <button class="bt pri" type="submit">Buscar</button>
       </form>
       <div class="sugestoes" id="sugestoes">Experimente:
         <button data-sug="Clínica odontológica|Natal, RN">clínicas odontológicas em Natal</button>
-        <button data-sug="Imobiliária|Ponta Negra, Natal">imobiliárias em Ponta Negra</button>
-        <button data-sug="Academia|Parnamirim, RN">academias em Parnamirim</button>
+        <button data-sug="Imobiliária|João Pessoa, PB">imobiliárias em João Pessoa</button>
+        <button data-sug="Academia|Recife, PE">academias em Recife</button>
       </div>
       <div class="lentes" id="lentes" title="O diagnóstico e as mensagens passam a focar no que você vende">Lente do diagnóstico:
         <button data-lente="geral">Visão geral</button>
@@ -599,7 +599,7 @@ function cartao(i) {
   var temWa = telefonesDe(i, det).some(podeWhats);
   // nome do Google sem a propaganda ("Clínica X | Implante sem dor | ..."); o nome completo fica no título ao passar o mouse
   var nomeCurto = String(i.nome || '').split(/\s*[|•]\s*|\s+[-–—]\s+/)[0] || i.nome;
-  var end = String(i.endereco || '').replace(/,?\s*\d{5}-?\d{3}\s*$/, '').replace(/\s*-\s*RN\s*$/i, '');
+  var end = String(i.endereco || '').replace(/,?\s*\d{5}-?\d{3}\s*$/, '').replace(/\s*-\s*[A-Z]{2}\s*$/, '');
   return '<div class="emp"><div class="nota-op ' + op.nivel + '" title="Nota de oportunidade: ' + esc(op.motivos.join(' · ') || 'sem sinais fortes') + '"><b>' + op.n + '</b><small>oportun.</small></div>' +
     '<div><h3 title="' + esc(i.nome) + '">' + esc(nomeCurto) + '</h3>' +
     (rf ? '<div class="razao">' + esc(rf.razao) + ' <span>· ' + esc(fmtCnpj(rf.cnpj)) + (rf.titular ? ' · titular ' + esc(rf.titular) : (rf.socios || []).length ? ' · ' + rf.socios.length + ' sócio(s)' : '') + '</span></div>' : '') +

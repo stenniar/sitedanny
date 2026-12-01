@@ -714,7 +714,7 @@ function entrar() {
 (function iniciar() {
   var cta = 'https://wa.me/' + CONFIG.whatsappVendas + '?text=' + encodeURIComponent(CONFIG.textoAcesso);
   $('#cta-acesso-2').href = cta; $('#cta-acesso-3').href = cta;
-  if (/[?&]assinatura=ok/.test(location.search)) $('#aviso-pago').classList.remove('hidden');
+  if (/[?&](assinatura=ok|preapproval_id=)/.test(location.search)) $('#aviso-pago').classList.remove('hidden');
   if (DEMO) { CONTA = { email: 'demonstracao@faro', plano: 'demonstração', limite: 300, usadas: 12, valido_ate: null }; telaApp(); return; }
   try { if (window.supabase) sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey); } catch (e) { sb = null; }
   carregarPlanos();

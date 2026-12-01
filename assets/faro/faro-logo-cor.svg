@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 6 98 44" width="196" height="88" role="img" aria-label="Faro">
+  <title>Faro</title>
+  <!-- "far" desenhado em traço geométrico (sem depender de fonte) + o símbolo no lugar do "o" -->
+  <g fill="none" stroke="#0F2A33" stroke-width="4.5">
+    <path d="M8 46 V20 A8 8 0 0 1 16 12 H20"/>
+    <path d="M2.5 26.25 H17"/>
+    <circle cx="33" cy="35" r="8.75"/>
+    <path d="M41.75 24 V46"/>
+    <path d="M52 24 V46"/>
+    <path d="M52 35 A8.75 8.75 0 0 1 60.75 26.25 H63"/>
+  </g>
+  <path d="M78 35 L85.45 22.1 A14.9 14.9 0 0 1 92.39 31.14 Z" fill="#B08A55"/>
+  <circle cx="78" cy="35" r="8.75" fill="none" stroke="#0F2A33" stroke-width="4.5"/>
+  <circle cx="78" cy="35" r="2.3" fill="#0F2A33"/>
+</svg>

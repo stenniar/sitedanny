@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Faro">
+  <title>Faro</title>
+  <!-- facho de luz: sai do centro e passa da borda (farol + radar) -->
+  <path d="M26 38 L43 8.56 A34 34 0 0 1 58.84 29.2 Z" fill="#B08A55"/>
+  <circle cx="26" cy="38" r="20" fill="none" stroke="#0F2A33" stroke-width="6"/>
+  <circle cx="26" cy="38" r="5" fill="#0F2A33"/>
+</svg>

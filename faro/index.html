@@ -144,6 +144,17 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
 .tab td { padding: 9px 8px; border-bottom: 1px solid var(--ln); vertical-align: middle; }
 .tab select, .tab input { border: 1px solid var(--ln2); border-radius: 8px; padding: 5px 7px; background: #fff; font-size: 13px; width: 100%; }
 .rolar { overflow-x: auto; }
+.planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); gap: 16px; }
+.plano { display: grid; gap: 10px; align-content: start; position: relative; }
+.plano.dest { border: 2px solid var(--latao); }
+.plano .fita { position: absolute; top: -12px; left: 20px; background: var(--latao); color: var(--petroleo-2); font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+.plano h3 { font-size: 24px; }
+.plano .preco { font-family: var(--serif); font-size: 40px; font-weight: 300; line-height: 1; }
+.plano .preco small { font-size: 15px; color: var(--suave); }
+.plano ul { margin: 0; padding-left: 18px; color: var(--suave); font-size: 14px; }
+.aviso-pago { background: rgba(46,125,91,.16); border: 1px solid rgba(46,125,91,.5); color: var(--linho); border-radius: 14px; padding: 12px 16px; margin-bottom: 22px; font-size: 15px; }
+.modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(9,23,30,.55); padding: 16px; }
+.modal .card { width: min(440px, 100%); display: grid; gap: 12px; }
 .selo-demo { background: rgba(201,164,110,.2); color: var(--latao-cl); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 </style>
 </head>
@@ -166,11 +177,12 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
   <section class="hero">
     <div class="larg">
       <div>
+        <div class="aviso-pago hidden" id="aviso-pago"><b>Pagamento enviado ao Mercado Pago.</b> Assim que ele aprovar, chega no seu e-mail o convite de acesso ao Faro. No cartão costuma levar poucos minutos.</div>
         <span class="selo">Inteligência de prospecção · por Danny Araújo</span>
         <h1>Digite um segmento e uma cidade.<br><em>O Faro mostra quem vale a pena procurar.</em></h1>
         <p class="lead">Empresas da região, os sócios que decidem, os contatos que elas mesmas publicam e uma nota de oportunidade dizendo onde cada uma está perdendo venda.</p>
         <div class="acs">
-          <a class="bt pri" id="cta-acesso" href="#">Quero acesso</a>
+          <a class="bt pri" href="#planos">Ver planos</a>
           <a class="bt fant" href="#como-funciona">Como funciona</a>
           <a class="bt fant" href="?demo=1">Ver demonstração</a>
         </div>
@@ -214,6 +226,14 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
         <li>Sua lista de prospecção, com etapas, anotações e planilha</li>
       </ul>
       <p class="nota-lgpd" style="margin-top:26px">O Faro mostra apenas dados de empresas e informações públicas. Use para contato comercial, apresente-se com clareza e respeite quem pedir para não ser contatado (LGPD).</p>
+    </div>
+  </section>
+  <section class="secao" id="planos">
+    <div class="larg">
+      <h2>Planos</h2>
+      <p>Assinatura mensal pelo Mercado Pago, sem fidelidade. O acesso é liberado assim que o pagamento é aprovado, e o convite chega no seu e-mail.</p>
+      <div class="planos" id="lista-planos"><p class="vazio">Carregando os planos...</p></div>
+      <p style="margin-top:18px;font-size:14px;color:var(--suave)">Precisa de mais consultas ou de acesso para a equipe? <a id="cta-acesso-3" href="#">Fale comigo</a>.</p>
     </div>
   </section>
   <footer class="rod"><div class="larg">© Danny Araújo · <a href="/politica-de-privacidade/">Política de privacidade</a></div></footer>
@@ -644,15 +664,60 @@ $('#bt-link').addEventListener('click', function () {
     else $('#l-ok').textContent = 'Pronto! Abra o seu e-mail e clique no link de acesso.';
   });
 });
+/* ---------- planos e assinatura (Mercado Pago) ---------- */
+var PLANOS = [];
+var PLANOS_EXEMPLO = [
+  { codigo: 'essencial', nome: 'Essencial', valor: 97, buscas_mes: 300, descricao: 'Para quem prospecta toda semana', destaque: false },
+  { codigo: 'profissional', nome: 'Profissional', valor: 197, buscas_mes: 1000, descricao: 'Para equipes e agências', destaque: true }
+];
+function carregarPlanos() {
+  var mostrar = function (l) { PLANOS = l; desenharPlanos(); };
+  if (!sb) { mostrar(PLANOS_EXEMPLO); return; }
+  sb.from('faro_planos').select('*').order('ordem').then(function (r) { mostrar(!r.error && r.data && r.data.length ? r.data : PLANOS_EXEMPLO); });
+}
+function desenharPlanos() {
+  $('#lista-planos').innerHTML = PLANOS.map(function (p) {
+    return '<div class="card plano' + (p.destaque ? ' dest' : '') + '">' + (p.destaque ? '<span class="fita">Mais escolhido</span>' : '') +
+      '<h3>' + esc(p.nome) + '</h3><div class="preco">R$ ' + Number(p.valor).toLocaleString('pt-BR') + ' <small>/mês</small></div>' +
+      (p.descricao ? '<p style="margin:0;color:var(--suave)">' + esc(p.descricao) + '</p>' : '') +
+      '<ul><li>' + Number(p.buscas_mes).toLocaleString('pt-BR') + ' consultas por mês (buscas repetidas não contam)</li><li>Sócios, contatos públicos e Instagram</li><li>Nota de oportunidade e lista com planilha</li><li>Cancele quando quiser</li></ul>' +
+      '<button class="bt ' + (p.destaque ? 'pri' : 'esc') + '" data-assinar="' + esc(p.codigo) + '">Assinar o ' + esc(p.nome) + '</button></div>';
+  }).join('');
+}
+function modalAssinar(codigo) {
+  var p = PLANOS.find(function (x) { return x.codigo === codigo; }); if (!p) return;
+  $('#camada').innerHTML = '<div class="modal"><form class="card" id="form-assinar"><h2 style="font-size:24px">Assinar o Faro ' + esc(p.nome) + '</h2>' +
+    '<p style="margin:0;color:var(--suave);font-size:14px">R$ ' + Number(p.valor).toLocaleString('pt-BR') + ' por mês pelo Mercado Pago. O acesso é liberado para o e-mail abaixo assim que o pagamento for aprovado.</p>' +
+    '<div class="campo"><label>Seu nome</label><input name="nome" autocomplete="name"></div>' +
+    '<div class="campo"><label>E-mail de acesso ao Faro *</label><input name="email" type="email" required autocomplete="email"></div>' +
+    '<p class="erro" id="a-erro"></p><div style="display:flex;gap:8px"><button class="bt pri" type="submit" id="bt-assinar">Ir para o pagamento</button><button class="bt" type="button" data-fechar>Cancelar</button></div>' +
+    '<p style="margin:0;font-size:12px;color:var(--suave)">Ao assinar, você concorda em usar o Faro para contato comercial, respeitando a LGPD.</p></form></div>';
+  $('#form-assinar').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = new FormData(ev.target);
+    $('#bt-assinar').disabled = true; $('#bt-assinar').textContent = 'Abrindo o Mercado Pago...'; $('#a-erro').textContent = '';
+    fetch(CONFIG.supabaseUrl + '/functions/v1/faro-pagamento', {
+      method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + CONFIG.supabaseAnonKey },
+      body: JSON.stringify({ acao: 'assinar', plano: codigo, email: String(f.get('email')).trim(), nome: String(f.get('nome')).trim() })
+    }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (d) {
+      if (d.link && /^https:\/\/[a-z0-9.-]*mercadopago\.com/i.test(d.link)) { location.href = d.link; return; }
+      throw new Error(d.erro || 'Não consegui abrir o pagamento agora.');
+    }).catch(function (e) { $('#a-erro').textContent = /fetch|network/i.test(e.message) ? 'Não consegui falar com o pagamento. Verifique a internet e tente de novo.' : e.message; $('#bt-assinar').disabled = false; $('#bt-assinar').textContent = 'Ir para o pagamento'; });
+  });
+}
+document.addEventListener('click', function (ev) { var el = ev.target.closest('[data-assinar]'); if (el) modalAssinar(el.dataset.assinar); });
+
 function entrar() {
   chamar({ acao: 'conta' }).then(function () { telaApp(); }).catch(function (e) { if (e.message !== 'sem acesso') { toast(e.message); telaFora(); } });
 }
 
 (function iniciar() {
   var cta = 'https://wa.me/' + CONFIG.whatsappVendas + '?text=' + encodeURIComponent(CONFIG.textoAcesso);
-  $('#cta-acesso').href = cta; $('#cta-acesso-2').href = cta;
+  $('#cta-acesso-2').href = cta; $('#cta-acesso-3').href = cta;
+  if (/[?&]assinatura=ok/.test(location.search)) $('#aviso-pago').classList.remove('hidden');
   if (DEMO) { CONTA = { email: 'demonstracao@faro', plano: 'demonstração', limite: 300, usadas: 12, valido_ate: null }; telaApp(); return; }
   try { if (window.supabase) sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey); } catch (e) { sb = null; }
+  carregarPlanos();
   if (!sb) { telaFora(); return; }
   sb.auth.getSession().then(function (r) { SESSAO = r.data && r.data.session; if (SESSAO) entrar(); else telaFora(); });
   sb.auth.onAuthStateChange(function (evento, s) { if (evento === 'SIGNED_IN' && s && !SESSAO) { SESSAO = s; entrar(); } });

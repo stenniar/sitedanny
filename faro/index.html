@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faro · Empresas, sócios e oportunidades na sua região | Danny Araújo</title>
+<meta name="description" content="Digite um segmento e uma cidade: o Faro encontra as empresas, os sócios, os contatos públicos e mostra onde cada uma está perdendo venda.">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Inter:wght@400;500;600;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --petroleo: #0F2A33; --petroleo-2: #0B1E24; --petroleo-3: #21414A; --linho: #F2EEE6; --branco: #FAF7F2; --grafite: #3B4A4F;
+  --latao: #B08A55; --latao-cl: #C9A46E; --texto: #0F2A33; --suave: rgba(15,42,51,.72); --ln: rgba(15,42,51,.12); --ln2: rgba(15,42,51,.22);
+  --verde: #2E7D5B; --verm: #B3412E; --amar: #A8701C; --acento: #8C6A3A;
+  --serif: 'Jost', 'Century Gothic', system-ui, sans-serif; --sans: 'Inter', system-ui, sans-serif; --r: 18px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--sans); background: var(--linho); color: var(--texto); font-size: 15px; line-height: 1.5; }
+a { color: var(--acento); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; margin: 0; }
+.larg { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* topo */
+.topo { background: var(--petroleo-2); color: var(--linho); position: sticky; top: 0; z-index: 30; }
+.topo .larg { display: flex; align-items: center; gap: 16px; height: 64px; }
+.topo img { height: 26px; display: block; }
+.marca-faro { font-family: var(--serif); font-size: 22px; letter-spacing: .04em; display: flex; align-items: center; gap: 10px; color: var(--linho); text-decoration: none; }
+.marca-faro .div { width: 1px; height: 22px; background: rgba(242,238,230,.25); }
+.marca-faro b { font-weight: 500; }
+.marca-faro b i { font-style: normal; color: var(--latao-cl); }
+.topo .dir { margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.topo .dir a { color: rgba(242,238,230,.8); text-decoration: none; }
+
+.bt { border: 1px solid var(--ln2); background: #fff; border-radius: 999px; padding: 9px 16px; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--texto); white-space: nowrap; }
+.bt:hover { border-color: var(--acento); }
+.bt.pri { background: var(--latao); border-color: var(--latao); color: var(--petroleo-2); }
+.bt.esc { background: var(--petroleo); border-color: var(--petroleo); color: var(--linho); }
+.bt.fant { background: transparent; border-color: rgba(242,238,230,.3); color: var(--linho); }
+.bt.sm { padding: 6px 11px; font-size: 13px; }
+.bt[disabled] { opacity: .5; cursor: default; }
+
+/* apresentação */
+.hero { background: radial-gradient(900px 560px at 78% 10%, rgba(33,65,74,.7), transparent 60%), var(--petroleo); color: var(--linho); padding: 72px 0 84px; }
+.hero .larg { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+@media (max-width: 900px) { .hero .larg { grid-template-columns: 1fr; } }
+.selo { display: inline-block; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--latao-cl); margin-bottom: 14px; }
+.hero h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.08; font-weight: 300; }
+.hero h1 em { font-style: normal; color: var(--latao-cl); }
+.hero p.lead { font-size: 18px; color: rgba(242,238,230,.82); margin: 18px 0 26px; max-width: 560px; }
+.hero .acs { display: flex; gap: 10px; flex-wrap: wrap; }
+.card { background: var(--branco); border: 1px solid var(--ln); border-radius: var(--r); padding: 20px; }
+.login-card { color: var(--texto); display: grid; gap: 12px; }
+.login-card h2 { font-size: 24px; }
+.campo { display: grid; gap: 5px; }
+.campo label { font-size: 12px; font-weight: 700; color: var(--suave); text-transform: uppercase; letter-spacing: .06em; }
+.campo input, .campo select, .campo textarea { width: 100%; border: 1px solid var(--ln2); border-radius: 12px; padding: 11px 13px; background: #fff; }
+.erro { color: var(--verm); font-size: 13px; font-weight: 600; margin: 0; }
+.ok { color: var(--verde); font-size: 13px; font-weight: 600; margin: 0; }
+.link-sec { background: none; border: 0; color: var(--acento); text-decoration: underline; padding: 0; font-size: 13px; justify-self: start; }
+.secao { padding: 64px 0; }
+.secao h2 { font-size: clamp(28px, 3.4vw, 38px); margin-bottom: 8px; }
+.secao > .larg > p { color: var(--suave); max-width: 680px; margin: 0 0 28px; }
+.passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.passos .card b { display: block; font-family: var(--serif); font-size: 32px; color: var(--latao); font-weight: 400; }
+.passos h3 { font-size: 20px; margin: 4px 0 6px; }
+.passos p { margin: 0; color: var(--suave); font-size: 14px; }
+.lista-o-que { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 28px; margin: 0; padding: 0; list-style: none; }
+.lista-o-que li { padding-left: 26px; position: relative; }
+.lista-o-que li::before { content: "◆"; position: absolute; left: 0; color: var(--latao); font-size: 12px; top: 3px; }
+@media (max-width: 760px) { .passos, .lista-o-que { grid-template-columns: 1fr; } }
+.nota-lgpd { font-size: 13px; color: var(--suave); border-left: 3px solid var(--latao); padding: 8px 12px; background: rgba(176,138,85,.08); border-radius: 0 10px 10px 0; }
+footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
+
+/* app */
+.app-cab { background: var(--petroleo); color: var(--linho); padding: 26px 0 30px; }
+.app-cab h1 { font-size: 30px; font-weight: 300; }
+.app-cab h1 em { font-style: normal; color: var(--latao-cl); }
+.app-cab p { margin: 4px 0 0; color: rgba(242,238,230,.75); font-size: 14px; }
+.modos { display: inline-flex; gap: 4px; background: rgba(242,238,230,.08); padding: 4px; border-radius: 999px; margin: 18px 0 12px; flex-wrap: wrap; }
+.modos button { border: 0; background: none; color: rgba(242,238,230,.75); padding: 7px 14px; border-radius: 999px; font-weight: 600; font-size: 13.5px; }
+.modos button.on { background: var(--linho); color: var(--petroleo); }
+.busca { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 10px; }
+@media (max-width: 760px) { .busca { grid-template-columns: 1fr; } }
+.busca input { border: 0; border-radius: 14px; padding: 14px 16px; font-size: 15.5px; }
+.busca .bt { border-radius: 14px; padding: 0 26px; font-size: 15px; justify-content: center; min-height: 48px; }
+.sugestoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: rgba(242,238,230,.7); align-items: center; }
+.sugestoes button { border: 1px solid rgba(242,238,230,.25); background: none; color: var(--linho); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; }
+.abas-app { display: flex; gap: 6px; margin: 20px 0 14px; align-items: center; flex-wrap: wrap; }
+.abas-app button { border: 1px solid var(--ln2); background: #fff; border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 13.5px; }
+.abas-app button.on { background: var(--petroleo); color: var(--linho); border-color: var(--petroleo); }
+.abas-app .esp { margin-left: auto; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--suave); flex-wrap: wrap; }
+.abas-app select { border: 1px solid var(--ln2); border-radius: 999px; padding: 6px 10px; background: #fff; font-size: 13px; }
+.abas-app label { display: inline-flex; gap: 5px; align-items: center; }
+.resultados { display: grid; gap: 10px; }
+.emp { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--branco); border: 1px solid var(--ln); border-radius: var(--r); padding: 14px 16px; }
+@media (max-width: 760px) { .emp { grid-template-columns: 60px minmax(0, 1fr); } .emp .acs { grid-column: 1 / -1; } }
+.nota-op { text-align: center; border-radius: 14px; padding: 8px 4px; background: rgba(15,42,51,.05); }
+.nota-op b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1; }
+.nota-op small { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--suave); }
+.nota-op.alta { background: rgba(46,125,91,.12); color: var(--verde); }
+.nota-op.media { background: rgba(176,138,85,.16); color: #7E5F33; }
+.emp h3 { font-family: var(--sans); font-size: 16px; font-weight: 700; }
+.emp .info { color: var(--suave); font-size: 13px; margin-top: 2px; }
+.pills { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+.pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(15,42,51,.07); white-space: nowrap; }
+.pill.verde { background: rgba(46,125,91,.12); color: var(--verde); }
+.pill.amar { background: rgba(168,112,28,.14); color: var(--amar); }
+.pill.verm { background: rgba(179,65,46,.12); color: var(--verm); }
+.emp .acs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.vazio { color: var(--suave); padding: 16px 0; font-size: 14px; }
+.carregando { display: flex; gap: 10px; align-items: center; color: var(--suave); padding: 20px 0; }
+.carregando i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ln2); border-top-color: var(--latao); animation: gira .8s linear infinite; }
+@keyframes gira { to { transform: rotate(360deg); } }
+
+/* gaveta */
+.fundo { position: fixed; inset: 0; background: rgba(9,23,30,.45); z-index: 40; }
+.gaveta { position: fixed; top: 0; right: 0; bottom: 0; width: min(640px, 100%); background: var(--linho); z-index: 41; overflow-y: auto; box-shadow: -20px 0 50px rgba(9,23,30,.25); }
+.g-topo { position: sticky; top: 0; background: var(--petroleo); color: var(--linho); padding: 18px 20px; z-index: 2; }
+.g-topo h2 { font-size: 24px; font-weight: 400; padding-right: 40px; }
+.g-topo .sub { color: rgba(242,238,230,.72); font-size: 13px; margin-top: 3px; }
+.g-topo .acs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.fechar { position: absolute; top: 14px; right: 14px; border: 0; background: rgba(255,255,255,.1); color: var(--linho); width: 34px; height: 34px; border-radius: 50%; font-size: 18px; }
+.g-corpo { padding: 16px 20px 44px; display: grid; gap: 14px; }
+.tit { font-weight: 700; margin-bottom: 10px; display: flex; gap: 8px; align-items: center; }
+.dados { display: grid; gap: 6px; font-size: 14px; }
+.dados div { display: flex; justify-content: space-between; gap: 14px; border-bottom: 1px dashed var(--ln); padding-bottom: 5px; }
+.dados div span:first-child { color: var(--suave); }
+.dados div span:last-child { text-align: right; overflow-wrap: anywhere; }
+.socio { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--ln); }
+.socio:first-of-type { border-top: 0; }
+.socio small { display: block; color: var(--suave); }
+.motivos { margin: 0; padding-left: 18px; }
+.motivos li { margin: 3px 0; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--petroleo); color: var(--linho); padding: 10px 18px; border-radius: 999px; font-weight: 600; z-index: 60; font-size: 14px; }
+.tab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tab th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); padding: 6px 8px; border-bottom: 1px solid var(--ln2); }
+.tab td { padding: 9px 8px; border-bottom: 1px solid var(--ln); vertical-align: middle; }
+.tab select, .tab input { border: 1px solid var(--ln2); border-radius: 8px; padding: 5px 7px; background: #fff; font-size: 13px; width: 100%; }
+.rolar { overflow-x: auto; }
+.selo-demo { background: rgba(201,164,110,.2); color: var(--latao-cl); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="larg">
+    <a class="marca-faro" href="/faro/"><img src="/assets/logo/danny-araujo-simbolo-negativo.svg" alt="Danny Araújo"><span class="div"></span><b>F<i>a</i>ro</b></a>
+    <div class="dir">
+      <span class="selo-demo hidden" id="selo-demo">Demonstração</span>
+      <span id="conta-topo"></span>
+      <a href="/" id="link-site">Voltar ao site</a>
+      <button class="bt fant sm hidden" id="bt-sair">Sair</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== APRESENTAÇÃO + LOGIN ===================== -->
+<div id="tela-fora">
+  <section class="hero">
+    <div class="larg">
+      <div>
+        <span class="selo">Inteligência de prospecção · por Danny Araújo</span>
+        <h1>Digite um segmento e uma cidade.<br><em>O Faro mostra quem vale a pena procurar.</em></h1>
+        <p class="lead">Empresas da região, os sócios que decidem, os contatos que elas mesmas publicam e uma nota de oportunidade dizendo onde cada uma está perdendo venda.</p>
+        <div class="acs">
+          <a class="bt pri" id="cta-acesso" href="#">Quero acesso</a>
+          <a class="bt fant" href="#como-funciona">Como funciona</a>
+          <a class="bt fant" href="?demo=1">Ver demonstração</a>
+        </div>
+      </div>
+      <form class="card login-card" id="form-login">
+        <h2>Entrar no Faro</h2>
+        <p style="margin:0;color:var(--suave);font-size:14px">Acesso para clientes cadastrados.</p>
+        <div class="campo"><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username" required></div>
+        <div class="campo" id="campo-senha"><label for="l-senha">Senha</label><input id="l-senha" type="password" autocomplete="current-password"></div>
+        <p class="erro" id="l-erro"></p><p class="ok" id="l-ok"></p>
+        <button class="bt esc" type="submit" id="bt-entrar">Entrar</button>
+        <button class="link-sec" type="button" id="bt-link">Prefiro receber um link de acesso por e-mail</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="secao" id="como-funciona">
+    <div class="larg">
+      <h2>Como funciona</h2>
+      <p>Três passos, alguns segundos. Tudo a partir de fontes públicas: o Google, a Receita Federal e o que as próprias empresas publicam.</p>
+      <div class="passos">
+        <div class="card"><b>1</b><h3>Busque</h3><p>Por segmento ("clínica odontológica"), pelo nome de uma empresa ou pelo seu CNPJ. Escolha a cidade ou o bairro.</p></div>
+        <div class="card"><b>2</b><h3>Descubra</h3><p>Abra a empresa: razão social, sócios, porte, tempo de mercado, site, WhatsApp, Instagram e quanto ela é avaliada.</p></div>
+        <div class="card"><b>3</b><h3>Priorize</h3><p>A nota de oportunidade aponta quem tem procura e perde venda. Salve na sua lista e acompanhe cada contato.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" style="background:var(--branco);border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)">
+    <div class="larg">
+      <h2>O que você encontra</h2>
+      <p>Para quem vende para empresas: agências, consultores, representantes, contadores, software, serviços.</p>
+      <ul class="lista-o-que">
+        <li>Empresas por segmento e local, com nota e número de avaliações no Google</li>
+        <li>"Semelhantes": a partir de um negócio, os parecidos da mesma região</li>
+        <li>Dados da Receita: CNPJ, razão social, abertura, porte e atividade</li>
+        <li>Quadro de sócios: quem decide, com atalho para achar no LinkedIn</li>
+        <li>Contatos que a empresa publica: telefone, e-mail, WhatsApp e redes</li>
+        <li>Instagram comercial: seguidores e quando foi o último post</li>
+        <li>Nota de oportunidade com o motivo de cada ponto</li>
+        <li>Sua lista de prospecção, com etapas, anotações e planilha</li>
+      </ul>
+      <p class="nota-lgpd" style="margin-top:26px">O Faro mostra apenas dados de empresas e informações públicas. Use para contato comercial, apresente-se com clareza e respeite quem pedir para não ser contatado (LGPD).</p>
+    </div>
+  </section>
+  <footer class="rod"><div class="larg">© Danny Araújo · <a href="/politica-de-privacidade/">Política de privacidade</a></div></footer>
+</div>
+
+<!-- ===================== SEM ACESSO ===================== -->
+<div id="tela-sem" class="hidden">
+  <section class="secao"><div class="larg">
+    <div class="card" style="max-width:620px">
+      <h2 style="font-size:28px">Seu acesso ao Faro ainda não está liberado</h2>
+      <p style="color:var(--suave)" id="sem-texto">Você entrou com um e-mail que não tem um plano ativo.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="bt pri" id="cta-acesso-2" href="#">Falar com a Danny</a><button class="bt" data-sair>Entrar com outro e-mail</button></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="tela-app" class="hidden">
+  <div class="app-cab">
+    <div class="larg">
+      <h1>O que você quer <em>encontrar?</em></h1>
+      <div class="modos" id="modos">
+        <button data-modo="segmento" class="on">Por segmento</button>
+        <button data-modo="nome">Por nome da empresa</button>
+        <button data-modo="cnpj">Pelo CNPJ</button>
+      </div>
+      <form class="busca" id="form-busca">
+        <input id="b-termo" placeholder="Ex.: clínica odontológica, imobiliária, academia" autocomplete="off" required>
+        <input id="b-local" placeholder="Cidade ou bairro. Ex.: Natal RN, Ponta Negra" autocomplete="off" value="Natal, RN">
+        <button class="bt pri" type="submit">Buscar</button>
+      </form>
+      <div class="sugestoes" id="sugestoes">Experimente:
+        <button data-sug="Clínica odontológica|Natal, RN">clínicas odontológicas em Natal</button>
+        <button data-sug="Imobiliária|Ponta Negra, Natal">imobiliárias em Ponta Negra</button>
+        <button data-sug="Academia|Parnamirim, RN">academias em Parnamirim</button>
+      </div>
+    </div>
+  </div>
+  <main class="larg">
+    <div class="abas-app">
+      <button data-aba="resultados" class="on">Resultados</button>
+      <button data-aba="lista">Minha lista <span id="n-lista"></span></button>
+      <div class="esp" id="filtros-res">
+        <label><input type="checkbox" id="f-tel"> com telefone</label>
+        <label><input type="checkbox" id="f-semsite"> sem site</label>
+        <select id="f-ord"><option value="op">Maior oportunidade</option><option value="aval">Mais avaliações</option><option value="nome">Nome</option></select>
+      </div>
+    </div>
+    <div id="area"></div>
+  </main>
+  <footer class="rod"><div class="larg" id="rod-app"></div></footer>
+</div>
+
+<div id="camada"></div>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO
+   ===================================================================== */
+var CONFIG = {
+  supabaseUrl: 'https://lebvoxferenmncuddkhs.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlYnZveGZlcmVubW5jdWRka2hzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzE4MjUsImV4cCI6MjExMTIwNzgyNX0.YINEQ9ZfuLhFg7ikOYjgvUng7bRfkPbomq1TUWIYfag',
+  whatsappVendas: '5584974005115',
+  textoAcesso: 'Oi, Danny! Quero conhecer os planos do Faro.'
+};
+
+/* =====================================================================
+   UTILIDADES
+   ===================================================================== */
+var $ = function (s) { return document.querySelector(s); };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function url(u) { u = String(u || '').trim(); if (!u) return ''; if (!/^https?:\/\//i.test(u)) u = 'https://' + u; return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; }
+function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2400); }
+function fmtCnpj(c) { c = String(c || '').replace(/\D/g, ''); return c.length === 14 ? c.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5') : c; }
+function fmtTel(t) { t = String(t || '').replace(/\D/g, ''); if (t.indexOf('55') === 0 && t.length >= 12) t = t.slice(2); if (t.length < 10) return t; return '(' + t.slice(0, 2) + ') ' + t.slice(2, t.length - 4) + '-' + t.slice(-4); }
+function fmtData(d) { return d ? String(d).slice(0, 10).split('-').reverse().join('/') : ''; }
+function anosDesde(d) { return d ? Math.floor((Date.now() - new Date(d).getTime()) / (365.25 * 864e5)) : null; }
+function diasDesde(d) { return d ? Math.floor((Date.now() - new Date(d).getTime()) / 864e5) : null; }
+function linkWa(n) { n = String(n || '').replace(/\D/g, ''); if (n.length === 10 || n.length === 11) n = '55' + n; return 'https://wa.me/' + n; }
+function linkLinkedin(nome, empresa) { return 'https://www.linkedin.com/search/results/people/?keywords=' + encodeURIComponent(nome + (empresa ? ' ' + empresa : '')); }
+
+/* Nota de oportunidade: quanto maior, mais a empresa tem procura e perde venda. Cada ponto tem um motivo. */
+function oportunidade(item, det) {
+  var s = 0, m = [], av = +item.avaliacoes || 0;
+  if (av >= 100) { s += 30; m.push('Muita procura: ' + av + ' avaliações no Google'); }
+  else if (av >= 30) { s += 20; m.push('Procura constante: ' + av + ' avaliações no Google'); }
+  var site = item.site || (det && det.site && det.site.url);
+  if (!site) { s += 20; m.push('Não tem site: depende de indicação e redes'); }
+  else if (det && det.site && det.site.lido && !(det.site.whatsapps || []).length) { s += 15; m.push('O site não tem botão de WhatsApp'); }
+  if (det && !det.instagram && !(item.instagram)) { s += 10; m.push('Instagram não encontrado'); }
+  var dp = det && det.instagram && diasDesde(det.instagram.ultimo_post);
+  if (dp != null && dp > 30) { s += 15; m.push('Instagram parado há ' + dp + ' dias'); }
+  if (item.nota && item.nota < 4.3 && av >= 10) { s += 10; m.push('Nota ' + String(item.nota).replace('.', ',') + ': atendimento com espaço para melhorar'); }
+  var anos = det && det.receita && anosDesde(det.receita.abertura);
+  if (anos != null && anos >= 3) { s += 10; m.push('Empresa estabelecida: ' + anos + ' anos de CNPJ'); }
+  s = Math.min(100, s);
+  return { n: s, nivel: s >= 60 ? 'alta' : s >= 35 ? 'media' : 'baixa', motivos: m };
+}
+
+/* =====================================================================
+   ESTADO E MOTOR (Supabase ou demonstração)
+   ===================================================================== */
+var DEMO = /[?&]demo=1/.test(location.search);
+var sb = null, SESSAO = null, CONTA = null, MODO = 'segmento', ABA = 'resultados';
+var RES = [], PROXIMA = null, ULTIMA = null, DET = {}, LISTA = [], CARREGANDO = false;
+
+var demoDados = {
+  itens: [
+    { id: 'd1', nome: 'Sorriso Atlântico Odontologia (exemplo)', endereco: 'Av. Eng. Roberto Freire, Ponta Negra, Natal - RN', telefone: '(84) 3200-0001', site: '', nota: 4.8, avaliacoes: 312, categoria: 'Dentista' },
+    { id: 'd2', nome: 'Clínica Dente Leve (exemplo)', endereco: 'R. Mossoró, Tirol, Natal - RN', telefone: '(84) 3200-0002', site: 'www.exemplo-denteleve.com.br', nota: 4.1, avaliacoes: 87, categoria: 'Clínica odontológica' },
+    { id: 'd3', nome: 'Odonto Potiguar Centro (exemplo)', endereco: 'Av. Rio Branco, Cidade Alta, Natal - RN', telefone: '', site: '', nota: 4.6, avaliacoes: 41, categoria: 'Dentista' },
+    { id: 'd4', nome: 'Instituto Sorrir Bem (exemplo)', endereco: 'Av. Prudente de Morais, Lagoa Nova, Natal - RN', telefone: '(84) 3200-0004', site: 'www.exemplo-sorrirbem.com.br', nota: 4.9, avaliacoes: 156, categoria: 'Clínica odontológica' },
+    { id: 'd5', nome: 'Ortodontia Capim Macio (exemplo)', endereco: 'R. Missionário Gunnar Vingren, Capim Macio, Natal - RN', telefone: '(84) 3200-0005', site: '', nota: 3.9, avaliacoes: 23, categoria: 'Ortodontista' }
+  ],
+  det: function (item) {
+    var semente = parseInt(String(item.id).replace(/\D/g, ''), 10) || 1;
+    return {
+      site: item.site ? { url: url(item.site), lido: true, cnpjs: ['00000000000' + (100 + semente)], emails: ['contato@' + item.site.replace(/^www\./, '')], whatsapps: semente % 2 ? [] : ['5584900000000'], instagram: 'exemplo_' + semente, facebook: '', linkedin: '' } : null,
+      receita: { cnpj: '0000000000' + (1000 + semente), razao: item.nome.replace(' (exemplo)', '').toUpperCase() + ' LTDA', fantasia: item.nome, situacao: 'ATIVA', abertura: (2010 + semente % 10) + '-03-15', porte: 'MICRO EMPRESA', cnae: '8630-5/04 · Atividade odontológica', cnae_descricao: 'Atividade odontológica', municipio: 'NATAL', uf: 'RN', bairro: 'Ponta Negra', telefone: '', email: '',
+        socios: [{ nome: 'Ana Exemplo da Silva', qualificacao: 'Sócio-Administrador', desde: '2015-03-15' }, { nome: 'Bruno Exemplo Souza', qualificacao: 'Sócio', desde: '2018-07-01' }] },
+      instagram: { usuario: 'exemplo_' + semente, url: 'https://www.instagram.com/', seguidores: 1200 * semente, posts: 140, ultimo_post: new Date(Date.now() - semente * 12 * 864e5).toISOString() }
+    };
+  }
+};
+
+function chamar(corpo) {
+  if (DEMO) {
+    return new Promise(function (ok) { setTimeout(function () {
+      if (corpo.acao === 'buscar') ok({ fonte: 'demo', itens: demoDados.itens, proxima: null, conta: CONTA });
+      else if (corpo.acao === 'detalhar') ok(Object.assign(demoDados.det(corpo.item), { conta: CONTA }));
+      else ok({ receita: demoDados.det({ id: 'd9', nome: 'Sua Empresa (exemplo)', endereco: ', Natal' }).receita, conta: CONTA });
+    }, 700); });
+  }
+  return fetch(CONFIG.supabaseUrl + '/functions/v1/faro', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + SESSAO.access_token },
+    body: JSON.stringify(corpo)
+  }).then(function (r) {
+    return r.json().catch(function () { return {}; }).then(function (d) {
+      if (d.conta) { CONTA = d.conta; mostrarConta(); }
+      if (r.status === 403) { telaSemAcesso(); throw new Error('sem acesso'); }
+      if (r.status === 429) throw new Error('Você usou as ' + (CONTA ? CONTA.limite : '') + ' consultas do mês. Fale com a Danny para ampliar o plano.');
+      if (!r.ok) throw new Error(d.erro || 'Não consegui consultar agora.');
+      return d;
+    });
+  });
+}
+function mostrarConta() {
+  if (!CONTA) return;
+  $('#conta-topo').textContent = (CONTA.limite - CONTA.usadas) + ' consultas restantes';
+  $('#rod-app').innerHTML = esc(CONTA.email) + ' · plano ' + esc(CONTA.plano) + (CONTA.valido_ate ? ' · válido até ' + fmtData(CONTA.valido_ate) : '') + ' · ' + CONTA.usadas + ' de ' + CONTA.limite + ' consultas neste mês. Buscas repetidas não contam.';
+}
+
+/* lista salva */
+var listaStore = {
+  carregar: function () {
+    if (DEMO) { LISTA = JSON.parse(localStorage.getItem('faro_demo_lista') || '[]'); return Promise.resolve(); }
+    return sb.from('faro_salvos').select('*').order('criado_em', { ascending: false }).then(function (r) { if (r.error) throw r.error; LISTA = r.data || []; });
+  },
+  salvar: function (chave, dados) {
+    var ex = LISTA.find(function (x) { return x.chave === chave; });
+    if (DEMO) {
+      if (ex) ex.dados = dados; else LISTA.unshift({ id: 'l' + Date.now(), chave: chave, dados: dados, etapa: 'nova', anotacao: '', criado_em: new Date().toISOString() });
+      localStorage.setItem('faro_demo_lista', JSON.stringify(LISTA)); return Promise.resolve();
+    }
+    return sb.from('faro_salvos').upsert({ email: CONTA.email, chave: chave, dados: dados }, { onConflict: 'email,chave' }).select().single().then(function (r) {
+      if (r.error) throw r.error; if (ex) Object.assign(ex, r.data); else LISTA.unshift(r.data);
+    });
+  },
+  editar: function (l, campos) {
+    Object.assign(l, campos);
+    if (DEMO) { localStorage.setItem('faro_demo_lista', JSON.stringify(LISTA)); return Promise.resolve(); }
+    return sb.from('faro_salvos').update(campos).eq('id', l.id).then(function (r) { if (r.error) throw r.error; });
+  },
+  apagar: function (l) {
+    LISTA = LISTA.filter(function (x) { return x !== l; });
+    if (DEMO) { localStorage.setItem('faro_demo_lista', JSON.stringify(LISTA)); return Promise.resolve(); }
+    return sb.from('faro_salvos').delete().eq('id', l.id).then(function (r) { if (r.error) throw r.error; });
+  }
+};
+
+/* =====================================================================
+   TELAS
+   ===================================================================== */
+function telaFora() { $('#tela-fora').classList.remove('hidden'); $('#tela-app').classList.add('hidden'); $('#tela-sem').classList.add('hidden'); $('#bt-sair').classList.add('hidden'); }
+function telaSemAcesso() {
+  $('#tela-fora').classList.add('hidden'); $('#tela-app').classList.add('hidden'); $('#tela-sem').classList.remove('hidden'); $('#bt-sair').classList.remove('hidden');
+  $('#sem-texto').textContent = 'Você entrou como ' + (SESSAO && SESSAO.user ? SESSAO.user.email : '') + ', que ainda não tem um plano ativo do Faro. Fale comigo para liberar.';
+}
+function telaApp() {
+  $('#tela-fora').classList.add('hidden'); $('#tela-sem').classList.add('hidden'); $('#tela-app').classList.remove('hidden'); $('#bt-sair').classList.remove('hidden');
+  $('#selo-demo').classList.toggle('hidden', !DEMO);
+  listaStore.carregar().then(desenhar).catch(function () { desenhar(); });
+  mostrarConta(); desenhar();
+}
+
+function desenhar() {
+  document.querySelectorAll('[data-aba]').forEach(function (b) { b.classList.toggle('on', b.dataset.aba === ABA); });
+  $('#n-lista').textContent = LISTA.length ? '(' + LISTA.length + ')' : '';
+  $('#filtros-res').classList.toggle('hidden', ABA !== 'resultados' || !RES.length);
+  if (ABA === 'lista') return desenharLista();
+  if (CARREGANDO && !RES.length) { $('#area').innerHTML = '<div class="carregando"><i></i>Procurando empresas...</div>'; return; }
+  if (!ULTIMA) { $('#area').innerHTML = '<p class="vazio">Digite um segmento ou nome e a cidade, ou escolha uma das sugestões acima.</p>'; return; }
+  var l = RES.slice();
+  if ($('#f-tel').checked) l = l.filter(function (i) { return i.telefone; });
+  if ($('#f-semsite').checked) l = l.filter(function (i) { return !i.site; });
+  var ord = $('#f-ord').value;
+  l.sort(function (a, b) {
+    if (ord === 'aval') return (+b.avaliacoes || 0) - (+a.avaliacoes || 0);
+    if (ord === 'nome') return a.nome.localeCompare(b.nome, 'pt-BR');
+    return oportunidade(b, DET[b.id]).n - oportunidade(a, DET[a.id]).n;
+  });
+  $('#area').innerHTML =
+    '<p class="vazio" style="padding:0 0 10px">' + l.length + ' empresa(s) para <b>' + esc(ULTIMA.termo) + '</b> em <b>' + esc(ULTIMA.local) + '</b>' + (ULTIMA.fonte === 'osm' ? ' · fonte: mapa aberto (cobertura parcial)' : '') + '. Clique em "Abrir" para ver sócios, contatos e a nota completa.</p>' +
+    '<div class="resultados">' + (l.length ? l.map(cartao).join('') : '<p class="vazio">Nenhuma empresa com esses filtros.</p>') + '</div>' +
+    (PROXIMA ? '<div style="text-align:center;margin:16px 0"><button class="bt" data-mais>' + (CARREGANDO ? 'Carregando...' : 'Carregar mais empresas') + '</button></div>' : '');
+}
+function cartao(i) {
+  var op = oportunidade(i, DET[i.id]), salvo = LISTA.some(function (x) { return x.chave === i.id; });
+  return '<div class="emp"><div class="nota-op ' + op.nivel + '" title="' + esc(op.motivos.join(' · ')) + '"><b>' + op.n + '</b><small>oportunidade</small></div>' +
+    '<div><h3>' + esc(i.nome) + '</h3><div class="info">' + esc([i.categoria, i.endereco].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="pills">' + (i.nota ? '<span class="pill">★ ' + String(i.nota).replace('.', ',') + ' · ' + (i.avaliacoes || 0) + ' avaliações</span>' : '') +
+      (i.telefone ? '<span class="pill">☎ ' + esc(i.telefone) + '</span>' : '<span class="pill amar">sem telefone</span>') +
+      (i.site ? '<span class="pill verde">tem site</span>' : '<span class="pill verm">sem site</span>') + (DET[i.id] ? '<span class="pill verde">detalhada</span>' : '') + '</div></div>' +
+    '<div class="acs"><button class="bt esc sm" data-abrir="' + esc(i.id) + '">Abrir</button><button class="bt sm" data-semelhantes="' + esc(i.id) + '">Semelhantes</button>' +
+      '<button class="bt sm" data-salvar="' + esc(i.id) + '"' + (salvo ? ' disabled' : '') + '>' + (salvo ? 'Salva ✓' : 'Salvar') + '</button></div></div>';
+}
+
+var ETAPAS_LISTA = [['nova', 'Nova'], ['contatar', 'Contatar'], ['em_contato', 'Em contato'], ['cliente', 'Virou cliente'], ['descartada', 'Descartada']];
+function desenharLista() {
+  $('#area').innerHTML = '<div class="card"><div class="tit" style="justify-content:space-between"><span>Minha lista de prospecção</span>' +
+    (LISTA.length ? '<button class="bt sm" data-csv>Baixar planilha (CSV)</button>' : '') + '</div>' +
+    (LISTA.length ? '<div class="rolar"><table class="tab"><thead><tr><th>Empresa</th><th>Oport.</th><th>Contato</th><th>Etapa</th><th>Anotação</th><th></th></tr></thead><tbody>' +
+      LISTA.map(function (l) {
+        var d = l.dados || {}, i = d.item || {}, det = d.det || null, op = oportunidade(i, det);
+        var tel = i.telefone || (det && det.receita && det.receita.telefone) || '';
+        return '<tr><td><b>' + esc(i.nome) + '</b><div class="info" style="color:var(--suave);font-size:12.5px">' + esc(i.categoria || '') + (det && det.receita && det.receita.cnpj ? ' · ' + fmtCnpj(det.receita.cnpj) : '') + '</div></td>' +
+          '<td><span class="pill ' + (op.nivel === 'alta' ? 'verde' : op.nivel === 'media' ? 'amar' : '') + '">' + op.n + '</span></td>' +
+          '<td style="white-space:nowrap">' + esc(tel ? fmtTel(tel) : '—') + '</td>' +
+          '<td><select data-letapa="' + l.id + '">' + ETAPAS_LISTA.map(function (e) { return '<option value="' + e[0] + '"' + (l.etapa === e[0] ? ' selected' : '') + '>' + e[1] + '</option>'; }).join('') + '</select></td>' +
+          '<td><input data-lnota="' + l.id + '" value="' + esc(l.anotacao || '') + '" placeholder="Anotar..."></td>' +
+          '<td style="white-space:nowrap"><button class="bt sm" data-labrir="' + l.id + '">Abrir</button> <button class="bt sm" data-lapagar="' + l.id + '" title="Tirar da lista">×</button></td></tr>';
+      }).join('') + '</tbody></table></div>'
+      : '<p class="vazio">Sua lista está vazia. Nos resultados, clique em "Salvar" nas empresas que quer acompanhar.</p>') + '</div>';
+}
+
+/* ---------- gaveta da empresa ---------- */
+var ATUAL = null;
+function abrir(item) {
+  ATUAL = item;
+  var det = DET[item.id];
+  var corpo;
+  if (!det) {
+    corpo = '<div class="card"><div class="carregando"><i></i>Lendo o site, consultando a Receita e o Instagram...</div></div>';
+    chamar({ acao: 'detalhar', item: { id: item.id, nome: item.nome, site: item.site, instagram: item.instagram || '', cnpj: item.cnpj || '' } })
+      .then(function (d) { DET[item.id] = d; if (ATUAL === item) abrir(item); desenhar(); })
+      .catch(function (e) { if (ATUAL === item) $('#g-corpo').innerHTML = '<div class="card"><p class="erro">' + esc(e.message) + '</p></div>'; });
+  } else corpo = corpoDetalhe(item, det);
+  var op = oportunidade(item, det);
+  var salvo = LISTA.some(function (x) { return x.chave === item.id; });
+  $('#camada').innerHTML = '<div class="fundo" data-fechar></div><aside class="gaveta" role="dialog" aria-label="Empresa">' +
+    '<div class="g-topo"><button class="fechar" data-fechar aria-label="Fechar">×</button><h2>' + esc(item.nome) + '</h2>' +
+    '<div class="sub">' + esc([item.categoria, item.endereco].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="acs">' + (item.maps ? '<a class="bt fant sm" href="' + esc(url(item.maps)) + '" target="_blank" rel="noopener">Ver no mapa</a>' : '') +
+      (item.site ? '<a class="bt fant sm" href="' + esc(url(item.site)) + '" target="_blank" rel="noopener">Site</a>' : '') +
+      '<button class="bt fant sm" data-semelhantes="' + esc(item.id) + '">Semelhantes</button>' +
+      '<button class="bt pri sm" data-salvar="' + esc(item.id) + '"' + (salvo && det ? ' disabled' : '') + '>' + (salvo && det ? 'Na sua lista ✓' : 'Salvar na lista') + '</button></div></div>' +
+    '<div class="g-corpo" id="g-corpo">' +
+      '<div class="card"><div class="tit">Nota de oportunidade <span class="pill ' + (op.nivel === 'alta' ? 'verde' : op.nivel === 'media' ? 'amar' : '') + '">' + op.n + ' de 100</span></div>' +
+        (op.motivos.length ? '<ul class="motivos">' + op.motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '<p class="vazio" style="padding:0">Nenhum sinal forte de oportunidade ainda.</p>') +
+        (det ? '' : '<p class="vazio" style="padding:6px 0 0">A nota completa aparece depois da consulta.</p>') + '</div>' +
+      corpo + '</div></aside>';
+}
+function linha(k, v) { return v || v === 0 ? '<div><span>' + esc(k) + '</span><span>' + v + '</span></div>' : ''; }
+function corpoDetalhe(item, det) {
+  var rf = det.receita, st = det.site, ig = det.instagram;
+  var tels = [item.telefone, rf && rf.telefone && fmtTel(rf.telefone)].filter(Boolean);
+  var emails = [].concat(st && st.emails || [], rf && rf.email ? [rf.email] : []).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
+  var was = (st && st.whatsapps) || [];
+  var contatos = '<div class="card"><div class="tit">Contatos públicos da empresa</div><div class="dados">' +
+    linha('Telefone', esc(tels.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' · '))) +
+    linha('WhatsApp', was.map(function (w) { return '<a href="' + linkWa(w) + '" target="_blank" rel="noopener">' + esc(fmtTel(w)) + '</a>'; }).join(' · ')) +
+    linha('E-mail', emails.map(function (e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }).join('<br>')) +
+    linha('Site', st && st.url ? '<a href="' + esc(url(st.url)) + '" target="_blank" rel="noopener">' + esc(st.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' + (st.lido ? '' : ' <span class="pill amar">não abriu</span>') : '') +
+    linha('Instagram', ig ? '<a href="' + esc(url(ig.url)) + '" target="_blank" rel="noopener">@' + esc(ig.usuario) + '</a>' : '') +
+    linha('Facebook', st && st.facebook ? '<a href="https://www.facebook.com/' + esc(st.facebook) + '" target="_blank" rel="noopener">' + esc(st.facebook) + '</a>' : '') +
+    linha('LinkedIn da empresa', st && st.linkedin ? '<a href="https://www.linkedin.com/company/' + esc(st.linkedin) + '" target="_blank" rel="noopener">' + esc(st.linkedin) + '</a>' : '') +
+    '</div>' + (!tels.length && !emails.length && !was.length ? '<p class="vazio" style="padding:8px 0 0">Nenhum contato público encontrado.</p>' : '') + '</div>';
+  var insta = ig && ig.seguidores != null ? '<div class="card"><div class="tit">Instagram comercial</div><div class="dados">' +
+    linha('Seguidores', (+ig.seguidores).toLocaleString('pt-BR')) + linha('Publicações', ig.posts) +
+    linha('Último post', ig.ultimo_post ? fmtData(ig.ultimo_post) + ' (há ' + diasDesde(ig.ultimo_post) + ' dias)' : '') + '</div></div>' : '';
+  var receita;
+  if (rf && !rf.erro) {
+    receita = '<div class="card"><div class="tit">Receita Federal</div><div class="dados">' +
+      linha('CNPJ', esc(fmtCnpj(rf.cnpj))) + linha('Razão social', esc(rf.razao)) + linha('Situação', esc(rf.situacao)) +
+      linha('Abertura', rf.abertura ? fmtData(rf.abertura) + ' (' + anosDesde(rf.abertura) + ' anos)' : '') + linha('Porte', esc(rf.porte)) +
+      linha('Atividade', esc(rf.cnae)) + linha('Cidade', esc([rf.bairro, rf.municipio, rf.uf].filter(Boolean).join(' · '))) + '</div></div>' +
+      '<div class="card"><div class="tit">Quem decide (quadro de sócios)</div>' +
+      ((rf.socios || []).length ? rf.socios.map(function (s) {
+        return '<div class="socio"><div><b>' + esc(s.nome) + '</b><small>' + esc(s.qualificacao) + (s.desde ? ' · desde ' + fmtData(s.desde) : '') + '</small></div>' +
+          '<a class="bt sm" href="' + esc(linkLinkedin(s.nome, rf.fantasia || '')) + '" target="_blank" rel="noopener">Achar no LinkedIn</a></div>';
+      }).join('') : '<p class="vazio" style="padding:0">A Receita não informa sócios para este tipo de empresa.</p>') + '</div>';
+  } else {
+    receita = '<div class="card"><div class="tit">Receita Federal</div><p class="vazio" style="padding:0 0 10px">' + (rf && rf.erro ? esc(rf.erro) + '. ' : 'Não achei o CNPJ no site desta empresa. ') + 'Se você souber, digite para ver os sócios:</p>' +
+      '<form id="form-cnpj" style="display:flex;gap:8px"><input id="i-cnpj" placeholder="00.000.000/0000-00" style="flex:1;border:1px solid var(--ln2);border-radius:12px;padding:9px 12px"><button class="bt esc sm" type="submit">Consultar</button></form></div>';
+  }
+  return receita + contatos + insta +
+    '<p class="vazio" style="padding:0;font-size:12.5px">Fontes: ' + (item.fonte === 'osm' ? 'OpenStreetMap' : 'Google') + ', Receita Federal (BrasilAPI), site e redes da própria empresa. Dados públicos, para contato comercial.</p>';
+}
+
+/* ---------- busca ---------- */
+function buscar(termo, local, mais) {
+  if (CARREGANDO) return;
+  CARREGANDO = true;
+  if (!mais) { RES = []; PROXIMA = null; ULTIMA = { termo: termo, local: local }; ABA = 'resultados'; }
+  desenhar();
+  chamar({ acao: 'buscar', termo: termo, local: local, pagina: mais ? PROXIMA : undefined }).then(function (d) {
+    var ids = {}; RES.forEach(function (x) { ids[x.id] = 1; });
+    RES = RES.concat((d.itens || []).filter(function (x) { return !ids[x.id]; }));
+    PROXIMA = d.proxima || null; ULTIMA.fonte = d.fonte;
+  }).catch(function (e) { toast(e.message); }).then(function () { CARREGANDO = false; desenhar(); });
+}
+function buscarCnpj(cnpj) {
+  CARREGANDO = true; ABA = 'resultados'; RES = []; ULTIMA = { termo: 'CNPJ ' + fmtCnpj(cnpj), local: '' }; desenhar();
+  chamar({ acao: 'cnpj', cnpj: cnpj }).then(function (d) {
+    var rf = d.receita;
+    if (!rf || rf.erro) throw new Error(rf && rf.erro ? rf.erro : 'CNPJ não encontrado');
+    var item = { id: 'c:' + rf.cnpj, fonte: 'receita', cnpj: rf.cnpj, nome: rf.fantasia || rf.razao, endereco: [rf.bairro, rf.municipio, rf.uf].filter(Boolean).join(', '), telefone: rf.telefone ? fmtTel(rf.telefone) : '', site: '', nota: null, avaliacoes: 0, categoria: rf.cnae_descricao };
+    DET[item.id] = { receita: rf, site: null, instagram: null };
+    RES = [item]; ULTIMA = { termo: item.nome, local: rf.municipio + ' ' + rf.uf, fonte: 'receita' };
+    CARREGANDO = false; desenhar(); abrir(item);
+    toast('Use "Semelhantes" para ver os concorrentes da região');
+  }).catch(function (e) { toast(e.message); }).then(function () { CARREGANDO = false; desenhar(); });
+}
+function semelhantes(item) {
+  var det = DET[item.id];
+  var termo = (det && det.receita && det.receita.cnae_descricao) || item.categoria || item.nome;
+  var local = (det && det.receita && det.receita.municipio ? det.receita.municipio + ', ' + det.receita.uf : '') || (ULTIMA && ULTIMA.local) || $('#b-local').value;
+  $('#camada').innerHTML = ''; ATUAL = null;
+  $('#b-termo').value = termo; $('#b-local').value = local; ativarModo('segmento');
+  buscar(termo, local);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function ativarModo(m) {
+  MODO = m;
+  document.querySelectorAll('[data-modo]').forEach(function (b) { b.classList.toggle('on', b.dataset.modo === m); });
+  $('#b-termo').placeholder = m === 'cnpj' ? 'Digite o CNPJ (só números ou com pontos)' : m === 'nome' ? 'Nome da empresa. Ex.: Padaria Pão Quente' : 'Ex.: clínica odontológica, imobiliária, academia';
+  $('#b-local').classList.toggle('hidden', m === 'cnpj');
+}
+function achar(id) { return RES.find(function (x) { return String(x.id) === String(id); }) || (LISTA.find(function (l) { return l.chave === id; }) || { dados: {} }).dados.item; }
+function csv() {
+  var q = function (v) { v = v == null ? '' : String(v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  var cab = ['Empresa', 'Categoria', 'Endereço', 'Telefone', 'Site', 'Nota Google', 'Avaliações', 'CNPJ', 'Razão social', 'Sócios', 'E-mails', 'WhatsApp', 'Instagram', 'Oportunidade', 'Etapa', 'Anotação'];
+  var linhas = LISTA.map(function (l) {
+    var i = l.dados.item || {}, d = l.dados.det || {}, rf = d.receita || {}, st = d.site || {};
+    return [i.nome, i.categoria, i.endereco, i.telefone, i.site, i.nota, i.avaliacoes, rf.cnpj ? fmtCnpj(rf.cnpj) : '', rf.razao, (rf.socios || []).map(function (s) { return s.nome; }).join(', '),
+      (st.emails || []).join(', '), (st.whatsapps || []).join(', '), d.instagram ? '@' + d.instagram.usuario : '', oportunidade(i, l.dados.det).n, l.etapa, l.anotacao].map(q).join(';');
+  });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + cab.join(';') + '\n' + linhas.join('\n')], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'faro-minha-lista.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+/* =====================================================================
+   EVENTOS
+   ===================================================================== */
+document.addEventListener('click', function (ev) {
+  var t = ev.target, el, item;
+  if ((el = t.closest('[data-modo]'))) { ativarModo(el.dataset.modo); $('#b-termo').focus(); return; }
+  if ((el = t.closest('[data-sug]'))) { var p = el.dataset.sug.split('|'); ativarModo('segmento'); $('#b-termo').value = p[0]; $('#b-local').value = p[1]; buscar(p[0], p[1]); return; }
+  if ((el = t.closest('[data-aba]'))) { ABA = el.dataset.aba; desenhar(); return; }
+  if (t.closest('[data-mais]')) { buscar(ULTIMA.termo, ULTIMA.local, true); return; }
+  if (t.closest('[data-fechar]')) { $('#camada').innerHTML = ''; ATUAL = null; return; }
+  if ((el = t.closest('[data-abrir]')) && (item = achar(el.dataset.abrir))) { abrir(item); return; }
+  if ((el = t.closest('[data-semelhantes]')) && (item = achar(el.dataset.semelhantes))) { semelhantes(item); return; }
+  if ((el = t.closest('[data-salvar]')) && (item = achar(el.dataset.salvar))) {
+    el.disabled = true;
+    listaStore.salvar(item.id, { item: item, det: DET[item.id] || null }).then(function () { toast('Salva na sua lista'); desenhar(); if (ATUAL === item) abrir(item); })
+      .catch(function (e) { el.disabled = false; toast('Não consegui salvar: ' + (e.message || e)); });
+    return;
+  }
+  if ((el = t.closest('[data-labrir]'))) { var l = LISTA.find(function (x) { return String(x.id) === el.dataset.labrir; }); if (l) { var it = l.dados.item; if (l.dados.det) DET[it.id] = l.dados.det; abrir(it); } return; }
+  if ((el = t.closest('[data-lapagar]'))) { var l2 = LISTA.find(function (x) { return String(x.id) === el.dataset.lapagar; }); if (l2) listaStore.apagar(l2).then(desenhar).catch(function (e) { toast(e.message); }); return; }
+  if (t.closest('[data-csv]')) { csv(); return; }
+  if (t.closest('[data-sair]') || t.id === 'bt-sair') { if (DEMO) { location.href = '/faro/'; return; } sb.auth.signOut().then(function () { location.href = '/faro/'; }); return; }
+});
+document.addEventListener('change', function (ev) {
+  var t = ev.target;
+  if (t.id === 'f-tel' || t.id === 'f-semsite' || t.id === 'f-ord') { desenhar(); return; }
+  if (t.dataset.letapa) { var l = LISTA.find(function (x) { return String(x.id) === t.dataset.letapa; }); if (l) listaStore.editar(l, { etapa: t.value }).then(function () { toast('Etapa atualizada'); }).catch(function (e) { toast(e.message); }); }
+  if (t.dataset.lnota) { var l2 = LISTA.find(function (x) { return String(x.id) === t.dataset.lnota; }); if (l2) listaStore.editar(l2, { anotacao: t.value.trim() || null }).then(function () { toast('Anotação salva'); }).catch(function (e) { toast(e.message); }); }
+});
+document.addEventListener('submit', function (ev) {
+  if (ev.target.id === 'form-busca') {
+    ev.preventDefault();
+    var termo = $('#b-termo').value.trim(), local = $('#b-local').value.trim();
+    if (MODO === 'cnpj') { var c = termo.replace(/\D/g, ''); if (c.length !== 14) { toast('O CNPJ tem 14 números'); return; } buscarCnpj(c); return; }
+    if (!local) { toast('Diga a cidade ou o bairro'); return; }
+    buscar(termo, local);
+  }
+  if (ev.target.id === 'form-cnpj' && ATUAL) {
+    ev.preventDefault();
+    var n = $('#i-cnpj').value.replace(/\D/g, ''); if (n.length !== 14) { toast('O CNPJ tem 14 números'); return; }
+    var it = ATUAL; it.cnpj = n;
+    chamar({ acao: 'cnpj', cnpj: n }).then(function (d) { DET[it.id] = Object.assign({}, DET[it.id] || {}, { receita: d.receita }); if (ATUAL === it) abrir(it); desenhar(); }).catch(function (e) { toast(e.message); });
+  }
+});
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && $('#camada').innerHTML) { $('#camada').innerHTML = ''; ATUAL = null; } });
+
+/* ---------- login ---------- */
+$('#form-login').addEventListener('submit', function (ev) {
+  ev.preventDefault(); $('#l-erro').textContent = ''; $('#l-ok').textContent = '';
+  if (!sb) { $('#l-erro').textContent = 'Sem conexão. Verifique a internet.'; return; }
+  var senha = $('#l-senha').value;
+  if (!senha) { $('#l-erro').textContent = 'Digite a senha ou peça o link por e-mail.'; return; }
+  $('#bt-entrar').disabled = true;
+  sb.auth.signInWithPassword({ email: $('#l-email').value.trim(), password: senha }).then(function (r) {
+    $('#bt-entrar').disabled = false;
+    if (r.error) { $('#l-erro').textContent = 'E-mail ou senha incorretos.'; return; }
+    SESSAO = r.data.session; entrar();
+  });
+});
+$('#bt-link').addEventListener('click', function () {
+  var email = $('#l-email').value.trim(); $('#l-erro').textContent = ''; $('#l-ok').textContent = '';
+  if (!/@/.test(email)) { $('#l-erro').textContent = 'Digite o seu e-mail primeiro.'; return; }
+  sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/faro/' } }).then(function (r) {
+    if (r.error) $('#l-erro').textContent = 'Não encontrei esse e-mail entre os clientes do Faro.';
+    else $('#l-ok').textContent = 'Pronto! Abra o seu e-mail e clique no link de acesso.';
+  });
+});
+function entrar() {
+  chamar({ acao: 'conta' }).then(function () { telaApp(); }).catch(function (e) { if (e.message !== 'sem acesso') { toast(e.message); telaFora(); } });
+}
+
+(function iniciar() {
+  var cta = 'https://wa.me/' + CONFIG.whatsappVendas + '?text=' + encodeURIComponent(CONFIG.textoAcesso);
+  $('#cta-acesso').href = cta; $('#cta-acesso-2').href = cta;
+  if (DEMO) { CONTA = { email: 'demonstracao@faro', plano: 'demonstração', limite: 300, usadas: 12, valido_ate: null }; telaApp(); return; }
+  try { if (window.supabase) sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey); } catch (e) { sb = null; }
+  if (!sb) { telaFora(); return; }
+  sb.auth.getSession().then(function (r) { SESSAO = r.data && r.data.session; if (SESSAO) entrar(); else telaFora(); });
+  sb.auth.onAuthStateChange(function (evento, s) { if (evento === 'SIGNED_IN' && s && !SESSAO) { SESSAO = s; entrar(); } });
+})();
+</script>
+</body>
+</html>

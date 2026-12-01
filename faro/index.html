@@ -98,7 +98,9 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
 .modos button.on { background: var(--linho); color: var(--petroleo); }
 .busca { display: grid; grid-template-columns: 1.3fr 1fr auto; gap: 10px; }
 @media (max-width: 760px) { .busca { grid-template-columns: 1fr; } }
-.busca input { border: 0; border-radius: 14px; padding: 14px 16px; font-size: 15.5px; }
+.busca input { border: 0; border-radius: 14px; padding: 14px 16px; font-size: 15.5px; background: #fff; color: var(--petroleo); font-weight: 500; }
+.busca input::placeholder { color: rgba(15,42,51,.55); font-weight: 400; opacity: 1; }
+.busca input:focus { outline: 3px solid var(--latao); outline-offset: 0; }
 .busca .bt { border-radius: 14px; padding: 0 26px; font-size: 15px; justify-content: center; min-height: 48px; }
 .sugestoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: rgba(242,238,230,.7); align-items: center; }
 .sugestoes button { border: 1px solid rgba(242,238,230,.25); background: none; color: var(--linho); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; }
@@ -188,6 +190,34 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
 .kb-card:hover { border-color: var(--latao); }
 .kb-card b { font-size: 14px; }
 .kb-card small { color: var(--suave); font-size: 12px; }
+/* CRM da Minha lista: Hoje, jornada e números */
+.kb-cab small { display: block; color: var(--verde); font-weight: 700; font-size: 11.5px; }
+.agenda { display: grid; gap: 8px; }
+.ag-item { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--ln); border-radius: 14px; padding: 10px 14px; }
+.ag-item.atrasado { border-color: rgba(179,65,46,.45); background: rgba(179,65,46,.04); }
+.ag-item .quando { font-weight: 700; font-size: 13px; }
+.ag-item.atrasado .quando { color: var(--verm); }
+.ag-item b { display: block; font-size: 14.5px; }
+.ag-item small { color: var(--suave); font-size: 12.5px; }
+.ag-item .acs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 640px) { .ag-item { grid-template-columns: 1fr; } .ag-item .acs { justify-content: flex-start; } }
+.jornada .grade2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .jornada .grade2 { grid-template-columns: 1fr; } }
+.tipos { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 8px; }
+.tipos button { border: 1px solid var(--ln2); background: #fff; border-radius: 999px; padding: 5px 11px; font-size: 12.5px; font-weight: 600; color: var(--texto); }
+.tipos button.on { background: var(--petroleo); border-color: var(--petroleo); color: var(--linho); }
+.linha-tempo { display: grid; gap: 0; margin-top: 12px; border-left: 2px solid var(--ln2); padding-left: 14px; }
+.linha-tempo div { position: relative; padding: 0 0 12px; font-size: 14px; }
+.linha-tempo div::before { content: ""; position: absolute; left: -20px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--latao); }
+.linha-tempo div.etapa::before { background: var(--petroleo); }
+.linha-tempo small { display: block; color: var(--suave); font-size: 12px; }
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.num { background: #fff; border: 1px solid var(--ln); border-radius: 14px; padding: 14px; }
+.num b { display: block; font-family: var(--serif); font-weight: 400; font-size: 30px; line-height: 1.1; }
+.num span { color: var(--suave); font-size: 12.5px; }
+.barras div { display: grid; grid-template-columns: 120px 1fr 40px; gap: 10px; align-items: center; font-size: 13px; margin: 6px 0; }
+.barras i { display: block; height: 10px; border-radius: 6px; background: var(--latao); min-width: 2px; }
+.barras b { text-align: right; }
 .selo-demo { background: rgba(201,164,110,.2); color: var(--latao-cl); padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
 </style>
 </head>
@@ -257,7 +287,7 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
         <li>Contatos que a empresa publica: telefone, e-mail, WhatsApp e redes</li>
         <li>Instagram comercial: seguidores e quando foi o último post</li>
         <li>Nota de oportunidade com o motivo de cada ponto</li>
-        <li>Sua lista de prospecção, com etapas, anotações e planilha</li>
+        <li>CRM de prospecção: a jornada de cada lead, os retornos do dia e o seu funil</li>
       </ul>
       <p class="nota-lgpd" style="margin-top:26px">O Faro mostra apenas dados de empresas e informações públicas. Use para contato comercial, apresente-se com clareza e respeite quem pedir para não ser contatado (LGPD).</p>
     </div>
@@ -318,7 +348,7 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
   <main class="larg">
     <div class="abas-app">
       <button data-aba="resultados" class="on">Resultados</button>
-      <button data-aba="lista">Minha lista <span id="n-lista"></span></button>
+      <button data-aba="lista">Meus leads <span id="n-lista"></span></button>
       <div class="esp" id="filtros-res">
         <label><input type="checkbox" id="f-tel"> com telefone</label>
         <label><input type="checkbox" id="f-semsite"> sem site</label>
@@ -538,7 +568,7 @@ var listaStore = {
   salvar: function (chave, dados) {
     var ex = LISTA.find(function (x) { return x.chave === chave; });
     if (DEMO) {
-      if (ex) ex.dados = dados; else LISTA.unshift({ id: 'l' + Date.now(), chave: chave, dados: dados, etapa: 'nova', anotacao: '', criado_em: new Date().toISOString() });
+      if (ex) ex.dados = dados; else LISTA.unshift({ id: 'l' + Date.now(), chave: chave, dados: dados, etapa: 'nova', anotacao: '', historico: [], contato: null, valor: null, proxima_acao: null, proxima_data: null, motivo_perda: null, criado_em: new Date().toISOString() });
       localStorage.setItem('faro_demo_lista', JSON.stringify(LISTA)); return Promise.resolve();
     }
     return sb.from('faro_salvos').upsert({ email: CONTA.email, chave: chave, dados: dados }, { onConflict: 'email,chave' }).select().single().then(function (r) {
@@ -612,28 +642,102 @@ function cartao(i) {
       '<button class="bt sm" data-salvar="' + esc(i.id) + '"' + (salvo ? ' disabled' : '') + '>' + (salvo ? 'Salva ✓' : 'Salvar') + '</button></div></div>';
 }
 
-var ETAPAS_LISTA = [['nova', 'Nova'], ['contatar', 'Contatar'], ['em_contato', 'Em contato'], ['cliente', 'Virou cliente'], ['descartada', 'Descartada']];
-var LISTA_MODO = localStorage.getItem('faro_lista_modo') || 'quadro';
+/* =====================================================================
+   MINHA LISTA = CRM de prospecção (Hoje · Quadro · Tabela · Números)
+   Cada empresa salva guarda: etapa, contato, valor, próximo passo (ação + data), motivo da perda e o histórico da jornada.
+   ===================================================================== */
+var ETAPAS_LISTA = [['nova', 'Nova'], ['contatar', 'A contatar'], ['em_contato', 'Em contato'], ['reuniao', 'Reunião'], ['proposta', 'Proposta'], ['cliente', 'Virou cliente'], ['descartada', 'Perdida']];
+var ETAPAS_ABERTAS = ['nova', 'contatar', 'em_contato', 'reuniao', 'proposta'];
+var TIPOS_REG = [['whatsapp', '💬 WhatsApp'], ['ligacao', '📞 Ligação'], ['email', '✉️ E-mail'], ['reuniao', '🤝 Reunião'], ['visita', '📍 Visita'], ['proposta', '📄 Proposta'], ['nota', '📝 Nota']];
+var MOTIVOS_PERDA = ['Sem resposta', 'Preço', 'Não é o momento', 'Já tem fornecedor', 'Sem perfil', 'Outro'];
+var LISTA_MODO = localStorage.getItem('faro_lista_modo') || 'hoje';
+var TIPO_REG = 'whatsapp';
+function nomeEtapa(id) { var e = ETAPAS_LISTA.find(function (x) { return x[0] === id; }); return e ? e[1] : id; }
+function hojeIso(dias) { var d = new Date(); d.setDate(d.getDate() + (dias || 0)); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function atrasado(l) { return l.proxima_data && l.proxima_data < hojeIso(0); }
+function brl(v) { return (+v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }); }
+function nomeTipo(t) { var x = TIPOS_REG.find(function (y) { return y[0] === t; }); return x ? x[1] : t === 'etapa' ? '↪ Etapa' : t; }
+function nomeLead(l) { var it = (l.dados && l.dados.item) || {}; return String(it.nome || '').split(/\s*[|•]\s*|\s+[-–—]\s+/)[0] || it.nome || 'Empresa'; }
+/* histórico = registros novos + conversas de WhatsApp registradas pelas versões anteriores */
+function jornadaDe(l) {
+  var h = (l.historico || []).slice();
+  (l.dados && l.dados.conversas || []).forEach(function (c) {
+    if (!h.some(function (x) { return x.em === c.em; })) h.push({ em: c.em, tipo: 'whatsapp', texto: 'Mensagem aberta no WhatsApp: ' + (c.roteiro || '') });
+  });
+  return h.sort(function (a, b) { return a.em < b.em ? 1 : -1; });
+}
+function ultimoContato(l) { var j = jornadaDe(l).filter(function (x) { return x.tipo !== 'etapa'; }); return j.length ? j[0].em : null; }
+/* registra um acontecimento na jornada (e junta outras mudanças no mesmo salvamento) */
+function registrar(l, tipo, texto, campos) {
+  var h = (l.historico || []).concat([{ em: new Date().toISOString(), tipo: tipo, texto: texto }]).slice(-200);
+  return listaStore.editar(l, Object.assign({ historico: h }, campos || {}));
+}
+function mudarEtapa(l, nova) {
+  if (!l || l.etapa === nova) return Promise.resolve();
+  var campos = { etapa: nova }, extra = '';
+  if (nova === 'descartada') {
+    var m = prompt('Por que essa empresa foi perdida?\n' + MOTIVOS_PERDA.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') + '\n\nDigite o número ou escreva o motivo.');
+    if (m === null) return Promise.reject(new Error('cancelado'));
+    var n = parseInt(m, 10); campos.motivo_perda = (n >= 1 && n <= MOTIVOS_PERDA.length) ? MOTIVOS_PERDA[n - 1] : (m.trim() || 'Outro');
+    campos.proxima_acao = null; campos.proxima_data = null; extra = ' (' + campos.motivo_perda + ')';
+  }
+  if (nova === 'cliente') { campos.proxima_acao = 'Boas-vindas e início'; campos.proxima_data = hojeIso(1); }
+  if ((nova === 'em_contato' || nova === 'reuniao' || nova === 'proposta') && !l.proxima_data) {
+    campos.proxima_acao = nova === 'proposta' ? 'Retorno da proposta' : nova === 'reuniao' ? 'Confirmar a reunião' : 'Retomar a conversa';
+    campos.proxima_data = hojeIso(nova === 'proposta' ? 3 : 2);
+  }
+  return registrar(l, 'etapa', nomeEtapa(l.etapa) + ' → ' + nomeEtapa(nova) + extra, campos);
+}
+
 function cabecalhoLista() {
-  return '<div class="tit" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><span>Minha lista de prospecção</span>' +
-    '<span style="display:flex;gap:6px;flex-wrap:wrap">' +
-    (LISTA.length ? '<span class="seg-l"><button data-lmodo="quadro" class="' + (LISTA_MODO === 'quadro' ? 'on' : '') + '">Quadro</button><button data-lmodo="tabela" class="' + (LISTA_MODO === 'tabela' ? 'on' : '') + '">Tabela</button></span>' +
+  var n = LISTA.filter(function (l) { return ETAPAS_ABERTAS.indexOf(l.etapa) >= 0 && l.proxima_data && l.proxima_data <= hojeIso(0); }).length;
+  return '<div class="tit" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><span>Meus leads · CRM de prospecção</span>' +
+    '<span style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">' +
+    (LISTA.length ? '<span class="seg-l">' + [['hoje', 'Hoje' + (n ? ' (' + n + ')' : '')], ['quadro', 'Quadro'], ['tabela', 'Tabela'], ['numeros', 'Números']].map(function (m) {
+      return '<button data-lmodo="' + m[0] + '" class="' + (LISTA_MODO === m[0] ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</span>' +
       '<button class="bt pri sm" data-fila>💬 Conversar com a lista</button><button class="bt sm" data-csv>Baixar planilha (CSV)</button>' : '') +
     '<button class="bt sm" data-mensagens>Mensagens</button></span></div>';
 }
-/* Pipeline visual: arraste a empresa entre as etapas */
+
+/* Hoje: retornos vencidos e do dia, e quem está sem próximo passo */
+function desenharHoje() {
+  var abertos = LISTA.filter(function (l) { return ETAPAS_ABERTAS.indexOf(l.etapa) >= 0; });
+  var agenda = abertos.filter(function (l) { return l.proxima_data && l.proxima_data <= hojeIso(0); }).sort(function (a, b) { return a.proxima_data < b.proxima_data ? -1 : 1; });
+  var semana = abertos.filter(function (l) { return l.proxima_data && l.proxima_data > hojeIso(0) && l.proxima_data <= hojeIso(7); }).sort(function (a, b) { return a.proxima_data < b.proxima_data ? -1 : 1; });
+  var soltos = abertos.filter(function (l) { return !l.proxima_data && l.etapa !== 'nova'; });
+  var novos = abertos.filter(function (l) { return l.etapa === 'nova' && !l.proxima_data; });
+  var item = function (l, rot) {
+    var at = atrasado(l);
+    return '<div class="ag-item' + (at ? ' atrasado' : '') + '"><div class="quando">' + (rot || (l.proxima_data === hojeIso(0) ? 'Hoje' : at ? 'Atrasado · ' + fmtData(l.proxima_data) : fmtData(l.proxima_data))) + '</div>' +
+      '<div><b>' + esc(nomeLead(l)) + '</b><small>' + esc([l.proxima_acao || (rot ? '' : 'Retomar contato'), nomeEtapa(l.etapa), l.contato, l.valor ? brl(l.valor) : ''].filter(Boolean).join(' · ')) + '</small></div>' +
+      '<div class="acs"><button class="bt esc sm" data-labrir="' + l.id + '">Abrir</button>' + (l.proxima_data ? '<button class="bt sm" data-lfeito="' + l.id + '" title="Marcar o próximo passo como feito">✓ Feito</button><button class="bt sm" data-ladiar="' + l.id + '" title="Adiar 2 dias">+2 dias</button>' : '') + '</div></div>';
+  };
+  $('#area').innerHTML = '<div class="card">' + cabecalhoLista() + '</div>' +
+    '<div class="card" style="margin-top:12px"><div class="tit">Para fazer hoje <span class="pill ' + (agenda.some(atrasado) ? 'verm' : agenda.length ? 'amar' : 'verde') + '">' + agenda.length + '</span></div>' +
+      (agenda.length ? '<div class="agenda">' + agenda.map(function (l) { return item(l); }).join('') + '</div>' : '<p class="vazio" style="padding:0">Nada vencido. 👏 Abra uma empresa e combine o próximo passo para ela aparecer aqui no dia certo.</p>') + '</div>' +
+    (semana.length ? '<div class="card" style="margin-top:12px"><div class="tit">Próximos 7 dias <span class="pill">' + semana.length + '</span></div><div class="agenda">' + semana.map(function (l) { return item(l); }).join('') + '</div></div>' : '') +
+    (soltos.length ? '<div class="card" style="margin-top:12px"><div class="tit">Em andamento sem próximo passo <span class="pill amar">' + soltos.length + '</span></div><p class="vazio" style="padding:0 0 8px">Lead sem data esfria. Abra e combine o próximo passo.</p><div class="agenda">' + soltos.map(function (l) { return item(l, 'Sem data'); }).join('') + '</div></div>' : '') +
+    (novos.length ? '<div class="card" style="margin-top:12px"><div class="tit">Novos na lista <span class="pill">' + novos.length + '</span></div><div class="agenda">' + novos.slice(0, 10).map(function (l) { return item(l, 'Novo'); }).join('') + '</div>' + (novos.length > 10 ? '<p class="vazio" style="padding:8px 0 0">e mais ' + (novos.length - 10) + ' no Quadro. Use "Conversar com a lista" para abordar em sequência.</p>' : '') + '</div>' : '');
+}
+
+/* Quadro (funil): arraste a empresa entre as etapas */
 function desenharQuadro() {
   $('#area').innerHTML = '<div class="card">' + cabecalhoLista() + '</div>' +
     '<div class="kb">' + ETAPAS_LISTA.map(function (e) {
       var ls = LISTA.filter(function (l) { return l.etapa === e[0]; });
-      return '<div class="kb-col" data-kbcol="' + e[0] + '"><div class="kb-cab"><b>' + e[1] + '</b><span>' + ls.length + '</span></div>' +
+      var soma = ls.reduce(function (s, l) { return s + (+l.valor || 0); }, 0);
+      return '<div class="kb-col" data-kbcol="' + e[0] + '"><div class="kb-cab"><div><b>' + e[1] + '</b>' + (soma ? '<small>' + brl(soma) + '</small>' : '') + '</div><span>' + ls.length + '</span></div>' +
         ls.map(function (l) {
-          var it = l.dados.item || {}, det = l.dados.det, dg = diagnostico(it, det), conv = (l.dados.conversas || []).slice(-1)[0];
+          var it = l.dados.item || {}, det = l.dados.det, dg = diagnostico(it, det), uc = ultimoContato(l);
           var wa = telefonesDe(it, det).some(podeWhats);
-          return '<div class="kb-card" draggable="true" data-kbid="' + l.id + '" data-labrir="' + l.id + '"><b>' + esc(it.nome) + '</b>' +
-            '<small>' + esc([it.categoria, (it.endereco || '').split(',').slice(-3, -2).join('').trim()].filter(Boolean).join(' · ')) + '</small>' +
-            '<div class="pills"><span class="pill ' + (dg.geral >= 70 ? 'verde' : dg.geral >= 40 ? 'amar' : 'verm') + '">' + esc(dg.nivel) + '</span>' + (wa ? '<span class="pill verde">WhatsApp</span>' : '') +
-            (conv ? '<span class="pill">💬 ' + fmtData(conv.em) + '</span>' : '') + '</div>' + (l.anotacao ? '<small style="margin-top:6px">📝 ' + esc(l.anotacao) + '</small>' : '') + '</div>';
+          return '<div class="kb-card" draggable="true" data-kbid="' + l.id + '" data-labrir="' + l.id + '"><b>' + esc(nomeLead(l)) + '</b>' +
+            '<small>' + esc(l.contato || [it.categoria, (it.endereco || '').split(',').slice(-3, -2).join('').trim()].filter(Boolean).join(' · ')) + '</small>' +
+            '<div class="pills">' + (l.valor ? '<span class="pill verde">' + brl(l.valor) + '</span>' : '') +
+              (l.proxima_data ? '<span class="pill ' + (atrasado(l) ? 'verm' : l.proxima_data === hojeIso(0) ? 'amar' : '') + '">⏰ ' + fmtData(l.proxima_data) + '</span>' : (ETAPAS_ABERTAS.indexOf(l.etapa) >= 0 && l.etapa !== 'nova' ? '<span class="pill amar">sem próximo passo</span>' : '')) +
+              (l.etapa === 'descartada' && l.motivo_perda ? '<span class="pill">' + esc(l.motivo_perda) + '</span>' : '') +
+              (l.etapa === 'nova' ? '<span class="pill ' + (dg.geral >= 70 ? 'verde' : dg.geral >= 40 ? 'amar' : 'verm') + '">' + esc(dg.nivel) + '</span>' + (wa ? '<span class="pill verde">WhatsApp</span>' : '') : '') +
+              (uc ? '<span class="pill" title="Último contato">💬 ' + fmtData(uc) + '</span>' : '') + '</div>' +
+            (l.proxima_acao && ETAPAS_ABERTAS.indexOf(l.etapa) >= 0 ? '<small style="margin-top:6px">→ ' + esc(l.proxima_acao) + '</small>' : '') + '</div>';
         }).join('') + '</div>';
     }).join('') + '</div>';
   var arr = null;
@@ -648,26 +752,80 @@ function desenharQuadro() {
       ev.preventDefault(); col.classList.remove('alvo');
       var l = LISTA.find(function (x) { return String(x.id) === String(arr); });
       if (!l || l.etapa === col.dataset.kbcol) return;
-      listaStore.editar(l, { etapa: col.dataset.kbcol }).then(function () { toast('Movida para ' + col.querySelector('b').textContent); desenharQuadro(); }).catch(function (e) { toast(e.message); });
+      mudarEtapa(l, col.dataset.kbcol).then(function () { toast('Movida para ' + nomeEtapa(col.dataset.kbcol)); desenharQuadro(); }).catch(function (e) { if (e.message !== 'cancelado') toast(e.message); });
     });
   });
 }
+
+/* Números: o funil da sua prospecção */
+function desenharNumeros() {
+  var por = {}; ETAPAS_LISTA.forEach(function (e) { por[e[0]] = LISTA.filter(function (l) { return l.etapa === e[0]; }); });
+  var ganhos = por.cliente.length, perdidos = por.descartada.length;
+  var abordados = LISTA.filter(function (l) { return l.etapa !== 'nova' && l.etapa !== 'contatar'; }).length;
+  var emAberto = por.proposta.concat(por.reuniao).reduce(function (s, l) { return s + (+l.valor || 0); }, 0);
+  var fechado = por.cliente.reduce(function (s, l) { return s + (+l.valor || 0); }, 0);
+  var desde = function (dias) { var lim = new Date(Date.now() - dias * 864e5).toISOString(); return LISTA.reduce(function (s, l) { return s + jornadaDe(l).filter(function (h) { return h.tipo !== 'etapa' && h.em >= lim; }).length; }, 0); };
+  var perdas = {}; por.descartada.forEach(function (l) { var m = l.motivo_perda || 'Sem motivo'; perdas[m] = (perdas[m] || 0) + 1; });
+  var max = Math.max.apply(null, ETAPAS_LISTA.map(function (e) { return por[e[0]].length; }).concat([1]));
+  var maxP = Math.max.apply(null, Object.keys(perdas).map(function (k) { return perdas[k]; }).concat([1]));
+  $('#area').innerHTML = '<div class="card">' + cabecalhoLista() + '</div>' +
+    '<div class="nums" style="margin-top:12px">' +
+      '<div class="num"><b>' + LISTA.length + '</b><span>empresas na lista</span></div>' +
+      '<div class="num"><b>' + abordados + '</b><span>já abordadas (' + (LISTA.length ? Math.round(abordados / LISTA.length * 100) : 0) + '%)</span></div>' +
+      '<div class="num"><b>' + desde(7) + '</b><span>contatos registrados em 7 dias (' + desde(30) + ' em 30)</span></div>' +
+      '<div class="num"><b>' + ganhos + '</b><span>viraram cliente' + (ganhos + perdidos ? ' · ' + Math.round(ganhos / (ganhos + perdidos) * 100) + '% das decididas' : '') + '</span></div>' +
+      '<div class="num"><b>' + brl(emAberto) + '</b><span>em reunião e proposta</span></div>' +
+      '<div class="num"><b>' + brl(fechado) + '</b><span>fechado</span></div></div>' +
+    '<div class="card" style="margin-top:12px"><div class="tit">Funil</div><div class="barras">' + ETAPAS_LISTA.map(function (e) {
+      return '<div><span>' + e[1] + '</span><i style="width:' + Math.round(por[e[0]].length / max * 100) + '%;' + (e[0] === 'descartada' ? 'background:var(--verm)' : e[0] === 'cliente' ? 'background:var(--verde)' : '') + '"></i><b>' + por[e[0]].length + '</b></div>'; }).join('') + '</div></div>' +
+    (perdidos ? '<div class="card" style="margin-top:12px"><div class="tit">Por que perdemos</div><div class="barras">' + Object.keys(perdas).sort(function (a, b) { return perdas[b] - perdas[a]; }).map(function (k) {
+      return '<div><span>' + esc(k) + '</span><i style="width:' + Math.round(perdas[k] / maxP * 100) + '%;background:var(--verm)"></i><b>' + perdas[k] + '</b></div>'; }).join('') + '</div></div>' : '');
+}
+
 function desenharLista() {
-  if (LISTA_MODO === 'quadro' && LISTA.length) return desenharQuadro();
+  if (!LISTA.length) { $('#area').innerHTML = '<div class="card">' + cabecalhoLista() + '<p class="vazio">Sua lista está vazia. Nos resultados, clique em "Salvar" nas empresas que quer acompanhar. Aqui você registra cada contato, combina o próximo passo e acompanha o funil.</p></div>'; return; }
+  if (LISTA_MODO === 'hoje') return desenharHoje();
+  if (LISTA_MODO === 'quadro') return desenharQuadro();
+  if (LISTA_MODO === 'numeros') return desenharNumeros();
   $('#area').innerHTML = '<div class="card">' + cabecalhoLista() +
-    (LISTA.length ? '<div class="rolar"><table class="tab"><thead><tr><th>Empresa</th><th>Oport.</th><th>Contato</th><th>Etapa</th><th>Anotação</th><th></th></tr></thead><tbody>' +
+    '<div class="rolar"><table class="tab"><thead><tr><th>Empresa</th><th>Oport.</th><th>Contato</th><th>Etapa</th><th>Próximo passo</th><th>Valor</th><th>Anotação</th><th></th></tr></thead><tbody>' +
       LISTA.map(function (l) {
         var d = l.dados || {}, i = d.item || {}, det = d.det || null, op = oportunidade(i, det);
         var tel = i.telefone || (det && det.receita && det.receita.telefone) || '';
-        return '<tr><td><b>' + esc(i.nome) + '</b><div class="info" style="color:var(--suave);font-size:12.5px">' + esc(i.categoria || '') + (det && det.receita && det.receita.cnpj ? ' · ' + fmtCnpj(det.receita.cnpj) : '') + '</div></td>' +
+        return '<tr><td><b>' + esc(nomeLead(l)) + '</b><div class="info" style="color:var(--suave);font-size:12.5px">' + esc([l.contato, i.categoria].filter(Boolean).join(' · ')) + (det && det.receita && det.receita.cnpj ? ' · ' + fmtCnpj(det.receita.cnpj) : '') + '</div></td>' +
           '<td><span class="pill ' + (op.nivel === 'alta' ? 'verde' : op.nivel === 'media' ? 'amar' : '') + '">' + op.n + '</span></td>' +
           '<td style="white-space:nowrap">' + esc(tel ? fmtTel(tel) : '—') + '</td>' +
           '<td><select data-letapa="' + l.id + '">' + ETAPAS_LISTA.map(function (e) { return '<option value="' + e[0] + '"' + (l.etapa === e[0] ? ' selected' : '') + '>' + e[1] + '</option>'; }).join('') + '</select></td>' +
+          '<td style="min-width:150px">' + (l.proxima_data ? '<span class="pill ' + (atrasado(l) ? 'verm' : '') + '">' + fmtData(l.proxima_data) + '</span> ' : '') + esc(l.proxima_acao || '') + '</td>' +
+          '<td style="white-space:nowrap">' + (l.valor ? brl(l.valor) : '—') + '</td>' +
           '<td><input data-lnota="' + l.id + '" value="' + esc(l.anotacao || '') + '" placeholder="Anotar..."></td>' +
           '<td style="white-space:nowrap"><button class="bt sm" data-labrir="' + l.id + '">Abrir</button> <button class="bt sm" data-lapagar="' + l.id + '" title="Tirar da lista">×</button></td></tr>';
-      }).join('') + '</tbody></table></div>'
-      : '<p class="vazio">Sua lista está vazia. Nos resultados, clique em "Salvar" nas empresas que quer acompanhar.</p>') + '</div>';
+      }).join('') + '</tbody></table></div></div>';
 }
+
+/* Cartão "Jornada" dentro da gaveta da empresa (só para quem está na lista) */
+function jornadaHtml(l) {
+  var j = jornadaDe(l);
+  return '<div class="card jornada" id="card-jornada"><div class="tit" style="justify-content:space-between;flex-wrap:wrap"><span>Jornada com este lead</span><span class="pill ' + (l.etapa === 'cliente' ? 'verde' : l.etapa === 'descartada' ? 'verm' : '') + '">' + esc(nomeEtapa(l.etapa)) + '</span></div>' +
+    '<form id="form-jornada" data-lid="' + l.id + '" style="display:grid;gap:10px">' +
+      '<div class="grade2"><div class="campo"><label>Etapa</label><select name="etapa">' + ETAPAS_LISTA.map(function (e) { return '<option value="' + e[0] + '"' + (l.etapa === e[0] ? ' selected' : '') + '>' + e[1] + '</option>'; }).join('') + '</select></div>' +
+      '<div class="campo"><label>Com quem você fala</label><input name="contato" maxlength="120" value="' + esc(l.contato || '') + '" placeholder="Ex.: Dra. Ana (sócia)"></div></div>' +
+      '<div class="grade2"><div class="campo"><label>Próximo passo</label><input name="proxima_acao" maxlength="160" value="' + esc(l.proxima_acao || '') + '" placeholder="Ex.: Ligar para apresentar a proposta"></div>' +
+      '<div class="campo"><label>Quando</label><input name="proxima_data" type="date" value="' + esc(l.proxima_data || '') + '"></div></div>' +
+      '<div class="grade2"><div class="campo"><label>Valor do negócio (R$)</label><input name="valor" type="number" min="0" step="1" value="' + (l.valor != null ? esc(l.valor) : '') + '" placeholder="Opcional"></div>' +
+      (l.etapa === 'descartada' ? '<div class="campo"><label>Motivo da perda</label><input name="motivo_perda" maxlength="120" value="' + esc(l.motivo_perda || '') + '"></div>' : '<div></div>') + '</div>' +
+      '<div><button class="bt esc sm" type="submit">Salvar jornada</button></div></form>' +
+    '<div style="margin-top:16px;border-top:1px solid var(--ln);padding-top:12px"><div class="campo"><label>Registrar contato</label></div>' +
+      '<div class="tipos">' + TIPOS_REG.map(function (t) { return '<button type="button" data-tiporeg="' + t[0] + '" class="' + (TIPO_REG === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+      '<textarea id="reg-texto" rows="2" maxlength="600" style="width:100%;border:1px solid var(--ln2);border-radius:12px;padding:10px" placeholder="O que aconteceu? Ex.: falei com a sócia, pediu proposta até sexta"></textarea>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button class="bt pri sm" type="button" data-registrar="' + l.id + '">Registrar</button>' +
+      '<label style="font-size:12.5px;color:var(--suave);display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="reg-retorno" checked> combinar retorno em <select id="reg-dias" style="border:1px solid var(--ln2);border-radius:8px;padding:2px 6px"><option value="1">1 dia</option><option value="2">2 dias</option><option value="3" selected>3 dias</option><option value="7">7 dias</option><option value="14">14 dias</option></select></label></div></div>' +
+    (j.length ? '<div class="linha-tempo">' + j.map(function (h) {
+      return '<div class="' + (h.tipo === 'etapa' ? 'etapa' : '') + '">' + esc(h.texto) + '<small>' + new Date(h.em).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) + ' · ' + esc(nomeTipo(h.tipo)) + '</small></div>'; }).join('') + '</div>'
+      : '<p class="vazio" style="padding:10px 0 0">Nenhum contato registrado ainda. Cada ligação, mensagem ou reunião registrada aqui monta a história do lead.</p>') +
+    '</div>';
+}
+function leadDoItem(item) { return item ? LISTA.find(function (x) { return x.chave === item.id; }) : null; }
 
 /* ---------- gaveta da empresa ---------- */
 var ATUAL = null;
@@ -691,6 +849,7 @@ function abrir(item) {
       '<button class="bt fant sm" data-semelhantes="' + esc(item.id) + '">Semelhantes</button>' +
       '<button class="bt pri sm" data-salvar="' + esc(item.id) + '"' + (salvo && det ? ' disabled' : '') + '>' + (salvo && det ? 'Na sua lista ✓' : 'Salvar na lista') + '</button></div></div>' +
     '<div class="g-corpo" id="g-corpo">' +
+      (leadDoItem(item) ? jornadaHtml(leadDoItem(item)) : '') +
       '<div class="card"><div class="tit">Nota de oportunidade <span class="pill ' + (op.nivel === 'alta' ? 'verde' : op.nivel === 'media' ? 'amar' : '') + '">' + op.n + ' de 100</span></div>' +
         (op.motivos.length ? '<ul class="motivos">' + op.motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '<p class="vazio" style="padding:0">Nenhum sinal forte de oportunidade ainda.</p>') +
         (det ? '' : '<p class="vazio" style="padding:6px 0 0">A nota completa aparece depois da consulta.</p>') + '</div>' +
@@ -838,9 +997,10 @@ function registrarConversa(item, det, numero, roteiro) {
   var garante = l ? Promise.resolve() : listaStore.salvar(item.id, { item: item, det: det || null });
   return garante.then(function () {
     l = LISTA.find(function (x) { return x.chave === item.id; });
-    var dados = Object.assign({}, l.dados);
-    dados.conversas = (dados.conversas || []).concat([{ em: new Date().toISOString(), canal: 'whatsapp', numero: numero, roteiro: roteiro }]);
-    return listaStore.editar(l, { dados: dados, etapa: l.etapa === 'nova' || l.etapa === 'contatar' ? 'em_contato' : l.etapa });
+    var campos = {};
+    if (l.etapa === 'nova' || l.etapa === 'contatar') campos.etapa = 'em_contato';
+    if (!l.proxima_data) { campos.proxima_acao = 'Ver se respondeu e retomar'; campos.proxima_data = hojeIso(2); }
+    return registrar(l, 'whatsapp', 'Mensagem aberta no WhatsApp (' + fmtTel(numero) + '): ' + roteiro, campos);
   });
 }
 function abrirWhats(numero, texto) { window.open('https://wa.me/55' + numero + '?text=' + encodeURIComponent(texto), '_blank', 'noopener'); }
@@ -913,7 +1073,7 @@ function ativarModo(m) {
 function achar(id) { return RES.find(function (x) { return String(x.id) === String(id); }) || (LISTA.find(function (l) { return l.chave === id; }) || { dados: {} }).dados.item; }
 function csv() {
   var q = function (v) { v = v == null ? '' : String(v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  var cab = ['Nome (Google)', 'Nome fantasia', 'Razão social', 'CNPJ', 'Titular / sócios', 'Categoria', 'Atividade (Receita)', 'Porte', 'Regime', 'Abertura', 'Endereço', 'Telefones', 'WhatsApp provável', 'E-mails', 'Site', 'Instagram', 'Facebook', 'Nota Google', 'Avaliações', 'Oportunidade', 'Etapa', 'Conversas', 'Anotação'];
+  var cab = ['Nome (Google)', 'Nome fantasia', 'Razão social', 'CNPJ', 'Titular / sócios', 'Categoria', 'Atividade (Receita)', 'Porte', 'Regime', 'Abertura', 'Endereço', 'Telefones', 'WhatsApp provável', 'E-mails', 'Site', 'Instagram', 'Facebook', 'Nota Google', 'Avaliações', 'Oportunidade', 'Etapa', 'Com quem fala', 'Valor', 'Próximo passo', 'Data do próximo passo', 'Motivo da perda', 'Contatos registrados', 'Último contato', 'Anotação'];
   var linhas = LISTA.map(function (l) {
     var i = l.dados.item || {}, d = l.dados.det || {}, rf = d.receita || {}, st = d.site || {};
     var tels = telefonesDe(i, d), emails = [].concat(st.emails || [], rf.email ? [rf.email] : []);
@@ -921,7 +1081,8 @@ function csv() {
     return [i.nome, rf.fantasia, rf.razao, rf.cnpj ? fmtCnpj(rf.cnpj) : '', pessoas.join(', '), i.categoria, rf.cnae, rf.porte, rf.mei ? 'MEI' : rf.simples ? 'Simples' : '', rf.abertura ? fmtData(rf.abertura) : '',
       [rf.endereco, rf.bairro, rf.municipio, rf.uf].filter(Boolean).join(', ') || i.endereco, tels.map(function (t) { return fmtTel(t.n); }).join(', '), tels.filter(podeWhats).map(function (t) { return fmtTel(t.n); }).join(', '),
       emails.filter(function (x, k, a) { return a.indexOf(x) === k; }).join(', '), st.url || i.site, d.instagram ? '@' + d.instagram.usuario : (i.instagram ? '@' + i.instagram : ''), i.facebook || st.facebook || '',
-      i.nota, i.avaliacoes, oportunidade(i, l.dados.det).n, l.etapa, (l.dados.conversas || []).length, l.anotacao].map(q).join(';');
+      i.nota, i.avaliacoes, oportunidade(i, l.dados.det).n, nomeEtapa(l.etapa), l.contato, l.valor, l.proxima_acao, fmtData(l.proxima_data), l.motivo_perda,
+      jornadaDe(l).filter(function (h) { return h.tipo !== 'etapa'; }).length, fmtData(ultimoContato(l)), l.anotacao].map(q).join(';');
   });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['﻿' + cab.join(';') + '\n' + linhas.join('\n')], { type: 'text/csv;charset=utf-8' }));
@@ -949,6 +1110,34 @@ document.addEventListener('click', function (ev) {
     el.disabled = true;
     listaStore.salvar(item.id, { item: item, det: DET[item.id] || null }).then(function () { toast('Salva na sua lista'); desenhar(); if (ATUAL === item) abrir(item); })
       .catch(function (e) { el.disabled = false; toast('Não consegui salvar: ' + (e.message || e)); });
+    return;
+  }
+  /* CRM: concluir ou adiar o próximo passo, escolher o tipo de registro e registrar um contato */
+  if ((el = t.closest('[data-lfeito]'))) {
+    var lf0 = LISTA.find(function (x) { return String(x.id) === el.dataset.lfeito; });
+    if (lf0) registrar(lf0, 'nota', 'Feito: ' + (lf0.proxima_acao || 'próximo passo'), { proxima_acao: null, proxima_data: null })
+      .then(function () { toast('Feito. Abra a empresa para combinar o próximo passo'); desenhar(); }).catch(function (e) { toast(e.message); });
+    return;
+  }
+  if ((el = t.closest('[data-ladiar]'))) {
+    var la = LISTA.find(function (x) { return String(x.id) === el.dataset.ladiar; });
+    if (la) { var nd = new Date(Math.max(Date.now(), new Date(la.proxima_data + 'T12:00:00').getTime()) + 2 * 864e5).toISOString().slice(0, 10);
+      registrar(la, 'nota', 'Adiado para ' + fmtData(nd) + ': ' + (la.proxima_acao || ''), { proxima_data: nd }).then(function () { toast('Adiado para ' + fmtData(nd)); desenhar(); }).catch(function (e) { toast(e.message); }); }
+    return;
+  }
+  if ((el = t.closest('[data-tiporeg]'))) { TIPO_REG = el.dataset.tiporeg; document.querySelectorAll('[data-tiporeg]').forEach(function (b) { b.classList.toggle('on', b === el); }); return; }
+  if ((el = t.closest('[data-registrar]'))) {
+    var lr = LISTA.find(function (x) { return String(x.id) === el.dataset.registrar; }), txt0 = ($('#reg-texto').value || '').trim();
+    if (!lr) return;
+    if (!txt0) { toast('Escreva o que aconteceu'); $('#reg-texto').focus(); return; }
+    var cmp = {};
+    if ($('#reg-retorno') && $('#reg-retorno').checked) { cmp.proxima_data = hojeIso(+$('#reg-dias').value || 3); if (!lr.proxima_acao) cmp.proxima_acao = 'Retomar contato'; }
+    if (TIPO_REG !== 'nota' && (lr.etapa === 'nova' || lr.etapa === 'contatar')) cmp.etapa = 'em_contato';
+    if (TIPO_REG === 'reuniao' && ETAPAS_ABERTAS.indexOf(lr.etapa) >= 0 && lr.etapa !== 'proposta') cmp.etapa = 'reuniao';
+    if (TIPO_REG === 'proposta' && ETAPAS_ABERTAS.indexOf(lr.etapa) >= 0) cmp.etapa = 'proposta';
+    el.disabled = true;
+    registrar(lr, TIPO_REG, txt0, cmp).then(function () { toast('Contato registrado'); desenhar(); if (ATUAL) abrir(ATUAL); })
+      .catch(function (e) { el.disabled = false; toast('Não consegui registrar: ' + (e.message || e)); });
     return;
   }
   if ((el = t.closest('[data-labrir]'))) { var l = LISTA.find(function (x) { return String(x.id) === el.dataset.labrir; }); if (l) { var it = l.dados.item; if (l.dados.det) DET[it.id] = l.dados.det; abrir(it); } return; }
@@ -983,10 +1172,28 @@ document.addEventListener('change', function (ev) {
     if (alvo.item) $('#wa-txt').value = montarMensagem(roteiros()[+t.value].x, alvo.item, alvo.det);
     return;
   }
-  if (t.dataset.letapa) { var l = LISTA.find(function (x) { return String(x.id) === t.dataset.letapa; }); if (l) listaStore.editar(l, { etapa: t.value }).then(function () { toast('Etapa atualizada'); }).catch(function (e) { toast(e.message); }); }
+  if (t.dataset.letapa) { var l = LISTA.find(function (x) { return String(x.id) === t.dataset.letapa; }); if (l) mudarEtapa(l, t.value).then(function () { toast('Etapa atualizada'); desenhar(); }).catch(function (e) { if (e.message !== 'cancelado') toast(e.message); desenhar(); }); }
   if (t.dataset.lnota) { var l2 = LISTA.find(function (x) { return String(x.id) === t.dataset.lnota; }); if (l2) listaStore.editar(l2, { anotacao: t.value.trim() || null }).then(function () { toast('Anotação salva'); }).catch(function (e) { toast(e.message); }); }
 });
 document.addEventListener('submit', function (ev) {
+  if (ev.target.id === 'form-jornada') {
+    ev.preventDefault();
+    var fj = new FormData(ev.target), lj = LISTA.find(function (x) { return String(x.id) === ev.target.dataset.lid; });
+    if (!lj) return;
+    var vv = String(fj.get('valor') || '').trim();
+    var cj = { contato: String(fj.get('contato') || '').trim() || null, proxima_acao: String(fj.get('proxima_acao') || '').trim() || null,
+      proxima_data: String(fj.get('proxima_data') || '') || null, valor: vv === '' ? null : Math.max(0, +vv) };
+    if (fj.has('motivo_perda')) cj.motivo_perda = String(fj.get('motivo_perda') || '').trim() || null;
+    if (cj.proxima_acao && !cj.proxima_data) cj.proxima_data = hojeIso(1);
+    var novaEt = String(fj.get('etapa'));
+    // mudou de etapa sem preencher o próximo passo: fica o sugerido pela etapa nova
+    if (novaEt !== lj.etapa && !cj.proxima_acao && !cj.proxima_data) { delete cj.proxima_acao; delete cj.proxima_data; }
+    var passo = novaEt !== lj.etapa ? mudarEtapa(lj, novaEt) : Promise.resolve();
+    passo.then(function () { return listaStore.editar(lj, cj); })
+      .then(function () { toast('Jornada salva'); desenhar(); if (ATUAL) abrir(ATUAL); })
+      .catch(function (e) { if (e.message !== 'cancelado') toast('Não consegui salvar: ' + (e.message || e)); });
+    return;
+  }
   if (ev.target.id === 'form-rot') {
     ev.preventDefault();
     var f = new FormData(ev.target), lst = [];
@@ -1059,7 +1266,7 @@ function modalAssinar(codigo) {
       '<div class="rp-linha"><span>Valor</span><b>R$ ' + Number(p.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + ' por mês</b></div>' +
       '<div class="rp-linha"><span>Consultas</span><b>' + Number(p.buscas_mes).toLocaleString('pt-BR') + ' por mês</b></div>' +
       '<div class="rp-linha"><span>Cobrança</span><b>Cartão de crédito, todo mês</b></div>' +
-      '<ul><li>Empresas por segmento, nome ou CNPJ, com nota de oportunidade</li><li>Sócios da Receita, contatos públicos e Instagram comercial</li><li>Lista de prospecção com etapas e planilha</li><li>Buscas repetidas não gastam consultas</li></ul>' +
+      '<ul><li>Empresas por segmento, nome ou CNPJ, com nota de oportunidade</li><li>Sócios da Receita, contatos públicos e Instagram comercial</li><li>CRM de prospecção: histórico de contatos, próximos passos e funil</li><li>Buscas repetidas não gastam consultas</li></ul>' +
       '<p>Sem fidelidade: cancele quando quiser no Mercado Pago, e o acesso vale até o fim do mês pago. O acesso é liberado para o e-mail abaixo assim que o pagamento for aprovado.</p></div>' +
     '<div class="campo"><label>Seu nome</label><input name="nome" autocomplete="name"></div>' +
     '<div class="campo"><label>E-mail de acesso ao Faro *</label><input name="email" type="email" required autocomplete="email"></div>' +

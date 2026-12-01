@@ -467,11 +467,16 @@ function chamar(corpo) {
       else ok({ receita: demoDados.det({ id: 'd9', nome: 'Sua Empresa (exemplo)', endereco: ', Natal' }).receita, conta: CONTA });
     }, 700); });
   }
-  return fetch(CONFIG.supabaseUrl + '/functions/v1/faro', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + SESSAO.access_token },
-    body: JSON.stringify(corpo)
+  // O login vence a cada hora: pega sempre a sessão atual (o Supabase renova sozinho se precisar)
+  var sessaoAtual = sb ? sb.auth.getSession().then(function (r) { if (r.data && r.data.session) SESSAO = r.data.session; return SESSAO; }) : Promise.resolve(SESSAO);
+  return sessaoAtual.then(function (s) {
+    return fetch(CONFIG.supabaseUrl + '/functions/v1/faro', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: CONFIG.supabaseAnonKey, Authorization: 'Bearer ' + s.access_token },
+      body: JSON.stringify(corpo)
+    });
   }).then(function (r) {
+    if (r.status === 401) throw new Error('Seu login venceu. Atualize a página (F5) e entre de novo, se pedir.');
     return r.json().catch(function () { return {}; }).then(function (d) {
       if (d.conta) { CONTA = d.conta; mostrarConta(); }
       if (r.status === 403) { telaSemAcesso(); throw new Error('sem acesso'); }
@@ -1065,7 +1070,10 @@ function entrar() {
   carregarPlanos();
   if (!sb) { telaFora(); return; }
   sb.auth.getSession().then(function (r) { SESSAO = r.data && r.data.session; if (SESSAO) entrar(); else telaFora(); });
-  sb.auth.onAuthStateChange(function (evento, s) { if (evento === 'SIGNED_IN' && s && !SESSAO) { SESSAO = s; entrar(); } });
+  sb.auth.onAuthStateChange(function (evento, s) {
+    if (evento === 'SIGNED_IN' && s && !SESSAO) { SESSAO = s; entrar(); return; }
+    if (s) SESSAO = s; // TOKEN_REFRESHED: guarda o login renovado
+  });
 })();
 </script>
 </body>

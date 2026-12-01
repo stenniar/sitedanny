@@ -352,7 +352,7 @@ var demoDados = {
   itens: [
     { id: 'd1', nome: 'Sorriso Atlântico Odontologia (exemplo)', endereco: 'Av. Eng. Roberto Freire, Ponta Negra, Natal - RN', telefone: '(84) 3200-0001', site: '', nota: 4.8, avaliacoes: 312, categoria: 'Dentista' },
     { id: 'd2', nome: 'Clínica Dente Leve (exemplo)', endereco: 'R. Mossoró, Tirol, Natal - RN', telefone: '(84) 3200-0002', site: 'www.exemplo-denteleve.com.br', nota: 4.1, avaliacoes: 87, categoria: 'Clínica odontológica' },
-    { id: 'd3', nome: 'Odonto Potiguar Centro (exemplo)', endereco: 'Av. Rio Branco, Cidade Alta, Natal - RN', telefone: '', site: '', nota: 4.6, avaliacoes: 41, categoria: 'Dentista' },
+    { id: 'd3', nome: 'Odonto Potiguar Centro (exemplo)', endereco: 'Av. Rio Branco, Cidade Alta, Natal - RN', telefone: '', site: '', instagram: 'exemplo_odonto', nota: 4.6, avaliacoes: 41, categoria: 'Dentista' },
     { id: 'd4', nome: 'Instituto Sorrir Bem (exemplo)', endereco: 'Av. Prudente de Morais, Lagoa Nova, Natal - RN', telefone: '(84) 3200-0004', site: 'www.exemplo-sorrirbem.com.br', nota: 4.9, avaliacoes: 156, categoria: 'Clínica odontológica' },
     { id: 'd5', nome: 'Ortodontia Capim Macio (exemplo)', endereco: 'R. Missionário Gunnar Vingren, Capim Macio, Natal - RN', telefone: '(84) 3200-0005', site: '', nota: 3.9, avaliacoes: 23, categoria: 'Ortodontista' }
   ],
@@ -360,9 +360,16 @@ var demoDados = {
     var semente = parseInt(String(item.id).replace(/\D/g, ''), 10) || 1;
     return {
       site: item.site ? { url: url(item.site), lido: true, cnpjs: ['00000000000' + (100 + semente)], emails: ['contato@' + item.site.replace(/^www\./, '')], whatsapps: semente % 2 ? [] : ['5584900000000'], instagram: 'exemplo_' + semente, facebook: '', linkedin: '' } : null,
-      receita: { cnpj: '0000000000' + (1000 + semente), razao: item.nome.replace(' (exemplo)', '').toUpperCase() + ' LTDA', fantasia: item.nome, situacao: 'ATIVA', abertura: (2010 + semente % 10) + '-03-15', porte: 'MICRO EMPRESA', cnae: '8630-5/04 · Atividade odontológica', cnae_descricao: 'Atividade odontológica', municipio: 'NATAL', uf: 'RN', bairro: 'Ponta Negra', telefone: '', email: '',
-        socios: [{ nome: 'Ana Exemplo da Silva', qualificacao: 'Sócio-Administrador', desde: '2015-03-15' }, { nome: 'Bruno Exemplo Souza', qualificacao: 'Sócio', desde: '2018-07-01' }] },
-      instagram: { usuario: 'exemplo_' + semente, url: 'https://www.instagram.com/', seguidores: 1200 * semente, posts: 140, ultimo_post: new Date(Date.now() - semente * 12 * 864e5).toISOString() }
+      receita: semente === 3
+        ? { cnpj: '00000000000103', razao: '45.123.456 CARLA EXEMPLO MENDES', fantasia: 'ODONTO POTIGUAR', situacao: 'ATIVA', situacao_desde: '2021-05-10', abertura: '2021-05-10', porte: 'MICRO EMPRESA', natureza: '213-5 - Empresário (Individual)', mei: true, simples: true, capital: 5000,
+            cnae: '8630-5/04 · Atividade odontológica', cnae_descricao: 'Atividade odontológica', cnaes_secundarios: [], endereco: 'AVENIDA RIO BRANCO, 100', bairro: 'CIDADE ALTA', cep: '59025000', municipio: 'NATAL', uf: 'RN',
+            telefone: '84988880003', telefone2: '', email: 'odontopotiguar@gmail.com', titular: 'CARLA EXEMPLO MENDES', socios: [] }
+        : { cnpj: '0000000000' + (1000 + semente), razao: item.nome.replace(' (exemplo)', '').toUpperCase() + ' LTDA', fantasia: item.nome.replace(' (exemplo)', '').toUpperCase(), situacao: 'ATIVA', situacao_desde: (2010 + semente % 10) + '-03-15', abertura: (2010 + semente % 10) + '-03-15', porte: 'MICRO EMPRESA', natureza: '206-2 - Sociedade Empresária Limitada', simples: true, mei: false, capital: 50000 * semente,
+            cnae: '8630-5/04 · Atividade odontológica', cnae_descricao: 'Atividade odontológica', cnaes_secundarios: ['8650-0/99 · Atividades de profissionais da área de saúde', '4773-3/00 · Comércio varejista de artigos médicos e ortopédicos'],
+            endereco: 'RUA EXEMPLO, ' + (100 * semente), bairro: 'PONTA NEGRA', cep: '59090000', municipio: 'NATAL', uf: 'RN', telefone: '8432000' + String(semente).padStart(3, '0'), telefone2: '8499990000' + semente, email: 'financeiro@exemplo.com.br', titular: '',
+            socios: [{ nome: 'ANA EXEMPLO DA SILVA', qualificacao: 'Sócio-Administrador', desde: '2015-03-15', faixa_etaria: 'Entre 41 a 50 anos' }, { nome: 'BRUNO EXEMPLO SOUZA', qualificacao: 'Sócio', desde: '2018-07-01', faixa_etaria: 'Entre 31 a 40 anos' }] },
+      instagram: { usuario: item.instagram || 'exemplo_' + semente, url: 'https://www.instagram.com/', seguidores: 1200 * semente, posts: 140, ultimo_post: new Date(Date.now() - semente * 12 * 864e5).toISOString() },
+      governo: { consultado: true, sancoes: [], contratos: semente === 4 ? 2 : 0, contratos_ate15: false, exemplos: semente === 4 ? [{ orgao: 'Ministério da Saúde (exemplo)', objeto: 'Atendimento odontológico (exemplo)' }] : [] }
     };
   }
 };
@@ -371,7 +378,16 @@ function chamar(corpo) {
   if (DEMO) {
     return new Promise(function (ok) { setTimeout(function () {
       if (corpo.acao === 'buscar') ok({ fonte: 'demo', itens: demoDados.itens, proxima: null, conta: CONTA });
-      else if (corpo.acao === 'detalhar') ok(Object.assign(demoDados.det(corpo.item), { conta: CONTA }));
+      else if (corpo.acao === 'detalhar') {
+        var dd = demoDados.det(corpo.item);
+        if (corpo.item.id === 'd1') { // exemplo de dúvida: a pessoa escolhe a razão social certa
+          dd.receita = null; dd.governo = null;
+          dd.casamento = { escolhido: null, candidatos: [
+            { cnpj: '00000000001001', razao: 'SORRISO ATLANTICO ODONTOLOGIA LTDA', fantasia: 'SORRISO ATLANTICO', bairro: 'PONTA NEGRA', metodo: 'nome', confianca: 0.71 },
+            { cnpj: '00000000002002', razao: 'ATLANTICO SORRISOS CLINICA LTDA', fantasia: 'ATLANTICO SORRISOS', bairro: 'CAPIM MACIO', metodo: 'nome', confianca: 0.62 }] };
+        } else if (!corpo.item.site) dd.casamento = { candidatos: [], escolhido: { metodo: 'telefone', cnpj: dd.receita.cnpj } };
+        ok(Object.assign(dd, { conta: CONTA }));
+      }
       else ok({ receita: demoDados.det({ id: 'd9', nome: 'Sua Empresa (exemplo)', endereco: ', Natal' }).receita, conta: CONTA });
     }, 700); });
   }
@@ -460,12 +476,17 @@ function desenhar() {
     (PROXIMA ? '<div style="text-align:center;margin:16px 0"><button class="bt" data-mais>' + (CARREGANDO ? 'Carregando...' : 'Carregar mais empresas') + '</button></div>' : '');
 }
 function cartao(i) {
-  var op = oportunidade(i, DET[i.id]), salvo = LISTA.some(function (x) { return x.chave === i.id; });
+  var det = DET[i.id], rf = det && det.receita && !det.receita.erro ? det.receita : null;
+  var op = oportunidade(i, det), salvo = LISTA.some(function (x) { return x.chave === i.id; });
+  var temWa = telefonesDe(i, det).some(podeWhats);
   return '<div class="emp"><div class="nota-op ' + op.nivel + '" title="' + esc(op.motivos.join(' · ')) + '"><b>' + op.n + '</b><small>oportunidade</small></div>' +
-    '<div><h3>' + esc(i.nome) + '</h3><div class="info">' + esc([i.categoria, i.endereco].filter(Boolean).join(' · ')) + '</div>' +
+    '<div><h3>' + esc(i.nome) + '</h3>' +
+    (rf ? '<div class="info"><b style="color:var(--texto)">' + esc(rf.razao) + '</b> · CNPJ ' + esc(fmtCnpj(rf.cnpj)) + (rf.titular ? ' · titular ' + esc(rf.titular) : (rf.socios || []).length ? ' · ' + rf.socios.length + ' sócio(s)' : '') + '</div>' : '') +
+    '<div class="info">' + esc([i.categoria, i.endereco].filter(Boolean).join(' · ')) + '</div>' +
     '<div class="pills">' + (i.nota ? '<span class="pill">★ ' + String(i.nota).replace('.', ',') + ' · ' + (i.avaliacoes || 0) + ' avaliações</span>' : '') +
       (i.telefone ? '<span class="pill">☎ ' + esc(i.telefone) + '</span>' : '<span class="pill amar">sem telefone</span>') +
-      (i.site ? '<span class="pill verde">tem site</span>' : '<span class="pill verm">sem site</span>') + (DET[i.id] ? '<span class="pill verde">detalhada</span>' : '') + '</div></div>' +
+      (temWa ? '<span class="pill verde">WhatsApp</span>' : '') + (i.instagram ? '<span class="pill">Instagram</span>' : '') +
+      (i.site ? '<span class="pill verde">tem site</span>' : '<span class="pill verm">sem site</span>') + (det ? '<span class="pill verde">detalhada</span>' : '') + '</div></div>' +
     '<div class="acs"><button class="bt esc sm" data-abrir="' + esc(i.id) + '">Abrir</button><button class="bt sm" data-semelhantes="' + esc(i.id) + '">Semelhantes</button>' +
       '<button class="bt sm" data-salvar="' + esc(i.id) + '"' + (salvo ? ' disabled' : '') + '>' + (salvo ? 'Salva ✓' : 'Salvar') + '</button></div></div>';
 }
@@ -473,7 +494,7 @@ function cartao(i) {
 var ETAPAS_LISTA = [['nova', 'Nova'], ['contatar', 'Contatar'], ['em_contato', 'Em contato'], ['cliente', 'Virou cliente'], ['descartada', 'Descartada']];
 function desenharLista() {
   $('#area').innerHTML = '<div class="card"><div class="tit" style="justify-content:space-between"><span>Minha lista de prospecção</span>' +
-    (LISTA.length ? '<button class="bt sm" data-csv>Baixar planilha (CSV)</button>' : '') + '</div>' +
+    '<span style="display:flex;gap:6px;flex-wrap:wrap">' + (LISTA.length ? '<button class="bt pri sm" data-fila>💬 Conversar com a lista</button><button class="bt sm" data-csv>Baixar planilha (CSV)</button>' : '') + '<button class="bt sm" data-mensagens>Mensagens</button></span></div>' +
     (LISTA.length ? '<div class="rolar"><table class="tab"><thead><tr><th>Empresa</th><th>Oport.</th><th>Contato</th><th>Etapa</th><th>Anotação</th><th></th></tr></thead><tbody>' +
       LISTA.map(function (l) {
         var d = l.dados || {}, i = d.item || {}, det = d.det || null, op = oportunidade(i, det);
@@ -496,7 +517,7 @@ function abrir(item) {
   var corpo;
   if (!det) {
     corpo = '<div class="card"><div class="carregando"><i></i>Lendo o site, consultando a Receita e o Instagram...</div></div>';
-    chamar({ acao: 'detalhar', item: { id: item.id, nome: item.nome, site: item.site, instagram: item.instagram || '', cnpj: item.cnpj || '' } })
+    chamar({ acao: 'detalhar', item: { id: item.id, nome: item.nome, site: item.site, instagram: item.instagram || '', facebook: item.facebook || '', whatsapp: item.whatsapp || '', telefone: item.telefone || '', endereco: item.endereco || '', cnpj: item.cnpj || '' } })
       .then(function (d) { DET[item.id] = d; if (ATUAL === item) abrir(item); desenhar(); })
       .catch(function (e) { if (ATUAL === item) $('#g-corpo').innerHTML = '<div class="card"><p class="erro">' + esc(e.message) + '</p></div>'; });
   } else corpo = corpoDetalhe(item, det);
@@ -517,39 +538,171 @@ function abrir(item) {
 }
 function linha(k, v) { return v || v === 0 ? '<div><span>' + esc(k) + '</span><span>' + v + '</span></div>' : ''; }
 function corpoDetalhe(item, det) {
-  var rf = det.receita, st = det.site, ig = det.instagram;
-  var tels = [item.telefone, rf && rf.telefone && fmtTel(rf.telefone)].filter(Boolean);
+  var rf = det.receita, st = det.site, ig = det.instagram, gov = det.governo;
+  var tels = telefonesDe(item, det);
   var emails = [].concat(st && st.emails || [], rf && rf.email ? [rf.email] : []).filter(function (x, i, a) { return x && a.indexOf(x) === i; });
-  var was = (st && st.whatsapps) || [];
+  var fb = item.facebook || (st && st.facebook);
   var contatos = '<div class="card"><div class="tit">Contatos públicos da empresa</div><div class="dados">' +
-    linha('Telefone', esc(tels.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' · '))) +
-    linha('WhatsApp', was.map(function (w) { return '<a href="' + linkWa(w) + '" target="_blank" rel="noopener">' + esc(fmtTel(w)) + '</a>'; }).join(' · ')) +
+    linha('Telefones', tels.map(function (t) { return esc(fmtTel(t.n)) + ' <span class="pill' + (t.wa ? ' verde' : '') + '">' + (t.wa ? 'WhatsApp' : t.celular ? 'celular' : 'fixo') + '</span> <small style="color:var(--suave)">' + esc(t.origem) + '</small>'; }).join('<br>')) +
     linha('E-mail', emails.map(function (e) { return '<a href="mailto:' + esc(e) + '">' + esc(e) + '</a>'; }).join('<br>')) +
-    linha('Site', st && st.url ? '<a href="' + esc(url(st.url)) + '" target="_blank" rel="noopener">' + esc(st.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' + (st.lido ? '' : ' <span class="pill amar">não abriu</span>') : '') +
+    linha('Site', st && st.url ? '<a href="' + esc(url(st.url)) + '" target="_blank" rel="noopener">' + esc(st.url.replace(/^https?:\/\//, '').replace(/\/$/, '')) + '</a>' + (st.origem ? ' <small style="color:var(--suave)">(achado pelo ' + esc(st.origem) + ')</small>' : '') + (st.lido ? '' : ' <span class="pill amar">não abriu</span>') : '') +
     linha('Instagram', ig ? '<a href="' + esc(url(ig.url)) + '" target="_blank" rel="noopener">@' + esc(ig.usuario) + '</a>' : '') +
-    linha('Facebook', st && st.facebook ? '<a href="https://www.facebook.com/' + esc(st.facebook) + '" target="_blank" rel="noopener">' + esc(st.facebook) + '</a>' : '') +
+    linha('Facebook', fb ? '<a href="https://www.facebook.com/' + esc(fb) + '" target="_blank" rel="noopener">' + esc(fb) + '</a>' : '') +
     linha('LinkedIn da empresa', st && st.linkedin ? '<a href="https://www.linkedin.com/company/' + esc(st.linkedin) + '" target="_blank" rel="noopener">' + esc(st.linkedin) + '</a>' : '') +
-    '</div>' + (!tels.length && !emails.length && !was.length ? '<p class="vazio" style="padding:8px 0 0">Nenhum contato público encontrado.</p>' : '') + '</div>';
+    '</div>' + (!tels.length && !emails.length ? '<p class="vazio" style="padding:8px 0 0">Nenhum contato público encontrado.</p>' : '') + '</div>';
+  var conversa = cartaoWhatsapp(item, det, tels);
+  var governo = '';
+  if (gov) {
+    governo = '<div class="card"><div class="tit">Governo federal <span class="pill">Portal da Transparência</span></div><div class="dados">' +
+      linha('Sanções (CEIS/CNEP)', gov.sancoes.length ? '<span class="pill verm">' + gov.sancoes.length + ' registro(s)</span><br>' + gov.sancoes.map(function (s) { return esc(s.cadastro + (s.orgao ? ' · ' + s.orgao : '') + (s.inicio ? ' · desde ' + s.inicio : '')); }).join('<br>') : (gov.consultado ? '<span class="pill verde">nenhuma</span>' : '')) +
+      linha('Contratos federais', gov.contratos ? (gov.contratos_ate15 ? '15 ou mais' : gov.contratos) + ' contrato(s)<br>' + gov.exemplos.map(function (c) { return '<small>' + esc((c.orgao || '') + (c.objeto ? ': ' + c.objeto : '')) + '</small>'; }).join('<br>') : 'nenhum encontrado') +
+      '</div></div>';
+  }
   var insta = ig && ig.seguidores != null ? '<div class="card"><div class="tit">Instagram comercial</div><div class="dados">' +
     linha('Seguidores', (+ig.seguidores).toLocaleString('pt-BR')) + linha('Publicações', ig.posts) +
     linha('Último post', ig.ultimo_post ? fmtData(ig.ultimo_post) + ' (há ' + diasDesde(ig.ultimo_post) + ' dias)' : '') + '</div></div>' : '';
   var receita;
   if (rf && !rf.erro) {
-    receita = '<div class="card"><div class="tit">Receita Federal</div><div class="dados">' +
-      linha('CNPJ', esc(fmtCnpj(rf.cnpj))) + linha('Razão social', esc(rf.razao)) + linha('Situação', esc(rf.situacao)) +
-      linha('Abertura', rf.abertura ? fmtData(rf.abertura) + ' (' + anosDesde(rf.abertura) + ' anos)' : '') + linha('Porte', esc(rf.porte)) +
-      linha('Atividade', esc(rf.cnae)) + linha('Cidade', esc([rf.bairro, rf.municipio, rf.uf].filter(Boolean).join(' · '))) + '</div></div>' +
-      '<div class="card"><div class="tit">Quem decide (quadro de sócios)</div>' +
+    var regime = rf.mei ? 'MEI' : rf.simples ? 'Simples Nacional' : rf.simples === false ? 'Fora do Simples' : '';
+    var cs = det.casamento, esc0 = cs && cs.escolhido;
+    var selo = esc0 ? '<span class="pill verde">' + (esc0.metodo === 'telefone' ? 'ligado pelo telefone' : esc0.metodo === 'manual' ? 'escolhido por você' : 'ligado pelo nome · ' + Math.round(esc0.confianca * 100) + '%') + '</span>' : '';
+    var outros = cs && cs.candidatos ? cs.candidatos.filter(function (c) { return c.cnpj !== rf.cnpj; }) : [];
+    receita = '<div class="card"><div class="tit">Receita Federal ' + selo + '</div>' +
+      (outros.length ? '<details style="margin:-4px 0 8px;font-size:13px"><summary style="cursor:pointer;color:var(--acento)">Não é esta empresa? Ver outras parecidas</summary>' + candidatosHtml(outros) + '</details>' : '') + '<div class="dados">' +
+      linha('CNPJ', esc(fmtCnpj(rf.cnpj)) + (rf.matriz ? ' <small style="color:var(--suave)">' + esc(rf.matriz) + '</small>' : '')) +
+      linha('Razão social', esc(rf.razao)) + linha('Nome fantasia', esc(rf.fantasia)) +
+      linha('Situação', esc(rf.situacao) + (rf.situacao_desde ? ' desde ' + fmtData(rf.situacao_desde) : '')) +
+      linha('Abertura', rf.abertura ? fmtData(rf.abertura) + ' (' + anosDesde(rf.abertura) + ' anos)' : '') +
+      linha('Porte', esc(rf.porte)) + linha('Regime', esc(regime)) + linha('Natureza jurídica', esc(rf.natureza)) +
+      linha('Capital social', rf.capital ? 'R$ ' + Number(rf.capital).toLocaleString('pt-BR') : '') +
+      linha('Atividade principal', esc(rf.cnae)) +
+      linha('Outras atividades', (rf.cnaes_secundarios || []).length ? '<small>' + rf.cnaes_secundarios.map(esc).join('<br>') + '</small>' : '') +
+      linha('Endereço', esc([rf.endereco, rf.bairro, rf.municipio, rf.uf].filter(Boolean).join(' · ')) + (rf.cep ? ' · CEP ' + esc(rf.cep) : '')) +
+      '</div></div>' +
+      '<div class="card"><div class="tit">Quem decide</div>' +
+      (rf.titular ? '<div class="socio"><div><b>' + esc(rf.titular) + '</b><small>Titular (' + (rf.mei ? 'MEI' : 'empresário individual') + ') · nome que consta na razão social</small></div>' +
+        '<a class="bt sm" href="' + esc(linkLinkedin(rf.titular, '')) + '" target="_blank" rel="noopener">Achar no LinkedIn</a></div>' : '') +
       ((rf.socios || []).length ? rf.socios.map(function (s) {
-        return '<div class="socio"><div><b>' + esc(s.nome) + '</b><small>' + esc(s.qualificacao) + (s.desde ? ' · desde ' + fmtData(s.desde) : '') + '</small></div>' +
+        return '<div class="socio"><div><b>' + esc(s.nome) + '</b><small>' + esc(s.qualificacao) + (s.desde ? ' · desde ' + fmtData(s.desde) : '') + (s.faixa_etaria ? ' · ' + esc(s.faixa_etaria) : '') + (s.representante ? ' · representante: ' + esc(s.representante) : '') + '</small></div>' +
           '<a class="bt sm" href="' + esc(linkLinkedin(s.nome, rf.fantasia || '')) + '" target="_blank" rel="noopener">Achar no LinkedIn</a></div>';
-      }).join('') : '<p class="vazio" style="padding:0">A Receita não informa sócios para este tipo de empresa.</p>') + '</div>';
+      }).join('') : (rf.titular ? '' : '<p class="vazio" style="padding:0">A Receita não informa sócios para este tipo de empresa.</p>')) + '</div>';
   } else {
-    receita = '<div class="card"><div class="tit">Receita Federal</div><p class="vazio" style="padding:0 0 10px">' + (rf && rf.erro ? esc(rf.erro) + '. ' : 'Não achei o CNPJ no site desta empresa. ') + 'Se você souber, digite para ver os sócios:</p>' +
+    var cands = det.casamento && det.casamento.candidatos || [];
+    receita = '<div class="card"><div class="tit">Receita Federal</div>' +
+      (cands.length ? '<p class="vazio" style="padding:0 0 6px">Encontrei estas empresas parecidas na Receita. Qual é esta?</p>' + candidatosHtml(cands) + '<p class="vazio" style="padding:10px 0 6px">Nenhuma? Digite o CNPJ, se souber:</p>'
+        : '<p class="vazio" style="padding:0 0 10px">' + (rf && rf.erro ? esc(rf.erro) + '. ' : 'Não achei o CNPJ pelo site, pelo telefone nem pelo nome. ') + 'Se você souber, digite para ver os sócios:</p>') +
       '<form id="form-cnpj" style="display:flex;gap:8px"><input id="i-cnpj" placeholder="00.000.000/0000-00" style="flex:1;border:1px solid var(--ln2);border-radius:12px;padding:9px 12px"><button class="bt esc sm" type="submit">Consultar</button></form></div>';
   }
-  return receita + contatos + insta +
-    '<p class="vazio" style="padding:0;font-size:12.5px">Fontes: ' + (item.fonte === 'osm' ? 'OpenStreetMap' : 'Google') + ', Receita Federal (BrasilAPI), site e redes da própria empresa. Dados públicos, para contato comercial.</p>';
+  return conversa + receita + contatos + insta + governo +
+    '<p class="vazio" style="padding:0;font-size:12.5px">Fontes: ' + (item.fonte === 'osm' ? 'OpenStreetMap' : item.fonte === 'receita' ? 'Receita Federal' : 'Google') + ', Receita Federal (BrasilAPI), site e redes da própria empresa' + (gov ? ', Portal da Transparência' : '') + '. Dados públicos, para contato comercial.</p>';
+}
+
+function escolherCnpj(n) {
+  var it = ATUAL; if (!it) return; it.cnpj = n;
+  toast('Consultando a Receita...');
+  chamar({ acao: 'cnpj', cnpj: n }).then(function (d) {
+    var ant = DET[it.id] || {}, cs = ant.casamento || { candidatos: [] };
+    DET[it.id] = Object.assign({}, ant, { receita: d.receita, governo: d.governo || ant.governo || null, casamento: { candidatos: cs.candidatos || [], escolhido: { metodo: 'manual', cnpj: n } } });
+    if (!ant.instagram && d.instagram) DET[it.id].instagram = d.instagram;
+    if (!ant.site && d.site) DET[it.id].site = d.site;
+    if (ATUAL === it) abrir(it); desenhar();
+  }).catch(function (e) { toast(e.message); });
+}
+function candidatosHtml(l) {
+  return l.map(function (c) {
+    return '<div class="socio"><div><b>' + esc(c.fantasia || c.razao) + '</b><small>' + esc(c.razao) + ' · CNPJ ' + esc(fmtCnpj(c.cnpj)) + (c.bairro ? ' · ' + esc(c.bairro) : '') +
+      ' · ' + (c.metodo === 'telefone' ? 'mesmo telefone' : 'nome ' + Math.round(c.confianca * 100) + '% parecido') + '</small></div>' +
+      '<button class="bt sm" data-cnpj-escolher="' + esc(c.cnpj) + '">É esta</button></div>';
+  }).join('');
+}
+
+/* =====================================================================
+   WHATSAPP: mensagem pronta, aberta no SEU WhatsApp (uma por vez, enviada por você)
+   ===================================================================== */
+function telefonesDe(item, det) {
+  var l = [];
+  var add = function (n, origem, ehWa) {
+    n = String(n || '').replace(/\D/g, ''); if (n.indexOf('55') === 0 && n.length >= 12) n = n.slice(2);
+    if (n.length < 10 || n.length > 11) return;
+    var ex = l.find(function (x) { return x.n === n; });
+    if (ex) { if (ehWa) ex.wa = true; return; }
+    var cel = n.length === 11 && n.charAt(2) === '9';
+    l.push({ n: n, origem: origem, celular: cel, wa: !!ehWa });
+  };
+  add(item.whatsapp, 'WhatsApp no Google', true);
+  ((det && det.site && det.site.whatsapps) || []).forEach(function (w) { add(w, 'botão de WhatsApp do site', true); });
+  add(item.telefone, 'Google');
+  if (det && det.receita) { add(det.receita.telefone, 'Receita'); add(det.receita.telefone2, 'Receita'); }
+  return l.sort(function (a, b) { return (b.wa - a.wa) || (b.celular - a.celular); });
+}
+function podeWhats(t) { return t.wa || t.celular; }
+var ROTEIROS_PADRAO = [
+  { t: 'Primeiro contato', x: '{saudacao} Aqui é {meu_nome}. Encontrei a {empresa} e gostei do trabalho de vocês. Posso te mandar uma ideia rápida para atrair mais clientes? Se preferir não receber mensagens, é só me avisar.' },
+  { t: 'Com o ponto de melhoria', x: '{saudacao} Aqui é {meu_nome}. Olhando a {empresa} na internet, notei um ponto que costuma custar vendas: {motivo}. Se fizer sentido, te explico em 10 minutos como ajustar. Pode ser?' },
+  { t: 'Retomada', x: '{saudacao} Passando para saber se você viu minha mensagem sobre a {empresa}. Se não for o momento, sem problema, é só me avisar.' }
+];
+function roteiros() { try { var r = JSON.parse(localStorage.getItem('faro_roteiros') || 'null'); return Array.isArray(r) && r.length ? r : ROTEIROS_PADRAO; } catch (e) { return ROTEIROS_PADRAO; } }
+function meuNome() { return localStorage.getItem('faro_meu_nome') || ''; }
+function contatoDe(det) {
+  var rf = det && det.receita; if (!rf) return '';
+  var n = rf.titular || ((rf.socios || []).find(function (s) { return /administrador/i.test(s.qualificacao); }) || (rf.socios || [])[0] || {}).nome || '';
+  n = String(n).trim().split(/\s+/)[0] || '';
+  return n ? n.charAt(0).toUpperCase() + n.slice(1).toLowerCase() : '';
+}
+function montarMensagem(modelo, item, det) {
+  var c = contatoDe(det), op = oportunidade(item, det);
+  var motivo = op.motivos[0] ? op.motivos[0].replace(/:.*$/, '').toLowerCase() : 'organizar o atendimento para não perder clientes';
+  return modelo.replace(/\{saudacao\}/g, c ? 'Olá, ' + c + '!' : 'Olá!').replace(/\{empresa\}/g, item.nome || 'sua empresa')
+    .replace(/\{meu_nome\}/g, meuNome() || '(seu nome)').replace(/\{motivo\}/g, motivo).replace(/\{contato\}/g, c);
+}
+function cartaoWhatsapp(item, det, tels) {
+  var cand = tels.filter(podeWhats);
+  if (!tels.length) return '<div class="card"><div class="tit">Conversar no WhatsApp</div><p class="vazio" style="padding:0">Nenhum telefone público encontrado.</p></div>';
+  var rs = roteiros();
+  return '<div class="card" id="card-wa"><div class="tit">Conversar no WhatsApp <span class="pill ' + (cand.length ? 'verde' : 'amar') + '">' + (cand.length ? cand.length + ' número(s) com WhatsApp provável' : 'só telefone fixo') + '</span></div>' +
+    '<div class="campo"><label>Número</label><select id="wa-num">' + tels.map(function (t) { return '<option value="' + t.n + '">' + esc(fmtTel(t.n)) + ' · ' + (t.wa ? 'WhatsApp' : t.celular ? 'celular' : 'fixo') + ' (' + esc(t.origem) + ')</option>'; }).join('') + '</select></div>' +
+    '<div class="campo" style="margin-top:8px"><label>Mensagem</label><select id="wa-rot">' + rs.map(function (r, i) { return '<option value="' + i + '">' + esc(r.t) + '</option>'; }).join('') + '</select></div>' +
+    '<textarea id="wa-txt" rows="4" style="width:100%;margin-top:8px;border:1px solid var(--ln2);border-radius:12px;padding:10px">' + esc(montarMensagem(rs[0].x, item, det)) + '</textarea>' +
+    (meuNome() ? '' : '<p class="vazio" style="padding:4px 0;color:var(--amar)">Dica: em "Minha lista → Mensagens" coloque o seu nome para assinar as mensagens.</p>') +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="bt pri sm" data-wa-abrir>Abrir no WhatsApp</button></div>' +
+    '<p class="vazio" style="padding:6px 0 0;font-size:12.5px">Abre a conversa no seu WhatsApp com o texto pronto; você confere e envia. A empresa vai para a sua lista como "Em contato".</p></div>';
+}
+function registrarConversa(item, det, numero, roteiro) {
+  var l = LISTA.find(function (x) { return x.chave === item.id; });
+  var garante = l ? Promise.resolve() : listaStore.salvar(item.id, { item: item, det: det || null });
+  return garante.then(function () {
+    l = LISTA.find(function (x) { return x.chave === item.id; });
+    var dados = Object.assign({}, l.dados);
+    dados.conversas = (dados.conversas || []).concat([{ em: new Date().toISOString(), canal: 'whatsapp', numero: numero, roteiro: roteiro }]);
+    return listaStore.editar(l, { dados: dados, etapa: l.etapa === 'nova' || l.etapa === 'contatar' ? 'em_contato' : l.etapa });
+  });
+}
+function abrirWhats(numero, texto) { window.open('https://wa.me/55' + numero + '?text=' + encodeURIComponent(texto), '_blank', 'noopener'); }
+
+/* Fila: percorre a sua lista, um contato por vez */
+var FILA = [], FILA_I = 0;
+function filaMontar() {
+  FILA = LISTA.filter(function (l) { return (l.etapa === 'nova' || l.etapa === 'contatar') && telefonesDe(l.dados.item || {}, l.dados.det).some(podeWhats); });
+  FILA_I = 0;
+}
+function filaDesenhar() {
+  if (FILA_I >= FILA.length) { $('#camada').innerHTML = '<div class="modal"><div class="card"><h2 style="font-size:24px">Fila concluída 👏</h2><p style="color:var(--suave);margin:0">Você abriu conversa com todos os contatos com WhatsApp da lista. As empresas estão como "Em contato".</p><button class="bt esc" data-fechar>Fechar</button></div></div>'; desenhar(); return; }
+  var l = FILA[FILA_I], it = l.dados.item, det = l.dados.det, tels = telefonesDe(it, det).filter(podeWhats), rs = roteiros();
+  $('#camada').innerHTML = '<div class="modal"><div class="card"><div class="tit" style="justify-content:space-between"><span>Fila de conversas</span><span class="pill">' + (FILA_I + 1) + ' de ' + FILA.length + '</span></div>' +
+    '<h2 style="font-size:22px">' + esc(it.nome) + '</h2><div class="info" style="color:var(--suave);font-size:13px">' + esc([it.categoria, it.endereco].filter(Boolean).join(' · ')) + '</div>' +
+    '<div class="campo"><label>Número</label><select id="wa-num">' + tels.map(function (t) { return '<option value="' + t.n + '">' + esc(fmtTel(t.n)) + ' (' + esc(t.origem) + ')</option>'; }).join('') + '</select></div>' +
+    '<div class="campo"><label>Mensagem</label><select id="wa-rot">' + rs.map(function (r, i) { return '<option value="' + i + '">' + esc(r.t) + '</option>'; }).join('') + '</select></div>' +
+    '<textarea id="wa-txt" rows="5" style="width:100%;border:1px solid var(--ln2);border-radius:12px;padding:10px">' + esc(montarMensagem(rs[0].x, it, det)) + '</textarea>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt pri" data-fila-abrir>Abrir no WhatsApp e ir para a próxima</button><button class="bt" data-fila-pular>Pular</button><button class="bt" data-fechar>Parar</button></div>' +
+    '<p style="margin:0;font-size:12px;color:var(--suave)">Envie com calma, em ritmo de pessoa (algumas por hora). Disparo em massa faz o WhatsApp bloquear o número.</p></div></div>';
+}
+function modalMensagens() {
+  var rs = roteiros();
+  $('#camada').innerHTML = '<div class="modal"><form class="card" id="form-rot" style="width:min(620px,100%)"><h2 style="font-size:24px">Mensagens do WhatsApp</h2>' +
+    '<div class="campo"><label>Seu nome (assina as mensagens)</label><input name="meu_nome" value="' + esc(meuNome()) + '" placeholder="Ex.: Danny Araújo, da Danny Araújo Consultoria"></div>' +
+    rs.map(function (r, i) { return '<div class="campo"><label>Mensagem ' + (i + 1) + '</label><input name="t' + i + '" value="' + esc(r.t) + '"><textarea name="x' + i + '" rows="3" style="margin-top:4px">' + esc(r.x) + '</textarea></div>'; }).join('') +
+    '<p style="margin:0;font-size:12.5px;color:var(--suave)">Use {saudacao} (Olá, Ana!), {empresa}, {meu_nome}, {motivo} (o ponto de melhoria da nota) e {contato} (primeiro nome do sócio).</p>' +
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt esc" type="submit">Salvar</button><button class="bt" type="button" data-rot-padrao>Voltar ao padrão</button><button class="bt" type="button" data-fechar>Cancelar</button></div></form></div>';
 }
 
 /* ---------- busca ---------- */
@@ -569,8 +722,8 @@ function buscarCnpj(cnpj) {
   chamar({ acao: 'cnpj', cnpj: cnpj }).then(function (d) {
     var rf = d.receita;
     if (!rf || rf.erro) throw new Error(rf && rf.erro ? rf.erro : 'CNPJ não encontrado');
-    var item = { id: 'c:' + rf.cnpj, fonte: 'receita', cnpj: rf.cnpj, nome: rf.fantasia || rf.razao, endereco: [rf.bairro, rf.municipio, rf.uf].filter(Boolean).join(', '), telefone: rf.telefone ? fmtTel(rf.telefone) : '', site: '', nota: null, avaliacoes: 0, categoria: rf.cnae_descricao };
-    DET[item.id] = { receita: rf, site: null, instagram: null };
+    var item = { id: 'c:' + rf.cnpj, fonte: 'receita', cnpj: rf.cnpj, nome: rf.fantasia || rf.razao, endereco: [rf.endereco, rf.bairro, rf.municipio, rf.uf].filter(Boolean).join(', '), telefone: rf.telefone ? fmtTel(rf.telefone) : '', site: d.site && d.site.url ? d.site.url : '', instagram: d.instagram ? d.instagram.usuario : '', nota: null, avaliacoes: 0, categoria: rf.cnae_descricao };
+    DET[item.id] = { receita: rf, site: d.site || null, instagram: d.instagram || null, governo: d.governo || null };
     RES = [item]; ULTIMA = { termo: item.nome, local: rf.municipio + ' ' + rf.uf, fonte: 'receita' };
     CARREGANDO = false; desenhar(); abrir(item);
     toast('Use "Semelhantes" para ver os concorrentes da região');
@@ -594,11 +747,15 @@ function ativarModo(m) {
 function achar(id) { return RES.find(function (x) { return String(x.id) === String(id); }) || (LISTA.find(function (l) { return l.chave === id; }) || { dados: {} }).dados.item; }
 function csv() {
   var q = function (v) { v = v == null ? '' : String(v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
-  var cab = ['Empresa', 'Categoria', 'Endereço', 'Telefone', 'Site', 'Nota Google', 'Avaliações', 'CNPJ', 'Razão social', 'Sócios', 'E-mails', 'WhatsApp', 'Instagram', 'Oportunidade', 'Etapa', 'Anotação'];
+  var cab = ['Nome (Google)', 'Nome fantasia', 'Razão social', 'CNPJ', 'Titular / sócios', 'Categoria', 'Atividade (Receita)', 'Porte', 'Regime', 'Abertura', 'Endereço', 'Telefones', 'WhatsApp provável', 'E-mails', 'Site', 'Instagram', 'Facebook', 'Nota Google', 'Avaliações', 'Oportunidade', 'Etapa', 'Conversas', 'Anotação'];
   var linhas = LISTA.map(function (l) {
     var i = l.dados.item || {}, d = l.dados.det || {}, rf = d.receita || {}, st = d.site || {};
-    return [i.nome, i.categoria, i.endereco, i.telefone, i.site, i.nota, i.avaliacoes, rf.cnpj ? fmtCnpj(rf.cnpj) : '', rf.razao, (rf.socios || []).map(function (s) { return s.nome; }).join(', '),
-      (st.emails || []).join(', '), (st.whatsapps || []).join(', '), d.instagram ? '@' + d.instagram.usuario : '', oportunidade(i, l.dados.det).n, l.etapa, l.anotacao].map(q).join(';');
+    var tels = telefonesDe(i, d), emails = [].concat(st.emails || [], rf.email ? [rf.email] : []);
+    var pessoas = [].concat(rf.titular ? [rf.titular + ' (titular)'] : [], (rf.socios || []).map(function (s) { return s.nome + (s.qualificacao ? ' (' + s.qualificacao + ')' : ''); }));
+    return [i.nome, rf.fantasia, rf.razao, rf.cnpj ? fmtCnpj(rf.cnpj) : '', pessoas.join(', '), i.categoria, rf.cnae, rf.porte, rf.mei ? 'MEI' : rf.simples ? 'Simples' : '', rf.abertura ? fmtData(rf.abertura) : '',
+      [rf.endereco, rf.bairro, rf.municipio, rf.uf].filter(Boolean).join(', ') || i.endereco, tels.map(function (t) { return fmtTel(t.n); }).join(', '), tels.filter(podeWhats).map(function (t) { return fmtTel(t.n); }).join(', '),
+      emails.filter(function (x, k, a) { return a.indexOf(x) === k; }).join(', '), st.url || i.site, d.instagram ? '@' + d.instagram.usuario : (i.instagram ? '@' + i.instagram : ''), i.facebook || st.facebook || '',
+      i.nota, i.avaliacoes, oportunidade(i, l.dados.det).n, l.etapa, (l.dados.conversas || []).length, l.anotacao].map(q).join(';');
   });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob(['﻿' + cab.join(';') + '\n' + linhas.join('\n')], { type: 'text/csv;charset=utf-8' }));
@@ -626,15 +783,45 @@ document.addEventListener('click', function (ev) {
   if ((el = t.closest('[data-labrir]'))) { var l = LISTA.find(function (x) { return String(x.id) === el.dataset.labrir; }); if (l) { var it = l.dados.item; if (l.dados.det) DET[it.id] = l.dados.det; abrir(it); } return; }
   if ((el = t.closest('[data-lapagar]'))) { var l2 = LISTA.find(function (x) { return String(x.id) === el.dataset.lapagar; }); if (l2) listaStore.apagar(l2).then(desenhar).catch(function (e) { toast(e.message); }); return; }
   if (t.closest('[data-csv]')) { csv(); return; }
+  if (t.closest('[data-wa-abrir]') && ATUAL) {
+    var num = $('#wa-num').value, txt = $('#wa-txt').value, rot = $('#wa-rot').selectedOptions[0].text, it0 = ATUAL;
+    abrirWhats(num, txt);
+    registrarConversa(it0, DET[it0.id], num, rot).then(function () { toast('Conversa registrada na sua lista'); desenhar(); }).catch(function (e) { toast(e.message || 'Não consegui registrar'); });
+    return;
+  }
+  if ((el = t.closest('[data-cnpj-escolher]'))) { escolherCnpj(el.dataset.cnpjEscolher); return; }
+  if (t.closest('[data-fila]')) { filaMontar(); if (!FILA.length) { toast('Nenhuma empresa "Nova" ou "Contatar" com WhatsApp na lista'); return; } filaDesenhar(); return; }
+  if (t.closest('[data-fila-abrir]')) {
+    var lf = FILA[FILA_I], n2 = $('#wa-num').value, t2 = $('#wa-txt').value, r2 = $('#wa-rot').selectedOptions[0].text;
+    abrirWhats(n2, t2);
+    registrarConversa(lf.dados.item, lf.dados.det, n2, r2).catch(function () {});
+    FILA_I++; filaDesenhar(); return;
+  }
+  if (t.closest('[data-fila-pular]')) { FILA_I++; filaDesenhar(); return; }
+  if (t.closest('[data-mensagens]')) { modalMensagens(); return; }
+  if (t.closest('[data-rot-padrao]')) { localStorage.removeItem('faro_roteiros'); modalMensagens(); return; }
   if (t.closest('[data-sair]') || t.id === 'bt-sair') { if (DEMO) { location.href = '/faro/'; return; } sb.auth.signOut().then(function () { location.href = '/faro/'; }); return; }
 });
 document.addEventListener('change', function (ev) {
   var t = ev.target;
   if (t.id === 'f-tel' || t.id === 'f-semsite' || t.id === 'f-ord') { desenhar(); return; }
+  if (t.id === 'wa-rot') {
+    var fila = $('[data-fila-abrir]'), alvo = fila ? FILA[FILA_I].dados : { item: ATUAL, det: ATUAL && DET[ATUAL.id] };
+    if (alvo.item) $('#wa-txt').value = montarMensagem(roteiros()[+t.value].x, alvo.item, alvo.det);
+    return;
+  }
   if (t.dataset.letapa) { var l = LISTA.find(function (x) { return String(x.id) === t.dataset.letapa; }); if (l) listaStore.editar(l, { etapa: t.value }).then(function () { toast('Etapa atualizada'); }).catch(function (e) { toast(e.message); }); }
   if (t.dataset.lnota) { var l2 = LISTA.find(function (x) { return String(x.id) === t.dataset.lnota; }); if (l2) listaStore.editar(l2, { anotacao: t.value.trim() || null }).then(function () { toast('Anotação salva'); }).catch(function (e) { toast(e.message); }); }
 });
 document.addEventListener('submit', function (ev) {
+  if (ev.target.id === 'form-rot') {
+    ev.preventDefault();
+    var f = new FormData(ev.target), lst = [];
+    roteiros().forEach(function (_, i) { var tt = String(f.get('t' + i) || '').trim(), xx = String(f.get('x' + i) || '').trim(); if (tt && xx) lst.push({ t: tt, x: xx }); });
+    localStorage.setItem('faro_meu_nome', String(f.get('meu_nome') || '').trim());
+    if (lst.length) localStorage.setItem('faro_roteiros', JSON.stringify(lst));
+    $('#camada').innerHTML = ''; toast('Mensagens salvas neste navegador'); return;
+  }
   if (ev.target.id === 'form-busca') {
     ev.preventDefault();
     var termo = $('#b-termo').value.trim(), local = $('#b-local').value.trim();
@@ -645,8 +832,7 @@ document.addEventListener('submit', function (ev) {
   if (ev.target.id === 'form-cnpj' && ATUAL) {
     ev.preventDefault();
     var n = $('#i-cnpj').value.replace(/\D/g, ''); if (n.length !== 14) { toast('O CNPJ tem 14 números'); return; }
-    var it = ATUAL; it.cnpj = n;
-    chamar({ acao: 'cnpj', cnpj: n }).then(function (d) { DET[it.id] = Object.assign({}, DET[it.id] || {}, { receita: d.receita }); if (ATUAL === it) abrir(it); desenhar(); }).catch(function (e) { toast(e.message); });
+    escolherCnpj(n);
   }
 });
 document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && $('#camada').innerHTML) { $('#camada').innerHTML = ''; ATUAL = null; } });

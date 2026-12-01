@@ -102,6 +102,9 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
 .busca .bt { border-radius: 14px; padding: 0 26px; font-size: 15px; justify-content: center; min-height: 48px; }
 .sugestoes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: rgba(242,238,230,.7); align-items: center; }
 .sugestoes button { border: 1px solid rgba(242,238,230,.25); background: none; color: var(--linho); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; }
+.lentes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; color: rgba(242,238,230,.7); align-items: center; }
+.lentes button { border: 1px solid rgba(242,238,230,.25); background: none; color: var(--linho); border-radius: 999px; padding: 4px 11px; font-size: 12.5px; }
+.lentes button.on { background: var(--latao); border-color: var(--latao); color: var(--petroleo); font-weight: 700; }
 .abas-app { display: flex; gap: 6px; margin: 20px 0 14px; align-items: center; flex-wrap: wrap; }
 .abas-app button { border: 1px solid var(--ln2); background: #fff; border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 13.5px; }
 .abas-app button.on { background: var(--petroleo); color: var(--linho); border-color: var(--petroleo); }
@@ -109,11 +112,13 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
 .abas-app select { border: 1px solid var(--ln2); border-radius: 999px; padding: 6px 10px; background: #fff; font-size: 13px; }
 .abas-app label { display: inline-flex; gap: 5px; align-items: center; }
 .resultados { display: grid; gap: 10px; }
-.emp { display: grid; grid-template-columns: 74px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--branco); border: 1px solid var(--ln); border-radius: var(--r); padding: 14px 16px; }
-@media (max-width: 760px) { .emp { grid-template-columns: 60px minmax(0, 1fr); } .emp .acs { grid-column: 1 / -1; } }
-.nota-op { text-align: center; border-radius: 14px; padding: 8px 4px; background: rgba(15,42,51,.05); }
-.nota-op b { display: block; font-family: var(--serif); font-size: 26px; font-weight: 400; line-height: 1; }
-.nota-op small { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--suave); }
+.emp { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--branco); border: 1px solid var(--ln); border-radius: var(--r); padding: 14px 18px; }
+@media (max-width: 760px) { .emp { grid-template-columns: 56px minmax(0, 1fr); } .emp .acs { grid-column: 1 / -1; justify-content: flex-start; } }
+.nota-op { display: flex; flex-direction: column; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 16px; background: rgba(15,42,51,.05); }
+.nota-op b { display: block; font-family: var(--serif); font-size: 24px; font-weight: 400; line-height: 1; }
+.nota-op small { font-size: 9.5px; letter-spacing: .02em; color: var(--suave); margin-top: 3px; }
+.emp .razao { font-size: 12.5px; color: var(--texto); margin-top: 2px; }
+.emp .razao span { color: var(--suave); }
 .nota-op.alta { background: rgba(46,125,91,.12); color: var(--verde); }
 .nota-op.media { background: rgba(176,138,85,.16); color: #7E5F33; }
 .emp h3 { font-family: var(--sans); font-size: 16px; font-weight: 700; }
@@ -300,6 +305,14 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
         <button data-sug="Imobiliária|Ponta Negra, Natal">imobiliárias em Ponta Negra</button>
         <button data-sug="Academia|Parnamirim, RN">academias em Parnamirim</button>
       </div>
+      <div class="lentes" id="lentes" title="O diagnóstico e as mensagens passam a focar no que você vende">Lente do diagnóstico:
+        <button data-lente="geral">Visão geral</button>
+        <button data-lente="site">Site e Google</button>
+        <button data-lente="redes">Redes sociais</button>
+        <button data-lente="video">Vídeo e conteúdo</button>
+        <button data-lente="atendimento">Atendimento e WhatsApp</button>
+        <button data-lente="anuncios">Anúncios</button>
+      </div>
     </div>
   </div>
   <main class="larg">
@@ -349,6 +362,10 @@ function linkLinkedin(nome, empresa) { return 'https://www.linkedin.com/search/r
    DIAGNÓSTICO COMERCIAL 360°: maturidade em 4 pilares + argumento de venda + abordagem pelo perfil do decisor.
    Feito com regras (sem IA paga): cada ponto vem de um dado público mostrado na ficha.
    ===================================================================== */
+var LENTES = { geral: 'Visão geral', site: 'Site e Google', redes: 'Redes sociais', video: 'Vídeo e conteúdo', atendimento: 'Atendimento e WhatsApp', anuncios: 'Anúncios' };
+function lenteAtual() { var l = localStorage.getItem('faro_lente'); return LENTES[l] ? l : 'geral'; }
+function marcarLente() { document.querySelectorAll('[data-lente]').forEach(function (b) { b.classList.toggle('on', b.dataset.lente === lenteAtual()); }); }
+marcarLente();
 function diagnostico(item, det) {
   det = det || {};
   var rf = det.receita && !det.receita.erro ? det.receita : null, st = det.site, ig = det.instagram;
@@ -366,16 +383,32 @@ function diagnostico(item, det) {
   var geral = lista.length ? Math.round(lista.reduce(function (s, x) { return s + x.n; }, 0) / lista.length) : 0;
   var nivel = geral >= 70 ? 'Estruturada' : geral >= 40 ? 'Em desenvolvimento' : 'Iniciante';
 
-  // lacunas -> argumento de venda (o que dói + o que resolver)
-  var lac = [];
-  if (!temSite) lac.push({ dor: 'não tem site, então quem procura no Google não encontra onde comparar e decidir', saida: 'uma página simples com prova social e botão de WhatsApp' });
-  if (temSite && st && st.lido && !(st.whatsapps || []).length) lac.push({ dor: 'o site não tem botão de WhatsApp, e o visitante desiste no meio do caminho', saida: 'botão de WhatsApp com mensagem pronta em todas as páginas' });
-  if (!temIg) lac.push({ dor: 'não aparece no Instagram, onde o cliente confere se a empresa é confiável', saida: 'um perfil com o básico: o que faz, provas e como comprar' });
-  if (diasIg != null && diasIg > 30) lac.push({ dor: 'o Instagram está parado há ' + diasIg + ' dias, o que passa a impressão de empresa fechada', saida: 'uma rotina leve de posts e respostas' });
-  if (nota && nota < 4.3 && av >= 10) lac.push({ dor: 'a nota no Google é ' + String(nota).replace('.', ',') + ', e isso afasta quem compara opções', saida: 'pedir avaliação a cada cliente satisfeito e responder as críticas' });
-  if (av >= 30 && !tels.some(podeWhats)) lac.push({ dor: 'tem procura (' + av + ' avaliações), mas nenhum WhatsApp público para atender rápido', saida: 'WhatsApp comercial com resposta em até 15 minutos' });
-  if (rf && rf.mei) lac.push({ dor: 'é MEI, e o dono provavelmente atende, vende e entrega sozinho', saida: 'organizar o atendimento para não perder contato no meio do dia' });
-  if (!lac.length) lac.push({ dor: 'já tem boa presença; o ganho está em converter mais de quem já chega', saida: 'medir de onde vêm os clientes e acompanhar cada contato até fechar' });
+  // lacunas -> argumento de venda (o que dói + o que resolver).
+  // t = lentes em que a lacuna conta; s = solução escrita para uma lente específica (senão vale "saida").
+  var lac = [], L = lenteAtual();
+  if (!temSite) lac.push({ t: 'site anuncios', dor: 'não tem site, então quem procura no Google não encontra onde comparar e decidir', saida: 'uma página simples com prova social e botão de WhatsApp',
+    s: { anuncios: 'uma página de destino com WhatsApp antes de investir em anúncio, para o clique não se perder' } });
+  if (temSite && st && st.lido && !(st.whatsapps || []).length) lac.push({ t: 'site atendimento anuncios', dor: 'o site não tem botão de WhatsApp, e o visitante desiste no meio do caminho', saida: 'botão de WhatsApp com mensagem pronta em todas as páginas' });
+  if (!temIg) lac.push({ t: 'redes video', dor: 'não aparece no Instagram, onde o cliente confere se a empresa é confiável', saida: 'um perfil com o básico: o que faz, provas e como comprar',
+    s: { video: 'um perfil com vídeos curtos mostrando o lugar, a equipe e clientes reais' } });
+  if (diasIg != null && diasIg > 30) lac.push({ t: 'redes video', dor: 'o Instagram está parado há ' + diasIg + ' dias, o que passa a impressão de empresa fechada', saida: 'uma rotina leve de posts e respostas',
+    s: { video: 'um dia de gravação por mês, rendendo Reels para o mês inteiro' } });
+  if (nota && nota < 4.3 && av >= 10) lac.push({ t: 'atendimento redes', dor: 'a nota no Google é ' + String(nota).replace('.', ',') + ', e isso afasta quem compara opções', saida: 'pedir avaliação a cada cliente satisfeito e responder as críticas' });
+  if (av >= 30 && !tels.some(podeWhats)) lac.push({ t: 'atendimento anuncios', dor: 'tem procura (' + av + ' avaliações), mas nenhum WhatsApp público para atender rápido', saida: 'WhatsApp comercial com resposta em até 15 minutos' });
+  if (rf && rf.mei) lac.push({ t: 'atendimento', dor: 'é MEI, e o dono provavelmente atende, vende e entrega sozinho', saida: 'organizar o atendimento para não perder contato no meio do dia' });
+  // lacunas que só aparecem com a lente escolhida
+  if (L === 'video' && av >= 30) lac.push({ t: 'video', dor: 'tem ' + av + ' avaliações, mas quem ainda não conhece não consegue ver como é a experiência antes de ir', saida: 'vídeos curtos com o ambiente, o atendimento e depoimentos de clientes' });
+  if (L === 'anuncios' && temSite && av >= 30) lac.push({ t: 'anuncios', dor: 'já tem procura orgânica (' + av + ' avaliações), mas depende de quem já conhece', saida: 'uma campanha local no Google e no Instagram levando direto para o WhatsApp' });
+  if (L === 'site' && temSite && st && st.lido && !emailProprio) lac.push({ t: 'site', dor: 'usa e-mail gratuito, o que pesa contra na hora de passar confiança', saida: 'e-mail com o domínio do site' });
+  var foco = L === 'geral' ? lac : lac.filter(function (l) { return (' ' + l.t + ' ').indexOf(' ' + L + ' ') >= 0; });
+  var FALTA = { site: ['o site já cobre o básico; o ganho está em transformar visita em conversa', 'medir de onde vêm os contatos e ajustar a página principal'],
+    redes: ['já está nas redes; o ganho está em transformar seguidor em cliente', 'conteúdo com chamada clara para o WhatsApp'],
+    video: ['já tem presença; vídeo ajuda a mostrar o que foto e texto não mostram', 'vídeos curtos de bastidores e de clientes reais'],
+    atendimento: ['o atendimento já tem canais; o ganho está na velocidade da resposta', 'mensagens prontas e acompanhamento de cada contato até fechar'],
+    anuncios: ['a base já existe; anúncio leva a empresa a quem ainda não conhece', 'uma campanha local com orçamento pequeno e medição por WhatsApp'],
+    geral: ['já tem boa presença; o ganho está em converter mais de quem já chega', 'medir de onde vêm os clientes e acompanhar cada contato até fechar'] };
+  if (!foco.length) foco = [{ dor: FALTA[L][0], saida: FALTA[L][1] }];
+  lac = foco.map(function (l) { return { dor: l.dor, saida: (l.s && l.s[L]) || l.saida }; });
   var principais = lac.slice(0, 2);
   var nomeEmp = item.nome || (rf && rf.fantasia);
   var argumento = 'Olhando a ' + nomeEmp + ' de fora: ' + principais.map(function (l) { return l.dor; }).join('; além disso, ') + '. O caminho mais rápido: ' + principais.map(function (l) { return l.saida; }).join(' e ') + '.';
@@ -393,7 +426,11 @@ function diagnostico(item, det) {
 function diagnosticoHtml(item, det) {
   var d = diagnostico(item, det);
   var cor = function (n) { return n >= 70 ? 'var(--verde)' : n >= 40 ? 'var(--latao)' : 'var(--verm)'; };
-  return '<div class="card"><div class="tit">Diagnóstico comercial 360° <span class="pill ' + (d.geral >= 70 ? 'verde' : d.geral >= 40 ? 'amar' : 'verm') + '">' + esc(d.nivel) + ' · ' + d.geral + '/100</span></div>' +
+  var L = lenteAtual();
+  return '<div class="card"><div class="tit">Diagnóstico comercial ' + (L === 'geral' ? '360°' : '· lente ' + esc(LENTES[L])) + ' <span class="pill ' + (d.geral >= 70 ? 'verde' : d.geral >= 40 ? 'amar' : 'verm') + '">' + esc(d.nivel) + ' · ' + d.geral + '/100</span></div>' +
+    '<label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--suave);margin:-2px 0 10px">Olhar pela lente de' +
+    '<select data-lente-sel style="border:1px solid var(--ln2);border-radius:999px;padding:4px 10px;background:#fff;font-size:13px;color:var(--texto)">' +
+    Object.keys(LENTES).map(function (k) { return '<option value="' + k + '"' + (k === L ? ' selected' : '') + '>' + esc(LENTES[k]) + '</option>'; }).join('') + '</select></label>' +
     d.pilares.map(function (p) { return '<div style="display:grid;grid-template-columns:170px 1fr 34px;gap:10px;align-items:center;font-size:13.5px;margin:5px 0"><span>' + esc(p.nome) + '</span><i style="display:block;height:8px;border-radius:6px;background:rgba(15,42,51,.08);overflow:hidden"><b style="display:block;height:100%;width:' + p.n + '%;background:' + cor(p.n) + '"></b></i><b style="text-align:right">' + p.n + '</b></div>'; }).join('') +
     '<div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(176,138,85,.1)"><b style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7E5F33">Argumento de venda</b><p style="margin:4px 0 0">' + esc(d.argumento) + '</p></div>' +
     '<div style="margin-top:10px;font-size:14px"><b>Perfil do decisor:</b> ' + esc(d.perfil) + '<br><b>Abordagem:</b> ' + esc(d.abordagem) + '</div></div>';
@@ -560,10 +597,13 @@ function cartao(i) {
   var det = DET[i.id], rf = det && det.receita && !det.receita.erro ? det.receita : null;
   var op = oportunidade(i, det), salvo = LISTA.some(function (x) { return x.chave === i.id; });
   var temWa = telefonesDe(i, det).some(podeWhats);
-  return '<div class="emp"><div class="nota-op ' + op.nivel + '" title="' + esc(op.motivos.join(' · ')) + '"><b>' + op.n + '</b><small>oportunidade</small></div>' +
-    '<div><h3>' + esc(i.nome) + '</h3>' +
-    (rf ? '<div class="info"><b style="color:var(--texto)">' + esc(rf.razao) + '</b> · CNPJ ' + esc(fmtCnpj(rf.cnpj)) + (rf.titular ? ' · titular ' + esc(rf.titular) : (rf.socios || []).length ? ' · ' + rf.socios.length + ' sócio(s)' : '') + '</div>' : '') +
-    '<div class="info">' + esc([i.categoria, i.endereco].filter(Boolean).join(' · ')) + '</div>' +
+  // nome do Google sem a propaganda ("Clínica X | Implante sem dor | ..."); o nome completo fica no título ao passar o mouse
+  var nomeCurto = String(i.nome || '').split(/\s*[|•]\s*|\s+[-–—]\s+/)[0] || i.nome;
+  var end = String(i.endereco || '').replace(/,?\s*\d{5}-?\d{3}\s*$/, '').replace(/\s*-\s*RN\s*$/i, '');
+  return '<div class="emp"><div class="nota-op ' + op.nivel + '" title="Nota de oportunidade: ' + esc(op.motivos.join(' · ') || 'sem sinais fortes') + '"><b>' + op.n + '</b><small>oportun.</small></div>' +
+    '<div><h3 title="' + esc(i.nome) + '">' + esc(nomeCurto) + '</h3>' +
+    (rf ? '<div class="razao">' + esc(rf.razao) + ' <span>· ' + esc(fmtCnpj(rf.cnpj)) + (rf.titular ? ' · titular ' + esc(rf.titular) : (rf.socios || []).length ? ' · ' + rf.socios.length + ' sócio(s)' : '') + '</span></div>' : '') +
+    '<div class="info">' + esc([i.categoria, end].filter(Boolean).join(' · ')) + '</div>' +
     '<div class="pills">' + (i.nota ? '<span class="pill">★ ' + String(i.nota).replace('.', ',') + ' · ' + (i.avaliacoes || 0) + ' avaliações</span>' : '') +
       (i.telefone ? '<span class="pill">☎ ' + esc(i.telefone) + '</span>' : '<span class="pill amar">sem telefone</span>') +
       (temWa ? '<span class="pill verde">WhatsApp</span>' : '') + (i.instagram ? '<span class="pill">Instagram</span>' : '') +
@@ -895,6 +935,11 @@ document.addEventListener('click', function (ev) {
   var t = ev.target, el, item;
   if ((el = t.closest('[data-modo]'))) { ativarModo(el.dataset.modo); $('#b-termo').focus(); return; }
   if ((el = t.closest('[data-sug]'))) { var p = el.dataset.sug.split('|'); ativarModo('segmento'); $('#b-termo').value = p[0]; $('#b-local').value = p[1]; buscar(p[0], p[1]); return; }
+  if ((el = t.closest('[data-lente]'))) {
+    localStorage.setItem('faro_lente', el.dataset.lente); marcarLente();
+    if (ATUAL && DET[ATUAL.id]) abrir(ATUAL); // refaz o diagnóstico aberto na lente nova
+    toast('Lente: ' + LENTES[el.dataset.lente]); return;
+  }
   if ((el = t.closest('[data-aba]'))) { ABA = el.dataset.aba; desenhar(); return; }
   if (t.closest('[data-mais]')) { buscar(ULTIMA.termo, ULTIMA.local, true); return; }
   if (t.closest('[data-fechar]')) { $('#camada').innerHTML = ''; ATUAL = null; return; }
@@ -931,6 +976,7 @@ document.addEventListener('click', function (ev) {
 });
 document.addEventListener('change', function (ev) {
   var t = ev.target;
+  if (t.matches('[data-lente-sel]')) { localStorage.setItem('faro_lente', t.value); marcarLente(); if (ATUAL) abrir(ATUAL); return; }
   if (t.id === 'f-tel' || t.id === 'f-semsite' || t.id === 'f-ord') { desenhar(); return; }
   if (t.id === 'wa-rot') {
     var fila = $('[data-fila-abrir]'), alvo = fila ? FILA[FILA_I].dados : { item: ATUAL, det: ATUAL && DET[ATUAL.id] };

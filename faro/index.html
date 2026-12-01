@@ -295,10 +295,10 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
   <section class="secao" id="planos">
     <div class="larg">
       <h2>Planos</h2>
-      <p>Assinatura mensal pelo Mercado Pago, sem fidelidade. O acesso é liberado assim que o pagamento é aprovado, e o convite chega no seu e-mail.</p>
+      <p>Assinatura mensal ou anual pelo Mercado Pago, sem fidelidade. Você paga pelas <b>buscas</b>; abrir as empresas encontradas (sócios, contatos, diagnóstico) não gasta busca. O acesso é liberado assim que o pagamento é aprovado, e o convite chega no seu e-mail.</p>
       <div class="planos" id="lista-planos"><p class="vazio">Carregando os planos...</p></div>
       <div class="card" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;max-width:1050px"><div><b style="font-size:17px">Ainda em dúvida?</b><div style="color:var(--suave);font-size:14px">Teste grátis por 7 dias, sem cartão.</div></div><button class="bt pri" type="button" data-teste>Testar grátis</button></div>
-      <p style="margin-top:18px;font-size:14px;color:var(--suave)">Precisa de mais consultas ou de acesso para a equipe? <a id="cta-acesso-3" href="#">Fale comigo</a>.</p>
+      <p style="margin-top:18px;font-size:14px;color:var(--suave)">Precisa de mais buscas ou de acesso para a equipe? <a id="cta-acesso-3" href="#">Fale comigo</a>.</p>
     </div>
   </section>
   <footer class="rod"><div class="larg">© Danny Araújo · <a href="/politica-de-privacidade/">Política de privacidade</a></div></footer>
@@ -547,7 +547,7 @@ function chamar(corpo) {
     return r.json().catch(function () { return {}; }).then(function (d) {
       if (d.conta) { CONTA = d.conta; mostrarConta(); }
       if (r.status === 403) { telaSemAcesso(); throw new Error('sem acesso'); }
-      if (r.status === 429) throw new Error('Você usou as ' + (CONTA ? CONTA.limite : '') + ' consultas do mês. Fale com a Danny para ampliar o plano.');
+      if (r.status === 429) throw new Error(d && d.erro === 'limite_aberturas' ? 'Você chegou ao limite de uso justo de empresas abertas neste mês (' + (CONTA ? CONTA.limite_aberturas : '') + '). Fale com a Danny para ampliar.' : 'Você usou as ' + (CONTA ? CONTA.limite : '') + ' buscas do mês. Abrir as empresas já encontradas continua liberado. Para mais buscas, fale com a Danny.');
       if (!r.ok) throw new Error(d.erro || 'Não consegui consultar agora.');
       return d;
     });
@@ -555,8 +555,8 @@ function chamar(corpo) {
 }
 function mostrarConta() {
   if (!CONTA) return;
-  $('#conta-topo').textContent = (CONTA.limite - CONTA.usadas) + ' consultas restantes';
-  $('#rod-app').innerHTML = esc(CONTA.email) + ' · plano ' + esc(CONTA.plano) + (CONTA.valido_ate ? ' · válido até ' + fmtData(CONTA.valido_ate) : '') + ' · ' + CONTA.usadas + ' de ' + CONTA.limite + ' consultas neste mês. Buscas repetidas não contam.';
+  $('#conta-topo').textContent = Math.max(0, CONTA.limite - CONTA.usadas) + ' buscas restantes';
+  $('#rod-app').innerHTML = esc(CONTA.email) + ' · plano ' + esc(CONTA.plano) + (CONTA.valido_ate ? ' · válido até ' + fmtData(CONTA.valido_ate) : '') + ' · ' + CONTA.usadas + ' de ' + CONTA.limite + ' buscas neste mês' + (CONTA.limite_aberturas ? ' · ' + (CONTA.aberturas || 0) + ' de ' + CONTA.limite_aberturas + ' empresas abertas (uso justo)' : '') + '. Buscas repetidas e empresas já abertas não contam.';
 }
 
 /* lista salva */
@@ -1241,33 +1241,47 @@ $('#bt-link').addEventListener('click', function () {
 /* ---------- planos e assinatura (Mercado Pago) ---------- */
 var PLANOS = [];
 var PLANOS_EXEMPLO = [
-  { codigo: 'start', nome: 'Start', valor: 147, buscas_mes: 200, descricao: 'Para autônomos, consultores e agências começando', destaque: false },
-  { codigo: 'pro', nome: 'Pro', valor: 247, buscas_mes: 800, descricao: 'Para pequenas empresas e times comerciais enxutos', destaque: true },
-  { codigo: 'agencia', nome: 'Agência', valor: 497, buscas_mes: 2500, descricao: 'Para agências e times com mais volume', destaque: false }
+  { codigo: 'start', nome: 'Start', valor: 147, buscas_mes: 150, aberturas_mes: 600, meses: 1, descricao: 'Para autônomos, consultores e agências começando', destaque: false },
+  { codigo: 'pro', nome: 'Pro', valor: 297, buscas_mes: 500, aberturas_mes: 3000, meses: 1, descricao: 'Para pequenas empresas e times comerciais enxutos', destaque: true },
+  { codigo: 'agencia', nome: 'Agência', valor: 597, buscas_mes: 1200, aberturas_mes: 8000, meses: 1, descricao: 'Para agências e times com mais volume', destaque: false },
+  { codigo: 'start_anual', nome: 'Start anual', valor: 1470, buscas_mes: 150, aberturas_mes: 600, meses: 12, descricao: 'Start com 2 meses grátis', destaque: false },
+  { codigo: 'pro_anual', nome: 'Pro anual', valor: 2970, buscas_mes: 500, aberturas_mes: 3000, meses: 12, descricao: 'Pro com 2 meses grátis', destaque: false },
+  { codigo: 'agencia_anual', nome: 'Agência anual', valor: 5970, buscas_mes: 1200, aberturas_mes: 8000, meses: 12, descricao: 'Agência com 2 meses grátis', destaque: false }
 ];
+var PERIODO = 'mensal';
 function carregarPlanos() {
   var mostrar = function (l) { PLANOS = l; desenharPlanos(); };
   if (!sb) { mostrar(PLANOS_EXEMPLO); return; }
   sb.from('faro_planos').select('*').order('ordem').then(function (r) { mostrar(!r.error && r.data && r.data.length ? r.data : PLANOS_EXEMPLO); });
 }
+function ehAnual(p) { return Number(p.meses) === 12; }
 function desenharPlanos() {
-  $('#lista-planos').innerHTML = PLANOS.map(function (p) {
-    return '<div class="card plano' + (p.destaque ? ' dest' : '') + '">' + (p.destaque ? '<span class="fita">Mais escolhido</span>' : '') +
-      '<h3>' + esc(p.nome) + '</h3><div class="preco">R$ ' + Number(p.valor).toLocaleString('pt-BR') + ' <small>/mês</small></div>' +
-      (p.descricao ? '<p style="margin:0;color:var(--suave)">' + esc(p.descricao) + '</p>' : '') +
-      '<ul>' + (p.recursos ? String(p.recursos).split('\n').filter(Boolean) : [Number(p.buscas_mes).toLocaleString('pt-BR') + ' consultas por mês', 'Diagnóstico comercial 360° de cada empresa', 'Sócios, contatos públicos e redes', 'WhatsApp com mensagem pronta e pipeline']).concat(['Cancele quando quiser']).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
-      '<button class="bt ' + (p.destaque ? 'pri' : 'esc') + '" data-assinar="' + esc(p.codigo) + '">Assinar o ' + esc(p.nome) + '</button></div>';
-  }).join('');
-}
-function modalAssinar(codigo) {
+  var temAnual = PLANOS.some(ehAnual);
+  var lista = PLANOS.filter(function (p) { return PERIODO === 'anual' && temAnual ? ehAnual(p) : !ehAnual(p); });
+  var mensal = function (p) { return PLANOS.find(function (m) { return !ehAnual(m) && p.codigo.indexOf(m.codigo + '_') === 0; }); };
+  $('#lista-planos').innerHTML = (temAnual ? '<div style="grid-column:1/-1"><span class="seg-l"><button type="button" data-periodo="mensal" class="' + (PERIODO === 'mensal' ? 'on' : '') + '">Mensal</button><button type="button" data-periodo="anual" class="' + (PERIODO === 'anual' ? 'on' : '') + '">Anual · 2 meses grátis</button></span></div>' : '') +
+    lista.map(function (p) {
+      var anual = ehAnual(p), m = anual ? mensal(p) : null, dest = anual ? (m && m.destaque) : p.destaque;
+      var empresas = (Number(p.buscas_mes) * 20).toLocaleString('pt-BR');
+      var recursos = anual && m && m.recursos ? String(m.recursos).split('\n').filter(Boolean) : p.recursos ? String(p.recursos).split('\n').filter(Boolean)
+        : [Number(p.buscas_mes).toLocaleString('pt-BR') + ' buscas por mês (até ' + empresas + ' empresas)', 'Abrir até ' + Number(p.aberturas_mes || p.buscas_mes * 5).toLocaleString('pt-BR') + ' empresas: sócios, contatos e diagnóstico', 'CRM de prospecção com histórico e retornos do dia', 'WhatsApp com mensagem pronta e planilha sem limite'];
+      return '<div class="card plano' + (dest ? ' dest' : '') + '">' + (dest ? '<span class="fita">Mais escolhido</span>' : '') +
+        '<h3>' + esc(anual && m ? m.nome : p.nome) + '</h3>' +
+        (anual ? '<div class="preco">R$ ' + Math.round(Number(p.valor) / 12).toLocaleString('pt-BR') + ' <small>/mês</small></div><p style="margin:0;font-size:13px;color:var(--suave)">R$ ' + Number(p.valor).toLocaleString('pt-BR') + ' por ano' + (m ? ' · economia de R$ ' + (Number(m.valor) * 12 - Number(p.valor)).toLocaleString('pt-BR') : '') + '</p>'
+          : '<div class="preco">R$ ' + Number(p.valor).toLocaleString('pt-BR') + ' <small>/mês</small></div>') +
+        ((anual && m ? m.descricao : p.descricao) ? '<p style="margin:0;color:var(--suave)">' + esc(anual && m ? m.descricao : p.descricao) + '</p>' : '') +
+        '<ul>' + recursos.concat([anual ? 'Renova a cada 12 meses; cancele quando quiser' : 'Sem fidelidade: cancele quando quiser']).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        '<button class="bt ' + (dest ? 'pri' : 'esc') + '" data-assinar="' + esc(p.codigo) + '">Assinar o ' + esc(anual && m ? m.nome + ' anual' : p.nome) + '</button></div>';
+    }).join('');
+}function modalAssinar(codigo) {
   var p = PLANOS.find(function (x) { return x.codigo === codigo; }); if (!p) return;
   $('#camada').innerHTML = '<div class="modal"><form class="card" id="form-assinar"><h2 style="font-size:24px">Assinar o Faro ' + esc(p.nome) + '</h2>' +
     '<div class="resumo-plano"><div class="rp-linha"><span>Plano</span><b>Faro ' + esc(p.nome) + '</b></div>' +
-      '<div class="rp-linha"><span>Valor</span><b>R$ ' + Number(p.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + ' por mês</b></div>' +
-      '<div class="rp-linha"><span>Consultas</span><b>' + Number(p.buscas_mes).toLocaleString('pt-BR') + ' por mês</b></div>' +
-      '<div class="rp-linha"><span>Cobrança</span><b>Cartão de crédito, todo mês</b></div>' +
-      '<ul><li>Empresas por segmento, nome ou CNPJ, com nota de oportunidade</li><li>Sócios da Receita, contatos públicos e Instagram comercial</li><li>CRM de prospecção: histórico de contatos, próximos passos e funil</li><li>Buscas repetidas não gastam consultas</li></ul>' +
-      '<p>Sem fidelidade: cancele quando quiser no Mercado Pago, e o acesso vale até o fim do mês pago. O acesso é liberado para o e-mail abaixo assim que o pagamento for aprovado.</p></div>' +
+      '<div class="rp-linha"><span>Valor</span><b>R$ ' + Number(p.valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 }) + (ehAnual(p) ? ' por ano' : ' por mês') + '</b></div>' +
+      '<div class="rp-linha"><span>Buscas</span><b>' + Number(p.buscas_mes).toLocaleString('pt-BR') + ' por mês (até ' + (Number(p.buscas_mes) * 20).toLocaleString('pt-BR') + ' empresas)</b></div>' +
+      '<div class="rp-linha"><span>Cobrança</span><b>Cartão de crédito, ' + (ehAnual(p) ? 'uma vez por ano' : 'todo mês') + '</b></div>' +
+      '<ul><li>Empresas por segmento, nome ou CNPJ, com nota de oportunidade</li><li>Sócios da Receita, contatos públicos e Instagram comercial</li><li>CRM de prospecção: histórico de contatos, próximos passos e funil</li><li>Abrir empresas não gasta buscas, e buscas repetidas também não</li></ul>' +
+      '<p>Sem fidelidade: cancele quando quiser no Mercado Pago, e o acesso vale até o fim do período pago. O acesso é liberado para o e-mail abaixo assim que o pagamento for aprovado.</p></div>' +
     '<div class="campo"><label>Seu nome</label><input name="nome" autocomplete="name"></div>' +
     '<div class="campo"><label>E-mail de acesso ao Faro *</label><input name="email" type="email" required autocomplete="email"></div>' +
     '<p class="erro" id="a-erro"></p><div style="display:flex;gap:8px"><button class="bt pri" type="submit" id="bt-assinar">Ir para o pagamento</button><button class="bt" type="button" data-fechar>Cancelar</button></div>' +
@@ -1285,7 +1299,7 @@ function modalAssinar(codigo) {
     }).catch(function (e) { $('#a-erro').textContent = /fetch|network/i.test(e.message) ? 'Não consegui falar com o pagamento. Verifique a internet e tente de novo.' : e.message; $('#bt-assinar').disabled = false; $('#bt-assinar').textContent = 'Ir para o pagamento'; });
   });
 }
-document.addEventListener('click', function (ev) { var el = ev.target.closest('[data-assinar]'); if (el) modalAssinar(el.dataset.assinar); if (ev.target.closest('[data-teste]')) modalTeste(); });
+document.addEventListener('click', function (ev) { var pe = ev.target.closest('[data-periodo]'); if (pe) { PERIODO = pe.dataset.periodo; desenharPlanos(); return; } var el = ev.target.closest('[data-assinar]'); if (el) modalAssinar(el.dataset.assinar); if (ev.target.closest('[data-teste]')) modalTeste(); });
 
 /* Teste grátis: 7 dias, uma vez por e-mail. O convite de acesso chega por e-mail. */
 function modalTeste() {
@@ -1304,7 +1318,7 @@ function modalTeste() {
       body: JSON.stringify({ acao: 'teste', email: String(f.get('email')).trim(), nome: String(f.get('nome')).trim() })
     }).then(function (r) { return r.json().catch(function () { return {}; }); }).then(function (d) {
       if (!d.ok) throw new Error(d.erro || 'Não consegui liberar o teste agora.');
-      $('#t-ok').textContent = 'Pronto! Seu teste vale ' + d.dias + ' dias, com ' + d.consultas + ' consultas. Abra o seu e-mail e clique no convite para entrar.';
+      $('#t-ok').textContent = 'Pronto! Seu teste vale ' + d.dias + ' dias, com ' + d.consultas + ' buscas. Abra o seu e-mail e clique no convite para entrar.';
       b.textContent = 'Teste liberado ✓';
     }).catch(function (e) { $('#t-erro').textContent = /fetch|network/i.test(e.message) ? 'Não consegui conectar. Verifique a internet.' : e.message; b.disabled = false; });
   });
@@ -1318,7 +1332,7 @@ function entrar() {
   var cta = 'https://wa.me/' + CONFIG.whatsappVendas + '?text=' + encodeURIComponent(CONFIG.textoAcesso);
   $('#cta-acesso-2').href = cta; $('#cta-acesso-3').href = cta;
   if (/[?&](assinatura=ok|preapproval_id=)/.test(location.search)) $('#aviso-pago').classList.remove('hidden');
-  if (DEMO) { CONTA = { email: 'demonstracao@faro', plano: 'demonstração', limite: 300, usadas: 12, valido_ate: null }; telaApp(); return; }
+  if (DEMO) { CONTA = { email: 'demonstracao@faro', plano: 'demonstração', limite: 150, usadas: 12, limite_aberturas: 600, aberturas: 30, valido_ate: null }; telaApp(); return; }
   try { if (window.supabase) sb = window.supabase.createClient(CONFIG.supabaseUrl, CONFIG.supabaseAnonKey); } catch (e) { sb = null; }
   carregarPlanos();
   if (!sb) { telaFora(); return; }

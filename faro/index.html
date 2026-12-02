@@ -130,6 +130,7 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
 .pill.verde { background: rgba(46,125,91,.12); color: var(--verde); }
 .pill.amar { background: rgba(168,112,28,.14); color: var(--amar); }
 .pill.verm { background: rgba(179,65,46,.12); color: var(--verm); }
+.pill.latao { background: rgba(176,138,85,.16); color: #7E5F33; }
 .emp .acs { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .vazio { color: var(--suave); padding: 16px 0; font-size: 14px; }
 .carregando { display: flex; gap: 10px; align-items: center; color: var(--suave); padding: 20px 0; }
@@ -352,6 +353,7 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
       <div class="esp" id="filtros-res">
         <label><input type="checkbox" id="f-tel"> com telefone</label>
         <label><input type="checkbox" id="f-semsite"> sem site</label>
+        <label title="Fora do Simples ou porte Demais: Lucro Real ou Presumido. Marketing gera crédito de CBS/IBS a partir de 2027."><input type="checkbox" id="f-regime"> Lucro Real/Presumido provável</label>
         <select id="f-ord"><option value="op">Maior oportunidade</option><option value="aval">Mais avaliações</option><option value="nome">Nome</option></select>
       </div>
     </div>
@@ -463,6 +465,7 @@ function diagnosticoHtml(item, det) {
     Object.keys(LENTES).map(function (k) { return '<option value="' + k + '"' + (k === L ? ' selected' : '') + '>' + esc(LENTES[k]) + '</option>'; }).join('') + '</select></label>' +
     d.pilares.map(function (p) { return '<div style="display:grid;grid-template-columns:170px 1fr 34px;gap:10px;align-items:center;font-size:13.5px;margin:5px 0"><span>' + esc(p.nome) + '</span><i style="display:block;height:8px;border-radius:6px;background:rgba(15,42,51,.08);overflow:hidden"><b style="display:block;height:100%;width:' + p.n + '%;background:' + cor(p.n) + '"></b></i><b style="text-align:right">' + p.n + '</b></div>'; }).join('') +
     '<div style="margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(176,138,85,.1)"><b style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7E5F33">Argumento de venda</b><p style="margin:4px 0 0">' + esc(d.argumento) + '</p></div>' +
+    (regimeProvavel(det && det.receita).cod === 'real_presumido' ? '<div style="margin-top:10px;padding:12px 14px;border-radius:12px;background:rgba(15,42,51,.06)"><b style="font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acento)">Argumento tributário · 2027</b><p style="margin:4px 0 0">' + esc(ARG_2027) + '</p></div>' : '') +
     '<div style="margin-top:10px;font-size:14px"><b>Perfil do decisor:</b> ' + esc(d.perfil) + '<br><b>Abordagem:</b> ' + esc(d.abordagem) + '</div></div>';
 }
 
@@ -483,6 +486,29 @@ function oportunidade(item, det) {
   s = Math.min(100, s);
   return { n: s, nivel: s >= 60 ? 'alta' : s >= 35 ? 'media' : 'baixa', motivos: m };
 }
+
+/* Regime tributário provável. Só o Simples/MEI é público; Lucro Real ou Presumido é sigilo fiscal,
+   então deduzimos: fora do Simples (ou porte "Demais", que não cabe no Simples) = Real ou Presumido.
+   cod: 'mei' | 'simples' | 'real_presumido' | 'entidade' | '' (sem dado) */
+function regimeProvavel(rf) {
+  if (!rf || rf.erro) return { cod: '', rotulo: '' };
+  var nat = String(rf.natureza || ''), porte = String(rf.porte || ''), demais = /DEMAIS/i.test(porte);
+  if (rf.mei) return { cod: 'mei', rotulo: 'MEI' };
+  if (rf.simples === true) return { cod: 'simples', rotulo: 'Simples Nacional' };
+  if (/associa|funda[cç][aã]o|cooperativa|condom[ií]nio|partido|religios|servi[cç]o social|autarquia|munic[ií]pio|[óo]rg[aã]o p[úu]blico|estado ou distrito|uni[aã]o|empresa p[úu]blica|sindicato/i.test(nat))
+    return { cod: 'entidade', rotulo: 'Entidade com regime próprio' };
+  if (rf.simples === false || demais) {
+    var cnae = String(rf.cnae || ''), motivos = [];
+    if (rf.simples === false) motivos.push('fora do Simples');
+    if (demais) motivos.push('porte "Demais" (faturamento acima de R$ 4,8 mi/ano)');
+    var real = /^6[4-6]/.test(cnae.replace(/\D/g, '')) || (demais && +rf.capital >= 10000000);
+    if (/^6[4-6]/.test(cnae.replace(/\D/g, ''))) motivos.push('atividade financeira, obrigada ao Lucro Real');
+    else if (demais && +rf.capital >= 10000000) motivos.push('capital social alto');
+    return { cod: 'real_presumido', rotulo: real ? 'Provável Lucro Real' : 'Provável Lucro Real/Presumido', forte: demais, motivos: motivos };
+  }
+  return { cod: '', rotulo: '' };
+}
+var ARG_2027 = 'Como a empresa está fora do Simples, a partir de 2027 o que ela investe em marketing, vídeo e conteúdo passa a gerar crédito de CBS (e de IBS, na transição): parte do investimento volta como crédito tributário. Se for Lucro Real, hoje esse gasto já reduz o IR e a CSLL como despesa dedutível. Vale confirmar com o contador da empresa.';
 
 /* =====================================================================
    ESTADO E MOTOR (Supabase ou demonstração)
@@ -507,7 +533,7 @@ var demoDados = {
         ? { cnpj: '00000000000103', razao: '45.123.456 CARLA EXEMPLO MENDES', fantasia: 'ODONTO POTIGUAR', situacao: 'ATIVA', situacao_desde: '2021-05-10', abertura: '2021-05-10', porte: 'MICRO EMPRESA', natureza: '213-5 - Empresário (Individual)', mei: true, simples: true, capital: 5000,
             cnae: '8630-5/04 · Atividade odontológica', cnae_descricao: 'Atividade odontológica', cnaes_secundarios: [], endereco: 'AVENIDA RIO BRANCO, 100', bairro: 'CIDADE ALTA', cep: '59025000', municipio: 'NATAL', uf: 'RN',
             telefone: '84988880003', telefone2: '', email: 'odontopotiguar@gmail.com', titular: 'CARLA EXEMPLO MENDES', socios: [] }
-        : { cnpj: '0000000000' + (1000 + semente), razao: item.nome.replace(' (exemplo)', '').toUpperCase() + ' LTDA', fantasia: item.nome.replace(' (exemplo)', '').toUpperCase(), situacao: 'ATIVA', situacao_desde: (2010 + semente % 10) + '-03-15', abertura: (2010 + semente % 10) + '-03-15', porte: 'MICRO EMPRESA', natureza: '206-2 - Sociedade Empresária Limitada', simples: true, mei: false, capital: 50000 * semente,
+        : { cnpj: '0000000000' + (1000 + semente), razao: item.nome.replace(' (exemplo)', '').toUpperCase() + ' LTDA', fantasia: item.nome.replace(' (exemplo)', '').toUpperCase(), situacao: 'ATIVA', situacao_desde: (2010 + semente % 10) + '-03-15', abertura: (2010 + semente % 10) + '-03-15', porte: semente === 4 ? 'DEMAIS' : 'MICRO EMPRESA', natureza: '206-2 - Sociedade Empresária Limitada', simples: semente !== 4, mei: false, capital: semente === 4 ? 1500000 : 50000 * semente,
             cnae: '8630-5/04 · Atividade odontológica', cnae_descricao: 'Atividade odontológica', cnaes_secundarios: ['8650-0/99 · Atividades de profissionais da área de saúde', '4773-3/00 · Comércio varejista de artigos médicos e ortopédicos'],
             endereco: 'RUA EXEMPLO, ' + (100 * semente), bairro: 'PONTA NEGRA', cep: '59090000', municipio: 'NATAL', uf: 'RN', telefone: '8432000' + String(semente).padStart(3, '0'), telefone2: '8499990000' + semente, email: 'financeiro@exemplo.com.br', titular: '',
             socios: [{ nome: 'ANA EXEMPLO DA SILVA', qualificacao: 'Sócio-Administrador', desde: '2015-03-15', faixa_etaria: 'Entre 41 a 50 anos' }, { nome: 'BRUNO EXEMPLO SOUZA', qualificacao: 'Sócio', desde: '2018-07-01', faixa_etaria: 'Entre 31 a 40 anos' }] },
@@ -612,6 +638,14 @@ function desenhar() {
   var l = RES.slice();
   if ($('#f-tel').checked) l = l.filter(function (i) { return i.telefone; });
   if ($('#f-semsite').checked) l = l.filter(function (i) { return !i.site; });
+  var avisoRegime = '';
+  if ($('#f-regime').checked) {
+    var semDado = l.filter(function (i) { return !DET[i.id]; });
+    l = l.filter(function (i) { return DET[i.id] && regimeProvavel(DET[i.id].receita).cod === 'real_presumido'; });
+    avisoRegime = '<div class="card" style="margin:0 0 12px;padding:12px 14px;font-size:14px">O regime só aparece depois que a empresa é aberta (dados da Receita). ' +
+      (VERIFICANDO ? '<b>Verificando… ' + VERIFICANDO.feitas + ' de ' + VERIFICANDO.total + '</b>' :
+        semDado.length ? semDado.length + ' empresa(s) desta busca ainda não foram abertas. <button class="bt sm" data-verificar-regime>Verificar regime das ' + semDado.length + '</button> <small style="color:var(--suave)">(cada uma conta como 1 empresa aberta no uso justo)</small>' : 'Todas as empresas desta busca já foram verificadas.') + '</div>';
+  }
   var ord = $('#f-ord').value;
   l.sort(function (a, b) {
     if (ord === 'aval') return (+b.avaliacoes || 0) - (+a.avaliacoes || 0);
@@ -619,7 +653,7 @@ function desenhar() {
     return oportunidade(b, DET[b.id]).n - oportunidade(a, DET[a.id]).n;
   });
   $('#area').innerHTML =
-    '<p class="vazio" style="padding:0 0 10px">' + l.length + ' empresa(s) para <b>' + esc(ULTIMA.termo) + '</b> em <b>' + esc(ULTIMA.local) + '</b>' + (ULTIMA.fonte === 'osm' ? ' · fonte: mapa aberto (cobertura parcial)' : '') + '. Clique em "Abrir" para ver sócios, contatos e a nota completa.</p>' +
+    '<p class="vazio" style="padding:0 0 10px">' + l.length + ' empresa(s) para <b>' + esc(ULTIMA.termo) + '</b> em <b>' + esc(ULTIMA.local) + '</b>' + (ULTIMA.fonte === 'osm' ? ' · fonte: mapa aberto (cobertura parcial)' : '') + '. Clique em "Abrir" para ver sócios, contatos e a nota completa.</p>' + avisoRegime +
     '<div class="resultados">' + (l.length ? l.map(cartao).join('') : '<p class="vazio">Nenhuma empresa com esses filtros.</p>') + '</div>' +
     (PROXIMA ? '<div style="text-align:center;margin:16px 0"><button class="bt" data-mais>' + (CARREGANDO ? 'Carregando...' : 'Carregar mais empresas') + '</button></div>' : '');
 }
@@ -637,7 +671,8 @@ function cartao(i) {
     '<div class="pills">' + (i.nota ? '<span class="pill">★ ' + String(i.nota).replace('.', ',') + ' · ' + (i.avaliacoes || 0) + ' avaliações</span>' : '') +
       (i.telefone ? '<span class="pill">☎ ' + esc(i.telefone) + '</span>' : '<span class="pill amar">sem telefone</span>') +
       (temWa ? '<span class="pill verde">WhatsApp</span>' : '') + (i.instagram ? '<span class="pill">Instagram</span>' : '') +
-      (i.site ? '<span class="pill verde">tem site</span>' : '<span class="pill verm">sem site</span>') + (det ? '<span class="pill verde">detalhada</span>' : '') + '</div></div>' +
+      (i.site ? '<span class="pill verde">tem site</span>' : '<span class="pill verm">sem site</span>') + (det ? '<span class="pill verde">detalhada</span>' : '') +
+      (function () { var rg = regimeProvavel(rf); return rg.cod === 'real_presumido' ? '<span class="pill latao" title="' + esc(rg.motivos.join(' · ') + '. Marketing gera crédito de CBS/IBS a partir de 2027.') + '">' + esc(rg.rotulo) + ' · crédito 2027</span>' : ''; })() + '</div></div>' +
     '<div class="acs"><button class="bt esc sm" data-abrir="' + esc(i.id) + '">Abrir</button><button class="bt sm" data-semelhantes="' + esc(i.id) + '">Semelhantes</button>' +
       '<button class="bt sm" data-salvar="' + esc(i.id) + '"' + (salvo ? ' disabled' : '') + '>' + (salvo ? 'Salva ✓' : 'Salvar') + '</button></div></div>';
 }
@@ -827,6 +862,26 @@ function jornadaHtml(l) {
 }
 function leadDoItem(item) { return item ? LISTA.find(function (x) { return x.chave === item.id; }) : null; }
 
+/* ---------- verificar regime em lote: abre (detalhar) uma a uma as empresas da busca que ainda não foram abertas ---------- */
+var VERIFICANDO = null;
+function itemDetalhar(item) { return { id: item.id, nome: item.nome, site: item.site, instagram: item.instagram || '', facebook: item.facebook || '', whatsapp: item.whatsapp || '', telefone: item.telefone || '', endereco: item.endereco || '', cnpj: item.cnpj || '' }; }
+function verificarRegime() {
+  if (VERIFICANDO) return;
+  var fila = RES.filter(function (i) { return !DET[i.id]; });
+  if (!fila.length) return;
+  if (fila.length > 5 && !confirm('Vou abrir ' + fila.length + ' empresas para ler o regime na Receita. Cada uma conta como 1 empresa aberta no seu uso justo do mês. Continuar?')) return;
+  VERIFICANDO = { feitas: 0, total: fila.length, achadas: 0 }; desenhar();
+  var passo = function (k) {
+    if (k >= fila.length) { var v = VERIFICANDO; VERIFICANDO = null; desenhar(); toast(v.achadas + ' de ' + v.total + ' com Lucro Real/Presumido provável'); return; }
+    chamar({ acao: 'detalhar', item: itemDetalhar(fila[k]) }).then(function (d) {
+      DET[fila[k].id] = d; VERIFICANDO.feitas++;
+      if (regimeProvavel(d.receita).cod === 'real_presumido') VERIFICANDO.achadas++;
+      desenhar(); passo(k + 1);
+    }).catch(function (e) { VERIFICANDO = null; desenhar(); toast(e.message || 'Parei a verificação'); });
+  };
+  passo(0);
+}
+
 /* ---------- gaveta da empresa ---------- */
 var ATUAL = null;
 function abrir(item) {
@@ -835,7 +890,7 @@ function abrir(item) {
   var corpo;
   if (!det) {
     corpo = '<div class="card"><div class="carregando"><i></i>Lendo o site, consultando a Receita e o Instagram...</div></div>';
-    chamar({ acao: 'detalhar', item: { id: item.id, nome: item.nome, site: item.site, instagram: item.instagram || '', facebook: item.facebook || '', whatsapp: item.whatsapp || '', telefone: item.telefone || '', endereco: item.endereco || '', cnpj: item.cnpj || '' } })
+    chamar({ acao: 'detalhar', item: itemDetalhar(item) })
       .then(function (d) { DET[item.id] = d; if (ATUAL === item) abrir(item); desenhar(); })
       .catch(function (e) { if (ATUAL === item) $('#g-corpo').innerHTML = '<div class="card"><p class="erro">' + esc(e.message) + '</p></div>'; });
   } else corpo = corpoDetalhe(item, det);
@@ -883,7 +938,8 @@ function corpoDetalhe(item, det) {
     linha('Último post', ig.ultimo_post ? fmtData(ig.ultimo_post) + ' (há ' + diasDesde(ig.ultimo_post) + ' dias)' : '') + '</div></div>' : '';
   var receita;
   if (rf && !rf.erro) {
-    var regime = rf.mei ? 'MEI' : rf.simples ? 'Simples Nacional' : rf.simples === false ? 'Fora do Simples' : '';
+    var rg0 = regimeProvavel(rf);
+    var regime = rg0.cod === 'real_presumido' ? '<b>' + esc(rg0.rotulo) + '</b> <small style="color:var(--suave)">(' + esc(rg0.motivos.join(', ')) + '; o regime exato é sigilo fiscal)</small>' : esc(rg0.rotulo);
     var cs = det.casamento, esc0 = cs && cs.escolhido;
     var selo = esc0 ? '<span class="pill verde">' + (esc0.metodo === 'telefone' ? 'ligado pelo telefone' : esc0.metodo === 'manual' ? 'escolhido por você' : 'ligado pelo nome · ' + Math.round(esc0.confianca * 100) + '%') + '</span>' : '';
     var outros = cs && cs.candidatos ? cs.candidatos.filter(function (c) { return c.cnpj !== rf.cnpj; }) : [];
@@ -893,7 +949,7 @@ function corpoDetalhe(item, det) {
       linha('Razão social', esc(rf.razao)) + linha('Nome fantasia', esc(rf.fantasia)) +
       linha('Situação', esc(rf.situacao) + (rf.situacao_desde ? ' desde ' + fmtData(rf.situacao_desde) : '')) +
       linha('Abertura', rf.abertura ? fmtData(rf.abertura) + ' (' + anosDesde(rf.abertura) + ' anos)' : '') +
-      linha('Porte', esc(rf.porte)) + linha('Regime', esc(regime)) + linha('Natureza jurídica', esc(rf.natureza)) +
+      linha('Porte', esc(rf.porte)) + linha('Regime', regime) + linha('Natureza jurídica', esc(rf.natureza)) +
       linha('Capital social', rf.capital ? 'R$ ' + Number(rf.capital).toLocaleString('pt-BR') : '') +
       linha('Atividade principal', esc(rf.cnae)) +
       linha('Outras atividades', (rf.cnaes_secundarios || []).length ? '<small>' + rf.cnaes_secundarios.map(esc).join('<br>') + '</small>' : '') +
@@ -1078,7 +1134,7 @@ function csv() {
     var i = l.dados.item || {}, d = l.dados.det || {}, rf = d.receita || {}, st = d.site || {};
     var tels = telefonesDe(i, d), emails = [].concat(st.emails || [], rf.email ? [rf.email] : []);
     var pessoas = [].concat(rf.titular ? [rf.titular + ' (titular)'] : [], (rf.socios || []).map(function (s) { return s.nome + (s.qualificacao ? ' (' + s.qualificacao + ')' : ''); }));
-    return [i.nome, rf.fantasia, rf.razao, rf.cnpj ? fmtCnpj(rf.cnpj) : '', pessoas.join(', '), i.categoria, rf.cnae, rf.porte, rf.mei ? 'MEI' : rf.simples ? 'Simples' : '', rf.abertura ? fmtData(rf.abertura) : '',
+    return [i.nome, rf.fantasia, rf.razao, rf.cnpj ? fmtCnpj(rf.cnpj) : '', pessoas.join(', '), i.categoria, rf.cnae, rf.porte, regimeProvavel(d.receita).rotulo, rf.abertura ? fmtData(rf.abertura) : '',
       [rf.endereco, rf.bairro, rf.municipio, rf.uf].filter(Boolean).join(', ') || i.endereco, tels.map(function (t) { return fmtTel(t.n); }).join(', '), tels.filter(podeWhats).map(function (t) { return fmtTel(t.n); }).join(', '),
       emails.filter(function (x, k, a) { return a.indexOf(x) === k; }).join(', '), st.url || i.site, d.instagram ? '@' + d.instagram.usuario : (i.instagram ? '@' + i.instagram : ''), i.facebook || st.facebook || '',
       i.nota, i.avaliacoes, oportunidade(i, l.dados.det).n, nomeEtapa(l.etapa), l.contato, l.valor, l.proxima_acao, fmtData(l.proxima_data), l.motivo_perda,
@@ -1103,6 +1159,7 @@ document.addEventListener('click', function (ev) {
   }
   if ((el = t.closest('[data-aba]'))) { ABA = el.dataset.aba; desenhar(); return; }
   if (t.closest('[data-mais]')) { buscar(ULTIMA.termo, ULTIMA.local, true); return; }
+  if (t.closest('[data-verificar-regime]')) { verificarRegime(); return; }
   if (t.closest('[data-fechar]')) { $('#camada').innerHTML = ''; ATUAL = null; return; }
   if ((el = t.closest('[data-abrir]')) && (item = achar(el.dataset.abrir))) { abrir(item); return; }
   if ((el = t.closest('[data-semelhantes]')) && (item = achar(el.dataset.semelhantes))) { semelhantes(item); return; }
@@ -1166,7 +1223,7 @@ document.addEventListener('click', function (ev) {
 document.addEventListener('change', function (ev) {
   var t = ev.target;
   if (t.matches('[data-lente-sel]')) { localStorage.setItem('faro_lente', t.value); marcarLente(); if (ATUAL) abrir(ATUAL); return; }
-  if (t.id === 'f-tel' || t.id === 'f-semsite' || t.id === 'f-ord') { desenhar(); return; }
+  if (t.id === 'f-tel' || t.id === 'f-semsite' || t.id === 'f-regime' || t.id === 'f-ord') { desenhar(); return; }
   if (t.id === 'wa-rot') {
     var fila = $('[data-fila-abrir]'), alvo = fila ? FILA[FILA_I].dados : { item: ATUAL, det: ATUAL && DET[ATUAL.id] };
     if (alvo.item) $('#wa-txt').value = montarMensagem(roteiros()[+t.value].x, alvo.item, alvo.det);

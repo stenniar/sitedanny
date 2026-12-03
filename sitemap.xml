@@ -2,11 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.dannyaraujo.com.br/</loc><lastmod>2026-12-01</lastmod><priority>1.0</priority></url>
   <url><loc>https://www.dannyaraujo.com.br/faro/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.dannyaraujo.com.br/trafego-pago/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.dannyaraujo.com.br/materiais/diagnostico-arquitetura-comercial.pdf</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://www.dannyaraujo.com.br/materiais/auditoria-5-perguntas.pdf</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://www.dannyaraujo.com.br/materiais/estudo-de-caso-150.pdf</loc><lastmod>2026-11-24</lastmod></url>
   <url><loc>https://www.dannyaraujo.com.br/politica-de-privacidade/</loc><lastmod>2026-11-24</lastmod><priority>0.3</priority></url>
-  <url><loc>https://www.dannyaraujo.com.br/blog/</loc><lastmod>2026-12-01</lastmod><priority>0.8</priority></url>
+  <url><loc>https://www.dannyaraujo.com.br/blog/</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.dannyaraujo.com.br/blog/consultoria-comercial-natal/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.dannyaraujo.com.br/blog/processo-comercial/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.dannyaraujo.com.br/blog/taxa-de-conversao-de-vendas/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
@@ -19,4 +20,7 @@
   <url><loc>https://www.dannyaraujo.com.br/blog/pos-venda-e-retencao-de-clientes/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.dannyaraujo.com.br/blog/como-fazer-proposta-comercial/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
   <url><loc>https://www.dannyaraujo.com.br/blog/reuniao-comercial-semanal/</loc><lastmod>2026-12-01</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.dannyaraujo.com.br/blog/quanto-investir-em-trafego-pago/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.dannyaraujo.com.br/blog/anuncio-gera-mensagem-mas-nao-vende/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
+  <url><loc>https://www.dannyaraujo.com.br/blog/meta-ads-ou-google-ads/</loc><lastmod>2026-12-03</lastmod><priority>0.7</priority></url>
 </urlset>

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danny Araújo | Estratégia Comercial, Engenharia de Prompt & Sistemas Sob Medida</title>
+  <meta name="description" content="Consultoria Comercial de Alta Performance, Engenharia de Prompt, Automação com IA e Sistemas Online Sob Medida por Danny Araújo. Natal/RN e Brasil." />
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Playfair Display (Editorial) & Plus Jakarta Sans (UI/Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            surface: '#FFFFFF',
+            ink: '#18181B',
+            muted: '#52525B',
+            subtle: '#E4E4E7',
+            terracotta: {
+              DEFAULT: '#B85D3B',
+              dark: '#96472A',
+              light: '#F5EAE6',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #18181B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .editorial-border {
+      border-color: rgba(24, 24, 27, 0.12);
+    }
+    .tab-active {
+      background-color: #18181B;
+      color: #FAF9F6;
+      border-color: #18181B;
+    }
+    .slot-selected {
+      background-color: #B85D3B !important;
+      color: #FFFFFF !important;
+      border-color: #B85D3B !important;
+    }
+    /* Animação sutil de fade-in */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+  <!-- NAVEGAÇÃO SUPERIOR FIXA -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-paper/90 backdrop-blur-md border-b editorial-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Marca / Monograma -->
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <span class="w-9 h-9 rounded-full bg-ink text-paper font-serif text-lg flex items-center justify-center tracking-tight group-hover:bg-terracotta transition-colors">
+            DA
+          </span>
+          <div class="flex flex-col">
+            <span class="font-serif text-lg font-semibold tracking-tight text-ink leading-none">Danny Araújo</span>
+            <span class="text-[11px] uppercase tracking-[0.18em] text-muted mt-1">Comercial • Sistemas • IA</span>
+          </div>
+        </a>
+
+        <!-- Links Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-muted">
+          <a href="#inicio" class="hover:text-ink transition-colors">Início</a>
+          <a href="#solucoes" class="hover:text-ink transition-colors">Soluções</a>
+          <a href="#resultados" class="hover:text-ink transition-colors">Resultados</a>
+          <div class="h-4 w-px bg-subtle"></div>
+          <a href="#parceiros" onclick="selectPartnerTab('chama')" class="hover:text-terracotta transition-colors">Chama Cine</a>
+          <a href="#parceiros" onclick="selectPartnerTab('ribeiro')" class="hover:text-terracotta transition-colors">Advocacia Ribeiro</a>
+          <a href="#parceiros" onclick="selectPartnerTab('bernardo')" class="hover:text-terracotta transition-colors">Bernardo Consultoria</a>
+        </nav>
+
+        <!-- CTA + Botão Mobile -->
+        <div class="flex items-center gap-3">
+          <a href="#agenda" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-ink text-paper text-sm font-medium hover:bg-terracotta transition-colors shadow-sm">
+            Agendar Diagnóstico
+          </a>
+          <button id="mobile-menu-btn" aria-label="Abrir menu" class="lg:hidden p-2.5 rounded-full border editorial-border text-ink hover:bg-white transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b editorial-border px-6 py-6 space-y-4">
+      <div class="flex flex-col space-y-3 text-base font-medium text-ink">
+        <a href="#inicio" class="mobile-link py-1">Início</a>
+        <a href="#solucoes" class="mobile-link py-1">Soluções (Consultoria, Sistemas & IA)</a>
+        <a href="#resultados" class="mobile-link py-1">Resultados Comprovados</a>
+        <div class="pt-2 border-t editorial-border">
+          <p class="text-xs uppercase tracking-widest text-muted mb-2">Ecossistema & Parceiros</p>
+          <div class="flex flex-col space-y-2 pl-2 border-l-2 border-terracotta">
+            <a href="#parceiros" onclick="selectPartnerTab('chama')" class="mobile-link text-sm text-muted hover:text-ink">Chama Cine (Diretoria Comercial)</a>
+            <a href="#parceiros" onclick="selectPartnerTab('ribeiro')" class="mobile-link text-sm text-muted hover:text-ink">Advocacia Ribeiro</a>
+            <a href="#parceiros" onclick="selectPartnerTab('bernardo')" class="mobile-link text-sm text-muted hover:text-ink">Bernardo Consultoria</a>
+          </div>
+        </div>
+        <a href="#agenda" class="mobile-link mt-3 inline-flex justify-center w-full py-3 rounded-full bg-terracotta text-white font-semibold">
+          Agendar Diagnóstico
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="inicio" class="pt-32 pb-20 lg:pt-40 lg:pb-28 border-b editorial-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Coluna Editorial Principal -->
+        <div class="lg:col-span-8 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border editorial-border shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+            <span class="text-[11px] sm:text-xs font-semibold tracking-[0.16em] uppercase text-ink">
+              Estratégia Comercial • Engenharia de Prompt • Sistemas Sob Medida
+            </span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.55rem] font-semibold text-ink leading-[1.12] tracking-tight">
+            Vendas previsíveis nascem quando <span class="italic font-medium text-terracotta">estratégia comercial, sistemas e inteligência artificial</span> operam juntos.
+          </h1>
+
+          <p class="text-lg sm:text-xl text-muted leading-relaxed max-w-2xl font-normal">
+            Ajudo empresas e gestores a escalar receitas com consultoria comercial de alta performance, automação inteligente e sistemas online criados sob medida para a sua operação.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#agenda" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full bg-ink text-paper font-semibold text-sm sm:text-base hover:bg-terracotta transition-all shadow-sm">
+              <span>Agendar Diagnóstico</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#solucoes" class="inline-flex items-center justify-center px-7 py-4 rounded-full bg-surface text-ink border editorial-border font-semibold text-sm sm:text-base hover:border-ink transition-all">
+              Conhecer Soluções
+            </a>
+          </div>
+
+          <!-- Prova de Autoridade Rápida -->
+          <div class="pt-6 border-t editorial-border grid grid-cols-3 gap-4 sm:gap-8 max-w-xl">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">+15 anos</p>
+              <p class="text-xs sm:text-sm text-muted mt-0.5">Liderança Comercial B2B e B2C</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">300%</p>
+              <p class="text-xs sm:text-sm text-muted mt-0.5">De meta batida em 60 dias</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-semibold text-ink">+300</p>
+              <p class="text-xs sm:text-sm text-muted mt-0.5">Operações e projetos escalados</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cartão Executivo Lateral -->
+        <div class="lg:col-span-4">
+          <div class="bg-surface rounded-3xl p-7 sm:p-8 border editorial-border shadow-sm space-y-6">
+            <div class="flex items-center justify-between border-b editorial-border pb-5">
+              <div>
+                <p class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">Perfil Executivo</p>
+                <h2 class="font-serif text-2xl font-semibold text-ink mt-1">Danny Araújo</h2>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-paper border editorial-border text-xs font-medium text-muted">
+                Natal/RN • Brasil
+              </span>
+            </div>
+
+            <p class="text-sm text-muted leading-relaxed">
+              Empresas não estagnam por falta de esforço — estagnam quando <strong class="text-ink font-semibold">marketing, comercial e dados</strong> operam desconectados. Minha atuação une visão executiva de receita à arquitetura técnica de sistemas e IA.
+            </p>
+
+            <ul class="space-y-3 text-sm">
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-terracotta-light text-terracotta flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                <span><strong class="text-ink">Diretora Comercial</strong> na Chama Cine</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-terracotta-light text-terracotta flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                <span><strong class="text-ink">Engenheira de Prompt</strong> & Arquitetura de IA Aplicada</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-terracotta-light text-terracotta flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold">✓</span>
+                <span><strong class="text-ink">Data Analyst (Google)</strong> & Sistemas para Internet (IFRN)</span>
+              </li>
+            </ul>
+
+            <div class="pt-2">
+              <a href="https://wa.me/5584974005115?text=Ol%C3%A1%20Danny%2C%20vim%20pelo%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20minha%20opera%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-paper hover:bg-terracotta-light text-ink border editorial-border text-sm font-semibold transition-colors">
+                <span>Falar diretamente no WhatsApp</span>
+                <span class="text-terracotta">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: O TRIPÉ DANNY ARAÚJO (SOLUÇÕES) -->
+  <section id="solucoes" class="py-20 lg:py-28 border-b editorial-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta mb-3">Posicionamento & Diferencial</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-ink leading-tight">
+          O Tripé de Previsibilidade: Estratégia, Inteligência Artificial e Engenharia Web.
+        </h2>
+        <p class="text-base sm:text-lg text-muted mt-4 leading-relaxed">
+          Não entrego apenas diagnósticos teóricos nem ferramentas isoladas. Desenho o processo comercial, construo os agentes de IA e desenvolvo o sistema que sustenta a operação.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Pilar 01 -->
+        <article class="bg-surface rounded-3xl p-8 border editorial-border flex flex-col justify-between hover:border-ink/40 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif italic text-3xl text-terracotta">01.</span>
+              <span class="text-xs uppercase tracking-widest text-muted font-semibold px-3 py-1 rounded-full bg-paper border editorial-border">Receita & RevOps</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-3">
+              Inteligência & Gestão Comercial
+            </h3>
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Estruturação completa da máquina de vendas B2B e B2C, alinhando posicionamento de marca, aquisição e fechamento com disciplina de métricas.
+            </p>
+            <ul class="space-y-2.5 text-sm text-ink border-t editorial-border pt-5">
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Arquitetura de Funil, Playbooks e RevOps</li>
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Treinamento e liderança de times comerciais</li>
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Diretoria Comercial & Growth na Chama Cine</li>
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Estratégias de retenção e redução de churn</li>
+            </ul>
+          </div>
+          <div class="pt-7 mt-7 border-t editorial-border">
+            <a href="#agenda" onclick="preselectTopic('Vendas/Comercial')" class="text-sm font-semibold text-ink hover:text-terracotta inline-flex items-center gap-1.5 transition-colors">
+              Diagnóstico Comercial <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Pilar 02 -->
+        <article class="bg-ink text-paper rounded-3xl p-8 border border-ink flex flex-col justify-between shadow-md">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif italic text-3xl text-terracotta">02.</span>
+              <span class="text-xs uppercase tracking-widest text-paper/80 font-semibold px-3 py-1 rounded-full bg-white/10">IA Aplicada</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-white mb-3">
+              Engenharia de Prompt & Fluxos com IA
+            </h3>
+            <p class="text-sm text-paper/75 leading-relaxed mb-6">
+              Transformação de regras de negócio e critérios de qualidade em prompts mestres, agentes operacionais e esteiras comerciais automatizadas e repetíveis.
+            </p>
+            <ul class="space-y-2.5 text-sm text-paper/90 border-t border-white/15 pt-5">
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Arquitetura de Prompts Mestres e Skills</li>
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Agentes operacionais de triagem e atendimento</li>
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Sistemas de prospecção B2B automatizada</li>
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Copywriting de resposta direta e padronização</li>
+            </ul>
+          </div>
+          <div class="pt-7 mt-7 border-t border-white/15">
+            <a href="#agenda" onclick="preselectTopic('Automação/IA & Prompts')" class="text-sm font-semibold text-terracotta hover:text-white inline-flex items-center gap-1.5 transition-colors">
+              Implementar IA na Operação <span>→</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Pilar 03 -->
+        <article class="bg-surface rounded-3xl p-8 border editorial-border flex flex-col justify-between hover:border-ink/40 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif italic text-3xl text-terracotta">03.</span>
+              <span class="text-xs uppercase tracking-widest text-muted font-semibold px-3 py-1 rounded-full bg-paper border editorial-border">Engenharia & Dados</span>
+            </div>
+            <h3 class="font-serif text-2xl font-semibold text-ink mb-3">
+              Sistemas Online Sob Medida & Dados
+            </h3>
+            <p class="text-sm text-muted leading-relaxed mb-6">
+              Desenvolvimento de plataformas web, painéis executivos e integrações que eliminam planilhas soltas e dão visibilidade real ao ROI da empresa.
+            </p>
+            <ul class="space-y-2.5 text-sm text-ink border-t editorial-border pt-5">
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Aplicações web sob medida e MVPs ágeis</li>
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Banco de dados Supabase, no-code e low-code</li>
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Dashboards de KPIs comerciais (Power BI)</li>
+              <li class="flex items-center gap-2"><span class="text-terracotta">•</span> Automações conectadas ao WhatsApp e CRM</li>
+            </ul>
+          </div>
+          <div class="pt-7 mt-7 border-t editorial-border">
+            <a href="#agenda" onclick="preselectTopic('Sistema Sob Medida')" class="text-sm font-semibold text-ink hover:text-terracotta inline-flex items-center gap-1.5 transition-colors">
+              Solicitar Projeto Sob Medida <span>→</span>
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3: RESULTADOS COMPROVADOS -->
+  <section id="resultados" class="py-20 lg:py-28 bg-surface border-b editorial-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div class="max-w-2xl">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta mb-3">Track Record Executivo</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-ink leading-tight">
+            Resultados comprovados em operações reais.
+          </h2>
+        </div>
+        <p class="text-sm text-muted max-w-sm">
+          Impacto mensurável gerado através de reestruturação de funil, processos inteligentes, tecnologia e liderança de alta performance.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Card Resultado 1 -->
+        <div class="rounded-3xl bg-paper p-8 border editorial-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Saúde & Operação Clínica</span>
+              <span class="text-xs font-medium text-muted">AmorSaúde Brasil</span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
+              <span class="font-serif text-4xl sm:text-5xl font-semibold text-ink">300% da meta</span>
+              <span class="text-sm font-semibold text-terracotta">em 60 dias (+142,5% de receita)</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Gestão estratégica da operação odontológica com salto de faturamento mensal de <strong class="text-ink">R$ 40 mil para R$ 97 mil</strong>, 35% de conversão comercial e implantação de triagem integrada que elevou o atendimento de <strong class="text-ink">6 para 40 pacientes/dia com fila zerada</strong>.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t editorial-border flex flex-wrap gap-2 text-xs font-medium text-ink">
+            <span class="px-3 py-1 rounded-full bg-surface border editorial-border">Liderança de 33 profissionais</span>
+            <span class="px-3 py-1 rounded-full bg-surface border editorial-border">Planos de crédito: R$ 0 → R$ 35 mil</span>
+          </div>
+        </div>
+
+        <!-- Card Resultado 2 -->
+        <div class="rounded-3xl bg-paper p-8 border editorial-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Energia & Expansão Comercial</span>
+              <span class="text-xs font-medium text-muted">Facile</span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
+              <span class="font-serif text-4xl sm:text-5xl font-semibold text-ink">R$ 2 milhões</span>
+              <span class="text-sm font-semibold text-terracotta">em economia acumulada</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Estruturação comercial e inteligência de proposta de valor que entregaram <strong class="text-ink">redução média de 20% nos custos de energia</strong> para uma carteira ativa de <strong class="text-ink">400 clientes B2B e B2C</strong>, acelerando a adoção e a previsibilidade de fechamento.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t editorial-border flex flex-wrap gap-2 text-xs font-medium text-ink">
+            <span class="px-3 py-1 rounded-full bg-surface border editorial-border">400 clientes atendidos</span>
+            <span class="px-3 py-1 rounded-full bg-surface border editorial-border">-20% custo médio operacional</span>
+          </div>
+        </div>
+
+        <!-- Card Resultado 3 -->
+        <div class="rounded-3xl bg-paper p-8 border editorial-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Produtos Digitais & Escala</span>
+              <span class="text-xs font-medium text-muted">Webnize</span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
+              <span class="font-serif text-4xl sm:text-5xl font-semibold text-ink">+500 mil</span>
+              <span class="text-sm font-semibold text-terracotta">downloads em aplicativos</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Condução estratégica de transformação digital e posicionamento de produto, impactando diretamente <strong class="text-ink">300 negócios transformados</strong> com soluções web e mobile orientadas à experiência do usuário e conversão.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t editorial-border flex flex-wrap gap-2 text-xs font-medium text-ink">
+            <span class="px-3 py-1 rounded-full bg-surface border editorial-border">300 negócios transformados</span>
+            <span class="px-3 py-1 rounded-full bg-surface border editorial-border">Growth & Produto Digital</span>
+          </div>
+        </div>
+
+        <!-- Card Resultado 4 -->
+        <div class="rounded-3xl bg-paper p-8 border editorial-border flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-terracotta">Telecom B2B & Retenção</span>
+              <span class="text-xs font-medium text-muted">Televi Mobile / Vivo PJ</span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-4">
+              <span class="font-serif text-4xl sm:text-5xl font-semibold text-ink">Churn 12% → 3%</span>
+              <span class="text-sm font-semibold text-terracotta">em apenas 3 meses</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">
+              Criação e implantação do <strong class="text-ink">Projeto Cliente</strong> — esteira proprietária de Customer Success e pós-venda B2B que derrubou o cancelamento em 75% e impulsionou <strong class="text-ink">+30% em vendas novas mensais</strong> por expansão e indicação.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t editorial-border flex flex-wrap gap-2 text-xs font-medium text-ink">
+            <span class="px-3 py-1 rounded-full bg-surface border editorial-border">+30% vendas novas mensais</span>
+            <span class="px-3 py-1 rounded-full bg-surface border editorial-border">Operação B2B Corporativa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4: ECOSSISTEMA & PARCEIROS ESTRATÉGICOS -->
+  <section id="parceiros" class="py-20 lg:py-28 border-b editorial-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta mb-3">Ecossistema Integrado 360°</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+          Empresas e parceiros estratégicos para sustentar o seu crescimento.
+        </h2>
+        <p class="text-base text-muted mt-3">
+          Quando uma empresa acelera vendas, ela precisa de posicionamento audiovisual de alto impacto, segurança jurídica e estrutura contábil sólida. Selecione uma frente abaixo:
+        </p>
+      </div>
+
+      <!-- Abas Interativas -->
+      <div class="flex flex-wrap gap-3 mb-8" role="tablist">
+        <button type="button" id="tab-chama" onclick="selectPartnerTab('chama')" class="partner-tab tab-active px-6 py-3 rounded-full border editorial-border text-sm font-semibold transition-all cursor-pointer">
+          Chama Cine (@chamacine)
+        </button>
+        <button type="button" id="tab-ribeiro" onclick="selectPartnerTab('ribeiro')" class="partner-tab bg-surface text-ink hover:border-ink px-6 py-3 rounded-full border editorial-border text-sm font-semibold transition-all cursor-pointer">
+          Advocacia Ribeiro
+        </button>
+        <button type="button" id="tab-bernardo" onclick="selectPartnerTab('bernardo')" class="partner-tab bg-surface text-ink hover:border-ink px-6 py-3 rounded-full border editorial-border text-sm font-semibold transition-all cursor-pointer">
+          Bernardo Consultoria
+        </button>
+      </div>
+
+      <!-- Conteúdo das Abas -->
+      <div class="bg-surface rounded-3xl p-8 sm:p-10 border editorial-border shadow-xs">
+        
+        <!-- Painel Chama Cine -->
+        <div id="panel-chama" class="partner-panel animate-fade grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-light text-terracotta text-xs font-bold uppercase tracking-wider">
+              Diretoria Comercial • Posicionamento & Growth
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+              Chama Cine — Audiovisual Estratégico, Tráfego & Conversão
+            </h3>
+            <p class="text-muted leading-relaxed">
+              À frente da Diretoria Comercial da <strong class="text-ink">Chama Cine (@chamacine)</strong>, integro produção audiovisual cinematográfica, gestão de tráfego pago, landing pages de alta conversão e aplicativos com foco absoluto em geração de demanda qualificada e autoridade de marca.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-2 text-sm text-ink">
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">🎬 Filmes institucionais e criativos que vendem</div>
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">📈 Tráfego pago orientado a ROI e funil</div>
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">🌐 Sites, landing pages e ativos digitais</div>
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">🎯 Posicionamento executivo e comercial</div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-paper rounded-2xl p-7 border editorial-border space-y-5">
+            <p class="text-xs uppercase tracking-widest text-muted font-semibold">Atuação Integrada</p>
+            <p class="font-serif text-xl text-ink italic">
+              "Imagem sem estratégia é apenas estética. Quando unimos narrativa audiovisual forte a um funil comercial bem calibrado, o custo de aquisição cai e o valor percebido dispara."
+            </p>
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <a href="#agenda" onclick="preselectTopic('Posicionamento Digital')" class="inline-flex justify-center items-center px-5 py-3 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-terracotta transition-colors">
+                Solicitar Proposta Chama Cine
+              </a>
+              <a href="https://instagram.com/chamacine" target="_blank" rel="noopener noreferrer" class="inline-flex justify-center items-center px-5 py-3 rounded-full bg-surface text-ink border editorial-border text-sm font-semibold hover:border-ink transition-colors">
+                @chamacine ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel Advocacia Ribeiro -->
+        <div id="panel-ribeiro" class="partner-panel hidden animate-fade grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-light text-terracotta text-xs font-bold uppercase tracking-wider">
+              Parceiro Estratégico • Segurança Jurídica
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+              Advocacia Ribeiro — Dra. Larissa Medeiros Ribeiro
+            </h3>
+            <p class="text-muted leading-relaxed">
+              Crescer com previsibilidade exige blindagem contratual e trabalhista. Em parceria estratégica com a <strong class="text-ink">Advocacia Ribeiro</strong>, conectamos empresas em expansão a uma assessoria jurídica preventiva, ágil e alinhada à realidade empresarial.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-2 text-sm text-ink">
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">⚖️ Direito Empresarial e Contratos B2B</div>
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">🛡️ Direito Trabalhista preventivo para equipes</div>
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">📋 Compliance e adequação operacional</div>
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">🤝 Suporte jurídico para escala segura</div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-paper rounded-2xl p-7 border editorial-border space-y-5">
+            <p class="text-xs uppercase tracking-widest text-muted font-semibold">Blindagem para Crescimento</p>
+            <p class="text-sm text-muted leading-relaxed">
+              Ideal para empresas que estão contratando times comerciais, fechando contratos B2B recorrentes ou estruturando novas frentes digitais e precisam de respaldo jurídico sólido desde o início.
+            </p>
+            <div class="pt-2">
+              <a href="#agenda" onclick="preselectTopic('Vendas/Comercial')" class="w-full inline-flex justify-center items-center px-5 py-3 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-terracotta transition-colors">
+                Conectar com Advocacia Ribeiro
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Painel Bernardo Consultoria -->
+        <div id="panel-bernardo" class="partner-panel hidden animate-fade grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta-light text-terracotta text-xs font-bold uppercase tracking-wider">
+              Parceiro Estratégico • Contabilidade & Finanças
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-ink">
+              Bernardo Consultoria — Contabilidade Consultiva & Estrutura Fiscal
+            </h3>
+            <p class="text-muted leading-relaxed">
+              Faturamento sem margem e organização fiscal vira risco. Em aliança com a <strong class="text-ink">Bernardo Consultoria</strong>, oferecemos suporte contábil consultivo, planejamento tributário e organização financeira para PMEs e prestadores de serviço crescerem com lucro real.
+            </p>
+            <div class="grid sm:grid-cols-2 gap-3 pt-2 text-sm text-ink">
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">📊 Contabilidade consultiva para PMEs</div>
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">💼 Planejamento tributário e regularização</div>
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">💰 Apoio à gestão financeira e indicadores</div>
+              <div class="p-3.5 rounded-2xl bg-paper border editorial-border">🚀 Estruturação para escala sustentável</div>
+            </div>
+          </div>
+          <div class="lg:col-span-5 bg-paper rounded-2xl p-7 border editorial-border space-y-5">
+            <p class="text-xs uppercase tracking-widest text-muted font-semibold">Saúde Financeira & Fiscal</p>
+            <p class="text-sm text-muted leading-relaxed">
+              Integre o aumento de receita comercial com inteligência tributária e controle contábil próximo ao gestor, garantindo previsibilidade de caixa.
+            </p>
+            <div class="pt-2">
+              <a href="#agenda" onclick="preselectTopic('Vendas/Comercial')" class="w-full inline-flex justify-center items-center px-5 py-3 rounded-full bg-ink text-paper text-sm font-semibold hover:bg-terracotta transition-colors">
+                Conectar com Bernardo Consultoria
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 5: DIAGNÓSTICO & AGENDAMENTO INTERATIVO -->
+  <section id="agenda" class="py-20 lg:py-28 bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- Coluna de Contexto e Canais Diretos -->
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-terracotta">Próximo Passo</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink leading-tight">
+            Vamos mapear os gargalos da sua operação e destravar escala.
+          </h2>
+          <p class="text-base text-muted leading-relaxed">
+            Preencha o diagnóstico rápido ao lado e escolha uma janela de horário. Você receberá uma análise direcionada sobre como integrar estratégia comercial, sistemas sob medida ou automação com IA no seu cenário.
+          </p>
+
+          <div class="space-y-4 pt-2">
+            <a href="https://wa.me/5584974005115?text=Ol%C3%A1%20Danny%2C%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20estrat%C3%A9gico." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-surface border editorial-border hover:border-terracotta transition-all group">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold">WhatsApp Executivo</p>
+                <p class="text-base font-semibold text-ink mt-0.5">+55 (84) 97400-5115</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-terracotta-light text-terracotta flex items-center justify-center font-bold group-hover:bg-terracotta group-hover:text-white transition-colors">
+                ↗
+              </span>
+            </a>
+
+            <a href="mailto:stenniar@icloud.com?subject=Diagn%C3%B3stico%20Estrat%C3%A9gico%20-%20Danny%20Ara%C3%BAjo" class="flex items-center justify-between p-4 rounded-2xl bg-surface border editorial-border hover:border-ink transition-all group">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-muted font-semibold">E-mail Direto</p>
+                <p class="text-base font-semibold text-ink mt-0.5">stenniar@icloud.com</p>
+              </div>
+              <span class="w-10 h-10 rounded-full bg-paper border editorial-border text-ink flex items-center justify-center font-bold group-hover:bg-ink group-hover:text-white transition-colors">
+                ✉
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Formulário Interativo -->
+        <div class="lg:col-span-7">
+          <div class="bg-surface rounded-3xl p-7 sm:p-10 border editorial-border shadow-sm">
+            <form id="diagnostic-form" class="space-y-6">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="lead-name" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Seu Nome *</label>
+                  <input type="text" id="lead-name" required placeholder="Ex: Mariana Costa" class="w-full px-4 py-3.5 rounded-xl bg-paper border editorial-border text-ink text-sm focus:outline-none focus:border-terracotta transition-colors" />
+                </div>
+                <div>
+                  <label for="lead-company" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Empresa / Projeto *</label>
+                  <input type="text" id="lead-company" required placeholder="Ex: Clínica Horizonte" class="w-full px-4 py-3.5 rounded-xl bg-paper border editorial-border text-ink text-sm focus:outline-none focus:border-terracotta transition-colors" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="lead-whatsapp" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">WhatsApp com DDD *</label>
+                  <input type="tel" id="lead-whatsapp" required placeholder="(84) 99999-9999" class="w-full px-4 py-3.5 rounded-xl bg-paper border editorial-border text-ink text-sm focus:outline-none focus:border-terracotta transition-colors" />
+                </div>
+                <div>
+                  <label for="lead-bottleneck" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Gargalo Principal *</label>
+                  <select id="lead-bottleneck" required class="w-full px-4 py-3.5 rounded-xl bg-paper border editorial-border text-ink text-sm focus:outline-none focus:border-terracotta transition-colors">
+                    <option value="Vendas/Comercial">Vendas / Estruturação Comercial</option>
+                    <option value="Automação/IA & Prompts">Automação / IA & Engenharia de Prompt</option>
+                    <option value="Sistema Sob Medida">Sistema Online Sob Medida & Dados</option>
+                    <option value="Posicionamento Digital">Posicionamento Digital & Chama Cine</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Seleção Interativa de Horário -->
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2.5">Preferência de Janela para Reunião (30 min)</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="time-slots">
+                  <button type="button" data-slot="Amanhã • 10:00" class="slot-btn slot-selected py-2.5 px-3 rounded-xl border editorial-border bg-paper text-xs font-semibold text-ink hover:border-terracotta transition-all cursor-pointer">
+                    Amanhã • 10:00
+                  </button>
+                  <button type="button" data-slot="Amanhã • 15:00" class="slot-btn py-2.5 px-3 rounded-xl border editorial-border bg-paper text-xs font-semibold text-ink hover:border-terracotta transition-all cursor-pointer">
+                    Amanhã • 15:00
+                  </button>
+                  <button type="button" data-slot="Quinta • 10:30" class="slot-btn py-2.5 px-3 rounded-xl border editorial-border bg-paper text-xs font-semibold text-ink hover:border-terracotta transition-all cursor-pointer">
+                    Quinta • 10:30
+                  </button>
+                  <button type="button" data-slot="Sexta • 14:00" class="slot-btn py-2.5 px-3 rounded-xl border editorial-border bg-paper text-xs font-semibold text-ink hover:border-terracotta transition-all cursor-pointer">
+                    Sexta • 14:00
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label for="lead-notes" class="block text-xs font-semibold uppercase tracking-wider text-ink mb-2">Contexto Breve (Opcional)</label>
+                <textarea id="lead-notes" rows="2" placeholder="Conte em uma frase qual resultado você busca destravar nos próximos 90 dias..." class="w-full px-4 py-3 rounded-xl bg-paper border editorial-border text-ink text-sm focus:outline-none focus:border-terracotta transition-colors"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button type="submit" class="flex-1 py-4 px-6 rounded-full bg-ink text-paper font-semibold text-sm hover:bg-terracotta transition-colors cursor-pointer">
+                  Confirmar Solicitação de Diagnóstico
+                </button>
+                <button type="button" onclick="sendViaWhatsApp()" class="py-4 px-6 rounded-full bg-terracotta-light text-terracotta font-semibold text-sm hover:bg-terracotta hover:text-white transition-colors cursor-pointer">
+                  Enviar Direto no WhatsApp ↗
+                </button>
+              </div>
+            </form>
+
+            <!-- Feedback Visual de Sucesso (Substitui alert()) -->
+            <div id="diagnostic-feedback" class="hidden mt-6 p-6 rounded-2xl bg-paper border border-terracotta/40 animate-fade">
+              <div class="flex items-start gap-3.5">
+                <span class="w-8 h-8 rounded-full bg-terracotta text-white flex items-center justify-center shrink-0 font-bold text-sm">✓</span>
+                <div class="space-y-2">
+                  <h4 class="font-serif text-xl font-semibold text-ink">Diagnóstico registrado com sucesso!</h4>
+                  <p id="feedback-summary" class="text-sm text-muted leading-relaxed"></p>
+                  <div class="pt-2 flex flex-wrap gap-3">
+                    <a id="feedback-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-paper text-xs font-semibold hover:bg-terracotta transition-colors">
+                      Acelerar confirmação pelo WhatsApp ↗
+                    </a>
+                    <button type="button" onclick="resetDiagnosticForm()" class="text-xs font-semibold text-muted hover:text-ink underline">
+                      Enviar outro diagnóstico
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RODAPÉ COMPLETO -->
+  <footer class="bg-ink text-paper pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
+        
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-paper text-ink font-serif text-lg flex items-center justify-center font-semibold">DA</span>
+            <span class="font-serif text-xl font-semibold text-white">Danny Araújo</span>
+          </div>
+          <p class="text-sm text-paper/75 leading-relaxed max-w-md">
+            Consultoria Comercial de Alta Performance, Engenharia de Prompt, Automação com IA e Sistemas Online Sob Medida. Diretora Comercial na Chama Cine.
+          </p>
+          <p class="text-xs text-paper/60 pt-1">
+            📍 Natal/RN • Atendimento Executivo Nacional e Internacional • Pessoa com Deficiência (PCD)
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Contato & Redes</p>
+          <ul class="space-y-2.5 text-sm text-paper/80">
+            <li>
+              <a href="https://wa.me/5584974005115" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                WhatsApp: (84) 97400-5115
+              </a>
+            </li>
+            <li>
+              <a href="mailto:stenniar@icloud.com" class="hover:text-white transition-colors">
+                E-mail: stenniar@icloud.com
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                LinkedIn: /in/dannyaraujo
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">
+                Instagram: @dannyaraujo • @chamacine
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">Escrita & Autoria</p>
+          <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+            <p class="font-serif italic text-lg text-white">"A Arquitetura do Acaso"</p>
+            <p class="text-xs text-paper/70 leading-relaxed">
+              Projeto literário e newsletter autoral sobre estratégia, comportamento humano, tecnologia e os encontros que moldam decisões.
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-paper/55">
+        <p>© <span id="current-year"></span> Danny Araújo (dannyaraujo.com.br). Todos os direitos reservados.</p>
+        <p>Estratégia Comercial • Engenharia de Prompt • Sistemas Sob Medida</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT PURO PARA INTERATIVIDADE -->
+  <script>
+    // Atualiza ano automaticamente no rodapé
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Menu Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Controle das Abas de Parceiros Estratégicos
+    function selectPartnerTab(partnerKey) {
+      // Atualiza estilo dos botões
+      document.querySelectorAll('.partner-tab').forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.classList.add('bg-surface', 'text-ink');
+      });
+      const activeBtn = document.getElementById('tab-' + partnerKey);
+      if (activeBtn) {
+        activeBtn.classList.add('tab-active');
+        activeBtn.classList.remove('bg-surface', 'text-ink');
+      }
+
+      // Alterna painéis
+      document.querySelectorAll('.partner-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById('panel-' + partnerKey);
+      if (activePanel) {
+        activePanel.classList.remove('hidden');
+      }
+    }
+
+    // Pré-seleciona gargalo ao clicar nos cards de solução/parceiros
+    function preselectTopic(topicValue) {
+      const selectEl = document.getElementById('lead-bottleneck');
+      if (selectEl) {
+        selectEl.value = topicValue;
+      }
+    }
+
+    // Seleção de Horário no Formulário
+    let selectedSlot = 'Amanhã • 10:00';
+    document.querySelectorAll('.slot-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('slot-selected'));
+        btn.classList.add('slot-selected');
+        selectedSlot = btn.getAttribute('data-slot');
+      });
+    });
+
+    // Monta mensagem estruturada para WhatsApp
+    function buildWhatsAppUrl() {
+      const name = document.getElementById('lead-name').value.trim() || 'Visitante do site';
+      const company = document.getElementById('lead-company').value.trim() || 'Não informada';
+      const bottleneck = document.getElementById('lead-bottleneck').value;
+      const notes = document.getElementById('lead-notes').value.trim();
+
+      let message = `Olá Danny! Vim pelo site dannyaraujo.com.br e gostaria de agendar um diagnóstico.\n\n`;
+      message += `*Nome:* ${name}\n`;
+      message += `*Empresa:* ${company}\n`;
+      message += `*Gargalo Principal:* ${bottleneck}\n`;
+      message += `*Janela Preferida:* ${selectedSlot}\n`;
+      if (notes) {
+        message += `*Contexto:* ${notes}`;
+      }
+
+      return `https://wa.me/5584974005115?text=${encodeURIComponent(message)}`;
+    }
+
+    function sendViaWhatsApp() {
+      window.open(buildWhatsAppUrl(), '_blank', 'noopener,noreferrer');
+    }
+
+    // Submissão do Formulário de Diagnóstico
+    const diagnosticForm = document.getElementById('diagnostic-form');
+    const feedbackBox = document.getElementById('diagnostic-feedback');
+    const feedbackSummary = document.getElementById('feedback-summary');
+    const feedbackWaLink = document.getElementById('feedback-wa-link');
+
+    diagnosticForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById('lead-name').value.trim();
+      const company = document.getElementById('lead-company').value.trim();
+      const bottleneck = document.getElementById('lead-bottleneck').value;
+
+      feedbackSummary.innerHTML = `Olá, <strong>${name}</strong>! Recebemos os dados da <strong>${company}</strong> com foco em <strong>${bottleneck}</strong> para a janela <strong>${selectedSlot}</strong>. Se preferir confirmação imediata na agenda, clique abaixo para abrir a conversa já preenchida no WhatsApp.`;
+      feedbackWaLink.href = buildWhatsAppUrl();
+
+      diagnosticForm.classList.add('hidden');
+      feedbackBox.classList.remove('hidden');
+    });
+
+    function resetDiagnosticForm() {
+      diagnosticForm.reset();
+      feedbackBox.classList.add('hidden');
+      diagnosticForm.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>

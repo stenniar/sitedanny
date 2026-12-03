@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tráfego pago que vira venda em Natal/RN | Danny Araújo</title>
-<meta name="description" content="Gestão de tráfego pago no Meta Ads e Google Ads ligada ao atendimento e ao WhatsApp: você acompanha o custo por venda, não só o custo por clique. Natal/RN e todo o Brasil.">
-<meta name="keywords" content="tráfego pago Natal, gestão de tráfego pago, gestor de tráfego Natal RN, Meta Ads, Google Ads, anúncios para WhatsApp, custo por venda">
+<title>Gestão de tráfego pago em Natal/RN com foco em venda | Danny Araújo</title>
+<meta name="description" content="Tráfego pago no Meta Ads e Google Ads feito por quem tem 15 anos de vendas e certificação Meta e Google Ads. Anúncio, WhatsApp e atendimento medidos pelo custo de cada venda.">
+<meta name="keywords" content="gestão de tráfego pago Natal, gestora de tráfego Natal RN, tráfego pago para empresas, Meta Ads, Google Ads, certificada Meta, certificada Google Ads, anúncios para WhatsApp, custo por venda">
 <meta name="author" content="Danielly Araújo">
 <link rel="canonical" href="https://www.dannyaraujo.com.br/trafego-pago/">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Danny Araújo">
-<meta property="og:title" content="Tráfego pago que vira venda | Danny Araújo">
-<meta property="og:description" content="Anúncio, atendimento e WhatsApp trabalhando juntos. Você acompanha quanto custa cada venda, não só cada clique.">
+<meta property="og:title" content="Tráfego pago feito por quem entende de venda | Danny Araújo">
+<meta property="og:description" content="Certificada Meta e Google Ads, com 15 anos do lado de quem vende. O anúncio só é bom se a venda acontecer.">
 <meta property="og:url" content="https://www.dannyaraujo.com.br/trafego-pago/">
 <meta property="og:image" content="https://www.dannyaraujo.com.br/assets/og-image-2026.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -29,80 +29,127 @@
 <script src="../assets/blog.js" defer></script>
 <style>
   /* Página de serviço: Tráfego pago (usa a base do blog.css) */
-  .topo.servico { padding-block: 28px 72px; }
+  .topo.servico { padding-block: 28px 0; overflow: hidden; }
+  .heroi { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: end; }
+  .heroi .txt { padding-bottom: 64px; }
+  .topo.servico h1 { max-width: 18ch; }
   .topo.servico .acoes { margin-top: 30px; }
-  .selos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 26px; }
-  .selos span { font-size: 13.5px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(176, 138, 85, .5); color: rgba(237, 241, 242, .88); }
-  .bloco { padding-block: 64px; }
+  .heroi figure { margin: 0; position: relative; align-self: end; }
+  .heroi figure img { display: block; width: 100%; max-width: 380px; height: auto; margin-left: auto; border-radius: 26px 26px 0 0; object-fit: cover; aspect-ratio: 4 / 5; object-position: top; }
+  .heroi figcaption { position: absolute; left: 0; bottom: 24px; background: var(--creme); color: var(--tinta); border-radius: 16px; padding: 12px 16px; font-size: 13.5px; line-height: 1.4; box-shadow: 0 12px 30px rgba(0,0,0,.25); max-width: 230px; }
+  .heroi figcaption b { display: block; font: 500 17px var(--serif); }
+  .certs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+  .certs span { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: rgba(176, 138, 85, .16); border: 1px solid rgba(176, 138, 85, .55); color: var(--gelo); }
+  .certs span::before { content: "✓"; color: var(--ouro-claro); }
+  .faixa-prova { background: var(--navy-2); color: var(--gelo); border-top: 1px solid rgba(176, 138, 85, .3); }
+  .faixa-prova .w { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; padding-block: 26px; }
+  .faixa-prova b { display: block; font: 500 34px/1 var(--serif); color: var(--ouro-claro); }
+  .faixa-prova span { display: block; font-size: 14px; color: rgba(237, 241, 242, .8); margin-top: 6px; line-height: 1.45; }
+  .bloco { padding-block: 72px; }
   .bloco.branco { background: #fff; border-block: 1px solid var(--ln); }
-  .bloco h2 { font: 500 clamp(28px, 3.4vw, 40px)/1.15 var(--serif); margin: 0 0 12px; max-width: 24ch; letter-spacing: -.005em; }
+  .bloco.escuro { background: var(--navy); color: var(--gelo); }
+  .bloco h2 { font: 500 clamp(28px, 3.4vw, 42px)/1.15 var(--serif); margin: 0 0 14px; max-width: 24ch; letter-spacing: -.005em; }
   .bloco h2 em { color: var(--ouro-txt); font-style: italic; }
-  .bloco .lead { color: var(--suave); max-width: 62ch; margin: 0 0 30px; }
+  .bloco.escuro h2 { color: #fff; }
+  .bloco.escuro h2 em { color: var(--ouro-claro); }
+  .bloco .lead { color: var(--suave); max-width: 64ch; margin: 0 0 34px; font-size: 18px; }
+  .bloco.escuro .lead { color: rgba(237, 241, 242, .84); }
   .olho { display: block; font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro-txt); margin-bottom: 12px; }
-  .contraste { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .contraste > div { border-radius: 22px; padding: 26px; border: 1px solid var(--ln); background: #fff; }
-  .contraste > div.bom { background: var(--navy-2); color: var(--gelo); border: 0; }
-  .contraste h3 { font: 500 22px/1.25 var(--serif); margin: 0 0 12px; }
-  .contraste ul { margin: 0; padding-left: 20px; }
-  .contraste li { margin-bottom: 8px; color: var(--suave); }
-  .contraste .bom li { color: rgba(237, 241, 242, .86); }
-  .contraste .bom h3 { color: #fff; }
-  .entregas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .entrega { background: var(--creme); border: 1px solid var(--ln); border-radius: 22px; padding: 24px; }
-  .entrega small { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--ouro-txt); }
-  .entrega h3 { font: 500 21px/1.25 var(--serif); margin: 8px 0 8px; }
-  .entrega p { margin: 0; color: var(--suave); font-size: 15.5px; line-height: 1.65; }
-  .etapas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; counter-reset: etapa; }
-  .etapas li { counter-increment: etapa; border-top: 2px solid var(--ouro); padding-top: 16px; }
-  .etapas li::before { content: "0" counter(etapa); font: 500 34px/1 var(--serif); color: var(--ouro-txt); display: block; margin-bottom: 10px; }
-  .etapas b { display: block; font-size: 17px; margin-bottom: 6px; }
+  .escuro .olho { color: var(--ouro-claro); }
+  .carta { max-width: 68ch; font-size: 18.5px; }
+  .carta p { color: var(--suave); margin: 0 0 18px; }
+  .carta strong { color: var(--tinta); }
+  .carta .assina { font: italic 500 22px var(--serif); color: var(--ouro-txt); margin-top: 8px; }
+  .razoes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .razao { background: var(--creme); border: 1px solid var(--ln); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; }
+  .razao small { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--ouro-txt); }
+  .razao h3 { font: 500 23px/1.25 var(--serif); margin: 8px 0 10px; }
+  .razao p { margin: 0 0 14px; color: var(--suave); font-size: 16px; line-height: 1.65; flex: 1; }
+  .razao .prova { font-size: 14.5px; line-height: 1.55; color: var(--tinta); background: #fff; border-left: 3px solid var(--ouro); border-radius: 0 12px 12px 0; padding: 10px 14px; margin: 0; flex: none; }
+  .razao .prova b { color: var(--ouro-txt); }
+  .razao.destaque-r { background: var(--navy-2); color: var(--gelo); border: 0; }
+  .razao.destaque-r h3 { color: #fff; }
+  .razao.destaque-r p { color: rgba(237, 241, 242, .85); }
+  .razao.destaque-r .prova { background: rgba(255,255,255,.06); color: var(--gelo); }
+  .razao.destaque-r .prova b { color: var(--ouro-claro); }
+  .verdades { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .verdade { border-radius: 22px; padding: 26px; background: rgba(255,255,255,.04); border: 1px solid rgba(176, 138, 85, .35); }
+  .verdade small { color: var(--ouro-claro); font-weight: 700; letter-spacing: .14em; font-size: 12px; text-transform: uppercase; }
+  .verdade h3 { font: 500 22px/1.25 var(--serif); margin: 10px 0 10px; color: #fff; }
+  .verdade p { margin: 0 0 12px; color: rgba(237, 241, 242, .84); font-size: 16px; line-height: 1.65; }
+  .verdade .simples { margin: 0; font-size: 14.5px; color: var(--gelo); background: rgba(176, 138, 85, .14); border-radius: 12px; padding: 10px 14px; }
+  .verdade .simples b { color: var(--ouro-claro); }
+  .alavancas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .alavanca { background: #fff; border: 1px solid var(--ln); border-radius: 22px; padding: 26px; }
+  .alavanca b { display: block; font: 500 44px/1 var(--serif); color: var(--ouro-txt); }
+  .alavanca h3 { font: 500 22px/1.25 var(--serif); margin: 12px 0 8px; }
+  .alavanca p { margin: 0; color: var(--suave); font-size: 16px; line-height: 1.65; }
+  .alavanca p + p { margin-top: 10px; font-size: 14.5px; }
+  .comparar th:nth-child(3), .comparar td:nth-child(3) { background: rgba(176, 138, 85, .1); }
+  .comparar td:first-child { font-weight: 600; color: var(--tinta); }
+  .etapas { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+  .etapas li { border-top: 2px solid var(--ouro); padding-top: 16px; }
+  .etapas small { font: 500 15px var(--serif); color: var(--ouro-txt); letter-spacing: .04em; }
+  .etapas b { display: block; font: 500 21px/1.25 var(--serif); margin: 6px 0 8px; }
   .etapas p { margin: 0; color: var(--suave); font-size: 15.5px; line-height: 1.65; }
-  .metricas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
-  .metricas div { background: #fff; border: 1px solid var(--ln); border-radius: 18px; padding: 18px; }
+  .etapas ul { margin: 10px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--suave); line-height: 1.55; }
+  .metricas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .metricas div { background: var(--creme); border: 1px solid var(--ln); border-radius: 18px; padding: 18px; }
   .metricas b { display: block; font: 500 20px/1.2 var(--serif); margin-bottom: 6px; }
   .metricas span { color: var(--suave); font-size: 15px; line-height: 1.55; display: block; }
   .metricas .chave { background: var(--navy-2); border: 0; }
   .metricas .chave b { color: var(--ouro-claro); }
   .metricas .chave span { color: rgba(237, 241, 242, .84); }
-  .caso-faixa { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0; border-radius: 26px; overflow: hidden; background: var(--navy-2); color: var(--gelo); }
-  .caso-faixa .txt { padding: 32px; }
+  .caso-faixa { display: grid; grid-template-columns: 1.3fr 1fr; border-radius: 26px; overflow: hidden; background: var(--navy-2); color: var(--gelo); text-decoration: none; }
+  .caso-faixa .txt { padding: 34px; }
   .caso-faixa .txt small { color: var(--ouro-claro); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; }
   .caso-faixa .txt b { display: block; font: 500 clamp(24px, 2.6vw, 32px)/1.2 var(--serif); margin: 12px 0; color: #fff; }
-  .caso-faixa .txt p { color: rgba(237, 241, 242, .84); margin: 0; }
-  .caso-faixa .num { display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 32px; background: rgba(176, 138, 85, .14); border-left: 1px solid rgba(176, 138, 85, .35); }
-  .caso-faixa .num div { font: 500 44px/1 var(--serif); color: var(--ouro-claro); }
+  .caso-faixa .txt p { color: rgba(237, 241, 242, .84); margin: 0 0 12px; }
+  .caso-faixa .txt span { color: var(--ouro-claro); font-weight: 600; font-size: 15px; }
+  .caso-faixa .num { display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 34px; background: rgba(176, 138, 85, .14); border-left: 1px solid rgba(176, 138, 85, .35); }
+  .caso-faixa .num div { font: 500 42px/1 var(--serif); color: var(--ouro-claro); }
   .caso-faixa .num span { display: block; font: 400 14px var(--sans); color: rgba(237, 241, 242, .78); margin-top: 6px; }
-  .pq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-  .pq > div { border-radius: 22px; padding: 26px; background: #fff; border: 1px solid var(--ln); }
+  .compromissos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .compromissos div { border-top: 1px solid var(--ln); padding-top: 16px; }
+  .compromissos b { display: block; font: 500 20px/1.3 var(--serif); margin-bottom: 6px; }
+  .compromissos p { margin: 0; color: var(--suave); font-size: 15.5px; line-height: 1.65; }
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .pq > div { border-radius: 22px; padding: 26px; background: #fff; border: 1px solid var(--ln); margin-bottom: 16px; }
   .pq h3 { font: 500 21px/1.25 var(--serif); margin: 0 0 10px; }
   .pq ul { margin: 0; padding-left: 20px; }
   .pq li { margin-bottom: 8px; color: var(--suave); }
-  .faq-serv { max-width: 78ch; }
-  .faq-serv h2 { margin-bottom: 18px; }
+  .teste { margin-top: 0; }
+  .faq-serv { max-width: 80ch; }
   .faq-serv details p { color: var(--suave); }
-  .cta-final.largo { margin-top: 0; }
   @media (max-width: 960px) {
-    .entregas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .etapas, .metricas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .caso-faixa { grid-template-columns: 1fr; }
+    .heroi { grid-template-columns: 1fr; gap: 0; }
+    .heroi .txt { padding-bottom: 36px; }
+    .heroi figure img { max-width: 320px; margin: 0 auto; }
+    .heroi figcaption { left: 50%; transform: translateX(-50%); bottom: 18px; text-align: center; }
+    .faixa-prova .w, .metricas, .etapas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .verdades, .alavancas, .compromissos { grid-template-columns: minmax(0, 1fr); }
+    .caso-faixa, .duas { grid-template-columns: 1fr; }
     .caso-faixa .num { border-left: 0; border-top: 1px solid rgba(176, 138, 85, .35); flex-direction: row; flex-wrap: wrap; }
   }
   @media (max-width: 680px) {
-    .contraste, .pq, .entregas, .etapas, .metricas { grid-template-columns: minmax(0, 1fr); }
-    .bloco { padding-block: 48px; }
+    .razoes, .etapas, .metricas { grid-template-columns: minmax(0, 1fr); }
+    .bloco { padding-block: 52px; }
+    .faixa-prova b { font-size: 28px; }
   }
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Service","name":"Gestão de tráfego pago com foco em venda","serviceType":"Gestão de tráfego pago","url":"https://www.dannyaraujo.com.br/trafego-pago/","description":"Campanhas no Meta Ads e no Google Ads ligadas ao atendimento e ao WhatsApp, com acompanhamento do custo por venda.","areaServed":[{"@type":"City","name":"Natal"},{"@type":"Country","name":"Brasil"}],"provider":{"@type":"Organization","name":"Danny Araújo | Arquitetura Comercial & Gestão","url":"https://www.dannyaraujo.com.br/"}},
+{"@type":"Service","name":"Gestão de tráfego pago com foco em venda","serviceType":"Gestão de tráfego pago","url":"https://www.dannyaraujo.com.br/trafego-pago/","description":"Campanhas no Meta Ads e no Google Ads ligadas ao atendimento e ao WhatsApp, medidas pelo custo de cada venda.","areaServed":[{"@type":"City","name":"Natal"},{"@type":"Country","name":"Brasil"}],"provider":{"@type":"Person","name":"Danielly Araújo","alternateName":"Danny Araújo","url":"https://www.dannyaraujo.com.br/#sobre","jobTitle":"Consultora comercial e gestora de tráfego pago","hasCredential":[{"@type":"EducationalOccupationalCredential","name":"Certificação Meta (Meta Ads)"},{"@type":"EducationalOccupationalCredential","name":"Certificação Google Ads"},{"@type":"EducationalOccupationalCredential","name":"Google Data Analytics Professional Certificate"}]}},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.dannyaraujo.com.br/"},{"@type":"ListItem","position":2,"name":"Tráfego pago","item":"https://www.dannyaraujo.com.br/trafego-pago/"}]},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Quanto preciso investir em anúncios por mês?","acceptedAnswer":{"@type":"Answer","text":"Depende da meta de vendas, do ticket e da taxa de conversão do seu atendimento. No diagnóstico calculamos de trás para frente quantos contatos você precisa e quanto isso custa. É melhor começar com uma verba que você consegue manter por 3 meses do que com um valor alto por 2 semanas."}},
-{"@type":"Question","name":"A verba dos anúncios está inclusa no valor do serviço?","acceptedAnswer":{"@type":"Answer","text":"Não. A verba é paga direto ao Meta e ao Google, no seu cartão ou boleto, na sua conta de anúncios. O serviço cobre estratégia, gestão das campanhas, criativos, rastreamento e acompanhamento."}},
-{"@type":"Question","name":"Em quanto tempo aparecem resultados?","acceptedAnswer":{"@type":"Answer","text":"Os primeiros contatos chegam nos primeiros dias. As campanhas costumam precisar de algumas semanas de dados para estabilizar o custo, e o primeiro relatório de custo por venda fecha em 30 dias."}},
-{"@type":"Question","name":"Vocês atendem fora de Natal/RN?","acceptedAnswer":{"@type":"Answer","text":"Sim. As campanhas podem atingir qualquer região do Brasil, e o acompanhamento é feito online. Em Natal/RN as reuniões também podem ser presenciais."}},
-{"@type":"Question","name":"Preciso ter site para anunciar?","acceptedAnswer":{"@type":"Answer","text":"Não necessariamente. Muitas campanhas levam direto para o WhatsApp. Quando faz sentido ter uma página de venda, a equipe da Chama Cine cria."}},
-{"@type":"Question","name":"A conta de anúncios fica no meu nome?","acceptedAnswer":{"@type":"Answer","text":"Sim. A conta, o pixel, as páginas e os dados são da sua empresa. Nós trabalhamos com acesso de parceiro, que você pode retirar quando quiser."}}
+{"@type":"Question","name":"Por que contratar uma consultora comercial para fazer o meu tráfego?","acceptedAnswer":{"@type":"Answer","text":"Porque o anúncio é só o começo da venda. Eu sou certificada Meta e Google Ads e, além de operar as campanhas, tenho 15 anos organizando vendas. Isso me deixa ajustar a campanha e o atendimento ao mesmo tempo, que é onde o custo por venda realmente cai."}},
+{"@type":"Question","name":"Quanto preciso investir em anúncios por mês?","acceptedAnswer":{"@type":"Answer","text":"A verba sai da sua meta de vendas, do seu ticket e da taxa de conversão do atendimento. No diagnóstico fazemos essa conta juntos. É melhor uma verba que você mantém por 3 meses do que um valor alto por 2 semanas."}},
+{"@type":"Question","name":"A verba dos anúncios está inclusa no valor do serviço?","acceptedAnswer":{"@type":"Answer","text":"Não. A verba é paga direto ao Meta e ao Google, na conta de anúncios da sua empresa. O serviço cobre estratégia, gestão das campanhas, rastreamento, criativos e acompanhamento."}},
+{"@type":"Question","name":"Por que o meu custo por mensagem está subindo?","acceptedAnswer":{"@type":"Answer","text":"Os motivos mais comuns são criativo cansado (o mesmo anúncio rodando há semanas), público pequeno demais, muitas campanhas dividindo pouca verba e campanha otimizada para o sinal errado. Na auditoria da conta eu mostro qual é o seu caso."}},
+{"@type":"Question","name":"Preciso de pixel e API de conversões?","acceptedAnswer":{"@type":"Answer","text":"Se você quer que a plataforma encontre compradores e não só curiosos, sim. Pixel e API de conversões, no Meta, e conversões otimizadas, no Google, devolvem para o algoritmo quem de fato comprou. Eu configuro e explico em linguagem simples."}},
+{"@type":"Question","name":"Em quanto tempo aparecem resultados?","acceptedAnswer":{"@type":"Answer","text":"Os primeiros contatos chegam nos primeiros dias. As campanhas passam por uma fase de aprendizado e costumam estabilizar o custo em algumas semanas. O primeiro relatório de custo por venda fecha em 30 dias."}},
+{"@type":"Question","name":"A conta de anúncios fica no meu nome?","acceptedAnswer":{"@type":"Answer","text":"Sempre. Conta, pixel, páginas e dados são da sua empresa. Eu trabalho com acesso de parceiro, que você pode retirar quando quiser."}},
+{"@type":"Question","name":"Vocês atendem fora de Natal/RN?","acceptedAnswer":{"@type":"Answer","text":"Sim. As campanhas podem atingir qualquer região do Brasil e o acompanhamento é online. Em Natal/RN as reuniões também podem ser presenciais."}}
 ]}
 ]}
 </script>
@@ -110,76 +157,163 @@
 <body>
 <header class="cab"><div class="w"><a href="../" aria-label="Danny Araújo, página inicial"><img src="../assets/logo/danny-araujo-horizontal-negativo.svg" alt="Danny Araujo · Consultoria comercial e marketing" width="220" height="30"></a><nav aria-label="Navegação"><a href="../blog/">Artigos</a><a href="../">Site</a><a class="cta" href="../#agenda">Diagnóstico grátis</a></nav></div></header>
 
-<section class="topo servico"><div class="w">
-  <nav class="migalha" aria-label="Você está em"><a href="../">Início</a><span>/</span>Tráfego pago</nav>
-  <span class="chapeu">Tráfego pago · Meta Ads e Google Ads</span>
-  <h1>Anúncio que não termina em venda é <em>só despesa.</em></h1>
-  <p class="linha-fina">Eu ligo o anúncio ao atendimento e ao WhatsApp da sua empresa. Você deixa de olhar curtida e clique e passa a saber quanto custa cada venda, e de qual campanha ela veio.</p>
-  <div class="acoes">
-    <a class="btn ouro" href="https://wa.me/5584974005115?text=Oi%20Danny!%20Vim%20pela%20p%C3%A1gina%20de%20tr%C3%A1fego%20pago%20e%20quero%20entender%20como%20funciona." target="_blank" rel="noopener">Quero conversar sobre anúncios →</a>
-    <a class="btn linha" href="../#ferramentas">Fazer o diagnóstico grátis</a>
+<!-- ============ HERÓI ============ -->
+<section class="topo servico"><div class="w heroi">
+  <div class="txt">
+    <nav class="migalha" aria-label="Você está em"><a href="../">Início</a><span>/</span>Tráfego pago</nav>
+    <span class="chapeu">Gestão de tráfego pago · Meta Ads e Google Ads</span>
+    <h1>Tráfego pago feito por quem passou 15 anos <em>do lado de quem vende.</em></h1>
+    <p class="linha-fina">A maioria dos gestores de tráfego para no clique. Eu sei o que acontece depois dele: a mensagem que chega, a pergunta sobre preço, o "vou pensar". Por isso o meu anúncio é pensado para virar venda, e é medido pelo custo de cada venda, não pelo número de curtidas.</p>
+    <div class="acoes">
+      <a class="btn ouro" href="https://wa.me/5584974005115?text=Oi%20Danny!%20Vim%20pela%20p%C3%A1gina%20de%20tr%C3%A1fego%20pago%20e%20quero%20que%20voc%C3%AA%20olhe%20os%20meus%20an%C3%BAncios." target="_blank" rel="noopener">Quero que a Danny olhe meus anúncios →</a>
+      <a class="btn linha" href="#por-que-eu">Por que comigo?</a>
+    </div>
+    <div class="certs" aria-label="Certificações"><span>Certificada Meta</span><span>Certificada Google Ads</span><span>Análise de dados · Google</span></div>
   </div>
-  <div class="selos"><span>Meta Ads (Instagram e Facebook)</span><span>Google Ads</span><span>Anúncios para WhatsApp</span><span>Natal/RN e todo o Brasil</span></div>
+  <figure>
+    <img src="../assets/fotos/danny-sobre.jpg" alt="Danielly Araújo, a Danny, gestora de tráfego pago e consultora comercial em Natal/RN" width="900" height="1489">
+    <figcaption><b>Danielly Araújo</b>Estratégia, anúncio e atendimento na mesma cabeça.</figcaption>
+  </figure>
 </div></section>
+<div class="faixa-prova"><div class="w">
+  <div><b>+15 anos</b><span>organizando vendas em saúde, energia, tecnologia e serviços</span></div>
+  <div><b>Meta + Google</b><span>certificada nas duas plataformas de anúncio</span></div>
+  <div><b>+142%</b><span>de faturamento em 60 dias no caso AmorSaúde, sem aumentar o anúncio</span></div>
+  <div><b>150</b><span>pessoas no maior time comercial que liderei</span></div>
+</div></div>
 
+<!-- ============ CARTA ============ -->
 <section class="bloco"><div class="w">
-  <span class="olho">O problema</span>
-  <h2>Mais verba não resolve o que acontece <em>depois do clique.</em></h2>
-  <p class="lead">A maioria das empresas mede o anúncio pelo que aparece no painel do Meta: alcance, clique, custo por mensagem. Só que o faturamento é decidido na conversa. Quando anúncio e atendimento não conversam, a empresa paga para gerar contatos que ninguém trabalha direito.</p>
-  <div class="contraste">
-    <div>
-      <h3>Como costuma ser</h3>
-      <ul>
-        <li>O relatório mostra cliques e mensagens, nunca vendas.</li>
-        <li>O WhatsApp enche, mas ninguém sabe quais contatos vieram do anúncio.</li>
-        <li>Quem não fecha na hora é esquecido.</li>
-        <li>Quando a venda cai, a resposta é "aumentar o investimento".</li>
-        <li>A conta de anúncios está no nome de outra pessoa.</li>
-      </ul>
+  <span class="olho">Uma conversa franca</span>
+  <h2>Se o anúncio traz gente e o caixa não acompanha, <em>o problema não é só o anúncio.</em></h2>
+  <div class="carta">
+    <p>Durante 15 anos eu estive do lado de dentro: liderando vendedores, olhando conversa por conversa, entendendo por que um cliente fecha e outro some. Já vi empresa dobrar a verba de anúncio e vender a mesma coisa. E já vi empresa vender mais do que o dobro <strong>sem gastar um real a mais em anúncio</strong>, só arrumando o que acontecia depois do clique.</p>
+    <p>Por isso, quando eu assumo o tráfego de uma empresa, eu não pergunto só "qual é o público?". Eu pergunto <strong>quem responde o WhatsApp, em quanto tempo, o que ele fala quando o cliente pede o preço e quantos dos que chamaram compraram.</strong> É com essas respostas que eu escrevo o anúncio, escolho a campanha e defino a verba.</p>
+    <p>Gestor de tráfego entrega clique. <strong>Eu entrego o caminho inteiro até a venda</strong>, e te mostro quanto cada venda custou.</p>
+    <p class="assina">Danny Araújo</p>
+  </div>
+</div></section>
+
+<!-- ============ POR QUE EU ============ -->
+<section class="bloco branco" id="por-que-eu"><div class="w">
+  <span class="olho">A pergunta que você deveria fazer a qualquer gestor de tráfego</span>
+  <h2>"Por que você é a pessoa certa para o <em>tráfego da minha empresa?"</em></h2>
+  <p class="lead">Aqui vão as minhas respostas, cada uma com a prova ao lado.</p>
+  <div class="razoes">
+    <div class="razao destaque-r">
+      <small>01 · DOMÍNIO TÉCNICO</small>
+      <h3>Sou certificada Meta e Google Ads.</h3>
+      <p>Domino as duas plataformas por dentro: estrutura de campanha, leilão, fase de aprendizado, públicos, conversões e relatórios. Sei quando mexer numa campanha e, tão importante quanto, quando não mexer.</p>
+      <p class="prova"><b>Prova:</b> certificações Meta e Google Ads, mais o certificado profissional de análise de dados do Google.</p>
     </div>
-    <div class="bom">
-      <h3>Como trabalhamos</h3>
-      <ul>
-        <li>Cada campanha tem uma meta em vendas, não em cliques.</li>
-        <li>Todo contato do anúncio entra identificado no atendimento.</li>
-        <li>O time recebe roteiro para responder e para voltar a falar.</li>
-        <li>O relatório mostra custo por contato, por proposta e por venda.</li>
-        <li>Conta, pixel e dados ficam no nome da sua empresa.</li>
-      </ul>
+    <div class="razao">
+      <small>02 · VISÃO DE VENDA</small>
+      <h3>Eu venho das vendas, não só do painel.</h3>
+      <p>Conheço as objeções que o seu vendedor escuta todo dia. Isso vira anúncio que já responde a dúvida antes de o cliente chamar, e atrai quem tem perfil para comprar, não só quem tem curiosidade.</p>
+      <p class="prova"><b>Prova:</b> mais de 15 anos organizando vendas e liderando times de até 150 pessoas.</p>
+    </div>
+    <div class="razao">
+      <small>03 · RASTREAMENTO</small>
+      <h3>Eu construo a tecnologia que liga o clique à venda.</h3>
+      <p>Pixel, API de conversões, WhatsApp oficial e CRM conversando entre si. É isso que permite dizer qual anúncio vendeu, e ensinar o algoritmo a buscar mais gente parecida com quem comprou.</p>
+      <p class="prova"><b>Prova:</b> o próprio diagnóstico deste site: o lead responde, recebe um código, chama no WhatsApp oficial e cai no meu CRM já com a origem marcada. Fui eu que montei.</p>
+    </div>
+    <div class="razao">
+      <small>04 · CRIATIVO</small>
+      <h3>Tenho uma produtora ao meu lado.</h3>
+      <p>Hoje o criativo é o que mais decide o resultado de uma campanha. Como Diretora Comercial da Chama Cine, produtora de audiovisual e performance, eu tenho vídeo e design profissionais sem depender de terceiros desconhecidos.</p>
+      <p class="prova"><b>Prova:</b> a equipe da Chama Cine produz os vídeos, peças e páginas das campanhas.</p>
+    </div>
+    <div class="razao">
+      <small>05 · HONESTIDADE</small>
+      <h3>Eu digo quando o problema não é o anúncio.</h3>
+      <p>Seria mais fácil te pedir mais verba. Mas, se o vazamento estiver no atendimento, eu vou te mostrar com números e propor a correção primeiro. Anunciar mais em cima de um funil furado só aumenta o furo.</p>
+      <p class="prova"><b>Prova:</b> no caso AmorSaúde o faturamento foi de R$ 40 mil para R$ 97 mil por mês sem aumentar o anúncio.</p>
+    </div>
+    <div class="razao">
+      <small>06 · LINGUAGEM SIMPLES</small>
+      <h3>Você entende tudo o que eu faço.</h3>
+      <p>Nada de relatório com 40 gráficos e siglas. Uma página por mês, em português claro: quanto investiu, quantas pessoas chamaram, quantas compraram, quanto custou cada venda e o que muda no próximo mês.</p>
+      <p class="prova"><b>Prova:</b> leia os <a href="../blog/">artigos do blog</a>. É assim que eu explico as coisas.</p>
     </div>
   </div>
 </div></section>
 
+<!-- ============ VERDADES ============ -->
+<section class="bloco escuro"><div class="w">
+  <span class="olho">O que pouca gente te conta sobre anúncio</span>
+  <h2>Três verdades que mudam <em>o jeito de anunciar.</em></h2>
+  <p class="lead">Quem entende de tráfego sabe disso. Quem só aperta o botão "impulsionar", não.</p>
+  <div class="verdades">
+    <div class="verdade">
+      <small>Verdade 1</small>
+      <h3>O algoritmo entrega o que você pede, ao pé da letra.</h3>
+      <p>Se a campanha é otimizada para "mensagem", o Meta vai achar as pessoas que mais mandam mensagem, e não as que mais compram. Muita empresa paga caro por isso sem saber.</p>
+      <p class="simples"><b>Em outras palavras:</b> eu configuro a API de conversões e devolvo para a plataforma quem comprou de verdade. Aí ela passa a procurar compradores.</p>
+    </div>
+    <div class="verdade">
+      <small>Verdade 2</small>
+      <h3>Hoje, o criativo é a segmentação.</h3>
+      <p>As plataformas ficaram muito boas em achar o público sozinhas. O que diz para elas quem deve ver o seu anúncio é a mensagem: o problema que o vídeo mostra, a frase de abertura, a oferta.</p>
+      <p class="simples"><b>Em outras palavras:</b> em vez de 15 públicos com o mesmo anúncio, eu testo poucos públicos com vários criativos diferentes.</p>
+    </div>
+    <div class="verdade">
+      <small>Verdade 3</small>
+      <h3>Mensagem barata pode ser a venda mais cara.</h3>
+      <p>Uma campanha que traz mensagem a R$ 5 e não vende nada é pior do que uma que traz a R$ 20 e vende uma em cada cinco. O único número que fecha a conta é o custo por venda.</p>
+      <p class="simples"><b>Em outras palavras:</b> eu decido a verba olhando quanto custa cada venda, e não quanto custa cada clique.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ ALAVANCAS ============ -->
+<section class="bloco"><div class="w">
+  <span class="olho">Como o anúncio funciona, em 1 minuto</span>
+  <h2>Todo anúncio que dá certo mexe em <em>três alavancas.</em></h2>
+  <p class="lead">Meta e Google funcionam como um leilão pela atenção das pessoas. Quem paga menos não é quem dá o maior lance: é quem mostra o anúncio mais relevante para a pessoa certa. Eu trabalho as três alavancas que decidem isso.</p>
+  <div class="alavancas">
+    <div class="alavanca"><b>1</b><h3>A oferta</h3><p>O que você promete, para quem e por que agora. Uma oferta clara atrai menos curiosos e mais compradores.</p><p>Aqui entra a minha experiência comercial: eu sei qual argumento faz o seu cliente decidir.</p></div>
+    <div class="alavanca"><b>2</b><h3>O criativo</h3><p>O vídeo, a imagem e o texto. Os primeiros 3 segundos decidem se a pessoa para de rolar o feed ou não.</p><p>Aqui entra a Chama Cine, com produção profissional e testes constantes de novas versões.</p></div>
+    <div class="alavanca"><b>3</b><h3>O sinal</h3><p>Os dados que você devolve para a plataforma sobre quem comprou. Sem sinal, o algoritmo trabalha no escuro.</p><p>Aqui entra a tecnologia: pixel, API de conversões, conversões otimizadas no Google e CRM.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ COMPARATIVO ============ -->
 <section class="bloco branco"><div class="w">
-  <span class="olho">O que está incluso</span>
-  <h2>Do público certo até a <em>venda registrada.</em></h2>
-  <p class="lead">A estratégia e a ligação com o processo comercial ficam comigo. A produção de vídeos, criativos e páginas é feita com a equipe da Chama Cine, produtora de audiovisual e performance onde sou Diretora Comercial.</p>
-  <div class="entregas">
-    <div class="entrega"><small>01</small><h3>Estratégia e verba</h3><p>Partimos da meta de vendas e do ticket para calcular quantos contatos você precisa e quanto investir, canal por canal.</p></div>
-    <div class="entrega"><small>02</small><h3>Campanhas no Meta e no Google</h3><p>Criação, segmentação e ajustes semanais no Instagram, Facebook, Pesquisa do Google e Google Maps.</p></div>
-    <div class="entrega"><small>03</small><h3>Criativos que vendem</h3><p>Vídeos curtos, imagens e textos pensados para a pergunta que o seu cliente faz antes de comprar.</p></div>
-    <div class="entrega"><small>04</small><h3>Rastreamento até a venda</h3><p>Pixel, eventos e identificação da origem de cada contato no WhatsApp ou no CRM, para saber o que realmente vende.</p></div>
-    <div class="entrega"><small>05</small><h3>Atendimento preparado</h3><p>Roteiro de resposta, mensagens de follow-up e tempo máximo de retorno, para o contato pago não esfriar.</p></div>
-    <div class="entrega"><small>06</small><h3>Relatório que você entende</h3><p>Uma página por mês, em português claro: quanto entrou, quanto custou cada venda e o que muda no mês seguinte.</p></div>
-  </div>
+  <span class="olho">Lado a lado</span>
+  <h2>Gestão de tráfego comum x <em>tráfego com foco em venda.</em></h2>
+  <div class="tab"><table class="comparar">
+    <thead><tr><th></th><th>Gestão de tráfego comum</th><th>Comigo</th></tr></thead>
+    <tbody>
+      <tr><td>Meta da campanha</td><td>Cliques, alcance e mensagens</td><td>Vendas e custo por venda</td></tr>
+      <tr><td>O que acontece depois do clique</td><td>"Não é comigo"</td><td>Roteiro de WhatsApp, tempo de resposta e follow-up junto com o seu time</td></tr>
+      <tr><td>Rastreamento</td><td>Pixel instalado, quando tem</td><td>Pixel, API de conversões e origem de cada contato no CRM</td></tr>
+      <tr><td>Criativos</td><td>Você manda as fotos</td><td>Roteiro comercial e produção com a Chama Cine</td></tr>
+      <tr><td>Quando a venda cai</td><td>"Vamos aumentar a verba"</td><td>Primeiro descobre onde a venda escapou</td></tr>
+      <tr><td>Relatório</td><td>Prints do painel e siglas</td><td>Uma página, em português, com custo por venda e próximos passos</td></tr>
+      <tr><td>Conta de anúncios</td><td>Às vezes no nome do gestor</td><td>Sempre no nome da sua empresa</td></tr>
+    </tbody>
+  </table></div>
 </div></section>
 
+<!-- ============ MÉTODO ============ -->
 <section class="bloco"><div class="w">
-  <span class="olho">Como funciona</span>
-  <h2>Quatro etapas, <em>sem pacote fechado.</em></h2>
-  <p class="lead">Antes de ligar qualquer campanha, olhamos o atendimento. Se o funil estiver vazando, anunciar mais só aumenta o vazamento.</p>
+  <span class="olho">Como trabalhamos</span>
+  <h2>Do diagnóstico ao <em>primeiro relatório de custo por venda.</em></h2>
+  <p class="lead">Antes de ligar qualquer campanha, eu olho a conta de anúncios e o atendimento. Se o funil estiver vazando, anunciar mais só aumenta o vazamento.</p>
   <ol class="etapas">
-    <li><b>Diagnóstico</b><p>Conversa gratuita de 45 minutos: como a empresa vende hoje, o que já foi anunciado e onde o cliente desiste.</p></li>
-    <li><b>Preparação</b><p>Conta, pixel e rastreamento organizados. Roteiro de WhatsApp pronto e time alinhado.</p></li>
-    <li><b>Campanhas no ar</b><p>Testes de público e criativo nas primeiras semanas, com ajustes a partir dos dados reais.</p></li>
-    <li><b>Ajuste mensal</b><p>Reunião com o relatório de custo por venda. Corta o que não vende, reforça o que vende.</p></li>
+    <li><small>Semana 1</small><b>Auditoria</b><p>Raio-x da conta e do atendimento.</p><ul><li>Campanhas, públicos e criativos atuais</li><li>Pixel e conversões configurados?</li><li>Amostra de conversas do WhatsApp</li><li>Conta de quanto investir</li></ul></li>
+    <li><small>Semana 2</small><b>Preparação</b><p>Tudo pronto para medir de verdade.</p><ul><li>Pixel, API de conversões e eventos</li><li>Origem dos contatos no WhatsApp/CRM</li><li>Roteiro de resposta para o time</li><li>Primeiros criativos produzidos</li></ul></li>
+    <li><small>Semanas 3 a 6</small><b>Campanhas no ar</b><p>Teste organizado, sem mexer a cada dia.</p><ul><li>Estrutura simples, verba concentrada</li><li>Vários criativos competindo</li><li>Respeito à fase de aprendizado</li><li>Ajuste semanal com base em dados</li></ul></li>
+    <li><small>Todo mês</small><b>Otimização</b><p>Reunião com o relatório de custo por venda.</p><ul><li>Corta o que não vende</li><li>Reforça o que vende</li><li>Novos criativos para não cansar</li><li>Ajustes no atendimento</li></ul></li>
   </ol>
 </div></section>
 
+<!-- ============ MÉTRICAS ============ -->
 <section class="bloco branco"><div class="w">
   <span class="olho">O que você vai acompanhar</span>
   <h2>Os números que <em>mexem no caixa.</em></h2>
-  <p class="lead">Clique e alcance continuam no painel, mas a conversa mensal é sobre estes quatro.</p>
+  <p class="lead">Clique e alcance continuam no painel para quem quiser ver. Mas a nossa conversa mensal é sobre estes quatro.</p>
   <div class="metricas">
     <div><b>Custo por contato</b><span>Quanto custa cada pessoa que chama no WhatsApp ou preenche o formulário.</span></div>
     <div><b>Taxa de resposta</b><span>Quantos contatos foram atendidos dentro do tempo combinado.</span></div>
@@ -188,16 +322,41 @@
   </div>
 </div></section>
 
+<!-- ============ CASO ============ -->
 <section class="bloco"><div class="w">
-  <a class="caso-faixa" href="../blog/consultoria-comercial-natal/" style="text-decoration:none">
-    <div class="txt"><small>Caso real · odontologia</small><b>Antes de anunciar mais, o setor arrumou o atendimento.</b><p>O resultado veio do processo, sem aumentar o investimento em anúncio. É por isso que olho o atendimento antes de mexer na verba.</p></div>
-    <div class="num"><div>6 → 40<span>pacientes por dia em 60 dias, sem aumentar o anúncio</span></div><div>12% → 3%<span>de cancelamentos em 3 meses</span></div></div>
+  <a class="caso-faixa" href="../blog/consultoria-comercial-natal/">
+    <div class="txt"><small>Caso real · AmorSaúde Natal, odontologia</small><b>Antes de aumentar o anúncio, arrumamos o que acontecia depois dele.</b><p>A procura já existia. O vazamento estava entre a chegada do paciente, a avaliação e a decisão. Organizando essas etapas, o resultado veio com a mesma verba de anúncio.</p><span>Ler o caso completo →</span></div>
+    <div class="num"><div>6 → 40<span>pacientes por dia</span></div><div>R$ 40 mil → R$ 97 mil<span>de faturamento mensal, em 60 dias</span></div></div>
   </a>
 </div></section>
 
+<!-- ============ COMPROMISSOS ============ -->
 <section class="bloco branco"><div class="w">
-  <span class="olho">Para quem é</span>
-  <h2>Faz sentido <em>se você…</em></h2>
+  <span class="olho">O que eu garanto</span>
+  <h2>Ninguém sério promete resultado. <em>Eu prometo transparência.</em></h2>
+  <p class="lead">Resultado de anúncio depende de oferta, mercado e atendimento, e qualquer garantia de "X vendas por mês" é promessa vazia. Estes são os compromissos que eu assumo com você:</p>
+  <div class="compromissos">
+    <div><b>A conta é sua</b><p>Conta de anúncios, pixel, páginas e dados ficam no nome da sua empresa. Você pode retirar o meu acesso quando quiser.</p></div>
+    <div><b>Verba no seu cartão</b><p>O dinheiro dos anúncios vai direto da sua empresa para o Meta e o Google. Eu nunca intermedio a verba.</p></div>
+    <div><b>Números sem maquiagem</b><p>Se uma campanha não vendeu, o relatório mostra. A gente aprende com isso e decide junto o próximo passo.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ TESTE + PARA QUEM ============ -->
+<section class="bloco"><div class="w duas">
+  <div>
+    <span class="olho">Teste de 30 segundos</span>
+    <h2>Você precisa de mais anúncio ou de <em>anúncio melhor?</em></h2>
+    <div class="teste" data-faixas='[[0,"Marque o que acontece na sua empresa hoje."],[1,"Há espaço para ganhar sem aumentar a verba. Vale uma auditoria da conta."],[3,"A sua verba está trabalhando no escuro. Antes de investir mais, é hora de medir e arrumar o caminho até a venda."]]'>
+      <label><input type="checkbox"> Não sei quanto custa cada venda que vem do anúncio.</label>
+      <label><input type="checkbox"> O relatório que recebo mostra cliques e alcance, nunca vendas.</label>
+      <label><input type="checkbox"> Muita gente chama, pergunta o preço e some.</label>
+      <label><input type="checkbox"> Uso o botão "impulsionar" do Instagram.</label>
+      <label><input type="checkbox"> Uso o mesmo anúncio há mais de um mês.</label>
+      <label><input type="checkbox"> Não sei se o meu pixel está funcionando.</label>
+      <output aria-live="polite"></output>
+    </div>
+  </div>
   <div class="pq">
     <div>
       <h3>É para você se</h3>
@@ -211,7 +370,7 @@
     <div>
       <h3>Não é para você se</h3>
       <ul>
-        <li>Procura só "impulsionar post" para ganhar seguidores.</li>
+        <li>Procura só ganhar seguidores e curtidas.</li>
         <li>Não quer mexer no atendimento, só no anúncio.</li>
         <li>Espera resultado garantido em uma semana.</li>
         <li>Não pode manter uma verba mínima por pelo menos 3 meses.</li>
@@ -220,6 +379,7 @@
   </div>
 </div></section>
 
+<!-- ============ ARTIGOS ============ -->
 <section class="rel"><div class="w">
   <h2>Leia antes de investir</h2>
   <div class="grade">
@@ -229,22 +389,27 @@
   </div>
 </div></section>
 
+<!-- ============ FAQ ============ -->
 <section class="bloco"><div class="w faq-serv">
   <section class="faq" aria-labelledby="perguntas">
-    <h2 id="perguntas" class="bloco-h">Perguntas frequentes</h2>
-    <details><summary>Quanto preciso investir em anúncios por mês?</summary><p>Depende da meta de vendas, do ticket e da taxa de conversão do seu atendimento. No diagnóstico calculamos de trás para frente quantos contatos você precisa e quanto isso custa. É melhor começar com uma verba que você consegue manter por 3 meses do que com um valor alto por 2 semanas.</p></details>
-    <details><summary>A verba dos anúncios está inclusa no valor do serviço?</summary><p>Não. A verba é paga direto ao Meta e ao Google, no seu cartão ou boleto, na sua conta de anúncios. O serviço cobre estratégia, gestão das campanhas, criativos, rastreamento e acompanhamento.</p></details>
-    <details><summary>Em quanto tempo aparecem resultados?</summary><p>Os primeiros contatos chegam nos primeiros dias. As campanhas costumam precisar de algumas semanas de dados para estabilizar o custo, e o primeiro relatório de custo por venda fecha em 30 dias.</p></details>
-    <details><summary>Vocês atendem fora de Natal/RN?</summary><p>Sim. As campanhas podem atingir qualquer região do Brasil, e o acompanhamento é feito online. Em Natal/RN as reuniões também podem ser presenciais.</p></details>
-    <details><summary>Preciso ter site para anunciar?</summary><p>Não necessariamente. Muitas campanhas levam direto para o WhatsApp. Quando faz sentido ter uma página de venda, a equipe da Chama Cine cria.</p></details>
-    <details><summary>A conta de anúncios fica no meu nome?</summary><p>Sim. A conta, o pixel, as páginas e os dados são da sua empresa. Nós trabalhamos com acesso de parceiro, que você pode retirar quando quiser.</p></details>
+    <span class="olho">Perguntas frequentes</span>
+    <h2 id="perguntas">O que me perguntam <em>antes de contratar.</em></h2>
+    <details><summary>Por que contratar uma consultora comercial para fazer o meu tráfego?</summary><p>Porque o anúncio é só o começo da venda. Eu sou certificada Meta e Google Ads e, além de operar as campanhas, tenho 15 anos organizando vendas. Isso me deixa ajustar a campanha e o atendimento ao mesmo tempo, que é onde o custo por venda realmente cai.</p></details>
+    <details><summary>Quanto preciso investir em anúncios por mês?</summary><p>A verba sai da sua meta de vendas, do seu ticket e da taxa de conversão do atendimento. No diagnóstico fazemos essa conta juntos. É melhor uma verba que você mantém por 3 meses do que um valor alto por 2 semanas. Veja <a href="../blog/quanto-investir-em-trafego-pago/">a conta passo a passo</a>.</p></details>
+    <details><summary>A verba dos anúncios está inclusa no valor do serviço?</summary><p>Não. A verba é paga direto ao Meta e ao Google, na conta de anúncios da sua empresa. O serviço cobre estratégia, gestão das campanhas, rastreamento, criativos e acompanhamento.</p></details>
+    <details><summary>Por que o meu custo por mensagem está subindo?</summary><p>Os motivos mais comuns são criativo cansado (o mesmo anúncio rodando há semanas), público pequeno demais, muitas campanhas dividindo pouca verba e campanha otimizada para o sinal errado. Na auditoria da conta eu mostro qual é o seu caso.</p></details>
+    <details><summary>Preciso de pixel e API de conversões?</summary><p>Se você quer que a plataforma encontre compradores e não só curiosos, sim. Pixel e API de conversões, no Meta, e conversões otimizadas, no Google, devolvem para o algoritmo quem de fato comprou. Eu configuro e explico em linguagem simples.</p></details>
+    <details><summary>Em quanto tempo aparecem resultados?</summary><p>Os primeiros contatos chegam nos primeiros dias. As campanhas passam por uma fase de aprendizado e costumam estabilizar o custo em algumas semanas. O primeiro relatório de custo por venda fecha em 30 dias.</p></details>
+    <details><summary>A conta de anúncios fica no meu nome?</summary><p>Sempre. Conta, pixel, páginas e dados são da sua empresa. Eu trabalho com acesso de parceiro, que você pode retirar quando quiser.</p></details>
+    <details><summary>Vocês atendem fora de Natal/RN?</summary><p>Sim. As campanhas podem atingir qualquer região do Brasil e o acompanhamento é online. Em Natal/RN as reuniões também podem ser presenciais.</p></details>
   </section>
 </div></section>
 
+<!-- ============ CTA ============ -->
 <section class="bloco" style="padding-top:0"><div class="w">
-  <div class="cta-final largo">
-    <h2>Antes de aumentar a verba, descubra <em>onde a venda escapa.</em></h2>
-    <p>Conversa gratuita de 45 minutos, online ou presencial em Natal/RN. Você sai sabendo se o próximo real deve ir para o anúncio ou para o atendimento.</p>
+  <div class="cta-final">
+    <h2>Me mostre os seus anúncios. Eu te mostro <em>onde a venda está escapando.</em></h2>
+    <p>Conversa gratuita de 45 minutos, online ou presencial em Natal/RN. Se você já anuncia, eu olho a sua conta com você. Você sai sabendo se o próximo real deve ir para o anúncio ou para o atendimento.</p>
     <div class="acoes"><a class="btn ouro" href="../#agenda">Agendar diagnóstico grátis →</a><a class="btn linha" href="https://wa.me/5584974005115?text=Oi%20Danny!%20Vim%20pela%20p%C3%A1gina%20de%20tr%C3%A1fego%20pago." target="_blank" rel="noopener">Falar no WhatsApp</a></div>
   </div>
 </div></section>

@@ -198,7 +198,15 @@
           "name": "Qual é o investimento?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A conversa de diagnóstico é gratuita. O valor do projeto depende do tamanho da empresa e do que ela precisa (organização das vendas, inteligência artificial, sistema sob medida ou a combinação deles) e é apresentado depois do diagnóstico."
+            "text": "A conversa de diagnóstico é gratuita. O valor do projeto depende do tamanho da empresa e do que ela precisa (organização das vendas, inteligência artificial, sistema sob medida, tráfego pago ou a combinação deles) e é apresentado depois do diagnóstico."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Você também faz tráfego pago?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. Sou certificada Meta e Google Ads e faço a gestão das campanhas ligada ao atendimento e ao WhatsApp, medindo o custo de cada venda. Os vídeos e criativos são produzidos com a equipe da Chama Cine."
           }
         }
       ]
@@ -2179,6 +2187,62 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 560px) {
   .tradutor dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+/* ===== O que eu faço (3 frentes) ===== */
+.servicos-sec { padding-bottom: clamp(40px, 6vw, 72px); }
+.servicos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.servico { display: flex; flex-direction: column; gap: 10px; padding: 26px; border-radius: var(--radius-card); border: 1px solid var(--ln-forte); background: var(--branco-quente); color: var(--tinta); text-decoration: none; box-shadow: var(--shadow-ambient); transition: transform var(--dur-fast) var(--ease-imogen), border-color var(--dur-fast); }
+.servico:hover { transform: translateY(-3px); border-color: var(--ouro); }
+.servico small { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--azul); }
+.servico b { font: 500 24px/1.2 var(--serif); }
+.servico p { margin: 0; color: var(--suave); font-size: 15.5px; line-height: 1.6; flex: 1; }
+.servico span { font-weight: 600; font-size: 14.5px; color: var(--azul); }
+.servico span i { font-style: normal; }
+.servico.destaque-s { background: var(--navy); color: var(--gelo); border-color: var(--navy); }
+.servico.destaque-s small, .servico.destaque-s span { color: var(--ouro-claro); }
+.servico.destaque-s p { color: var(--suave-e); }
+@media (max-width: 900px) { .servicos { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Tecnologia: só o mostruário, em largura cheia ===== */
+.dev-grid.so-vitrine { grid-template-columns: minmax(0, 1fr); max-width: 880px; margin-inline: auto; }
+
+/* ===== Parceiros (faixa compacta dentro do Sobre) ===== */
+.parceiros-faixa { margin-top: clamp(36px, 5vw, 56px); padding-top: 28px; border-top: 1px solid var(--ln-forte); }
+.parceiros-faixa > p { margin: 0 0 14px; color: var(--suave); }
+.parceiros-faixa > p b { color: var(--tinta); }
+.parceiros-faixa ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.parceiros-faixa a { display: block; height: 100%; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--ln-forte); background: var(--branco-quente); text-decoration: none; color: var(--tinta); transition: border-color var(--dur-fast); }
+.parceiros-faixa a:hover { border-color: var(--ouro); }
+.parceiros-faixa a b { display: block; font: 500 18px/1.25 var(--serif); }
+.parceiros-faixa a span { display: block; font-size: 13.5px; color: var(--suave); margin-top: 2px; }
+@media (max-width: 760px) { .parceiros-faixa ul { grid-template-columns: minmax(0, 1fr); } }
+
+/* ===== Celular: blocos longos viram cards de arrastar para o lado ===== */
+.arraste { display: none; }
+@media (max-width: 700px) {
+  .cases, .oferta, .jornada, .mats, .edicoes, .servicos {
+    display: flex !important; gap: 14px; overflow-x: auto; overflow-y: visible;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch;
+    margin-inline: calc(-1 * var(--gl)) calc(-1 * var(--gr)); padding: 22px var(--gr) 10px var(--gl);
+    scroll-padding-inline: var(--gl); max-width: none; scrollbar-width: none;
+  }
+  .cases::-webkit-scrollbar, .oferta::-webkit-scrollbar, .jornada::-webkit-scrollbar,
+  .mats::-webkit-scrollbar, .edicoes::-webkit-scrollbar, .servicos::-webkit-scrollbar { display: none; }
+  .cases > *, .oferta > *, .jornada > *, .mats > *, .edicoes > *, .servicos > * {
+    flex: 0 0 84%; min-width: 0; scroll-snap-align: start; opacity: 1; transform: none;
+  }
+  .plano.foco, .plano.foco:hover, .plano:hover, .case:hover, .mat:hover, .edicao:hover, .servico:hover { transform: none; }
+  .edicoes { margin-top: 6px; margin-bottom: 0; }
+  /* jornada do cliente: cada etapa vira um card */
+  .jornada::before { display: none; }
+  .jp { display: flex; flex-direction: column; gap: 8px; padding: 18px; border: 1px solid var(--ln-forte); border-radius: var(--radius-card); background: #fff; }
+  .jp > *:not(.jp-n) { grid-column: auto; }
+  .jp-n { grid-row: auto; }
+  .arraste { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font-size: 13px; font-weight: 600; color: var(--suave); }
+  .arraste i { display: inline-flex; gap: 4px; margin-left: auto; font-style: normal; }
+  .arraste i b { width: 6px; height: 6px; border-radius: 50%; background: var(--ln-forte); transition: background var(--dur-fast), width var(--dur-fast); }
+  .arraste i b.on { width: 16px; border-radius: 4px; background: var(--ouro); }
+  .band.navy .arraste { color: var(--suave-e); }
+}
 </style>
 </head>
 <body>
@@ -2193,34 +2257,30 @@ button, input, select { font: inherit; color: inherit; }
       <img class="marca-s" src="assets/logo/danny-araujo-simbolo-negativo.svg" alt="" width="28" height="28" aria-hidden="true">
     </a>
     <nav class="menu" aria-label="Menu principal">
-      <a href="#resultados">Resultados</a>
-      <a href="#como-ajudo">Como ajudo</a>
+      <a href="#como-ajudo">Consultoria</a>
       <a href="#sistemas" class="destaque-dev">Tecnologia & IA</a>
-      <a href="#ferramentas">Teste grátis</a>
-      <a href="/faro/" class="livros" title="Faro: empresas, sócios e oportunidades na sua região">Faro</a>
+      <a href="/trafego-pago/">Tráfego pago</a>
+      <a href="#resultados">Resultados</a>
       <a href="#sobre">Sobre</a>
       <a href="/blog/">Artigos</a>
-      <a href="#contato">Dúvidas</a>
+      <a href="/faro/" class="livros" title="Faro: empresas, sócios e oportunidades na sua região">Faro</a>
       <a class="btn ouro" href="#agenda">Diagnóstico gratuito</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="gaveta">Menu</button>
     </nav>
   </header>
   <nav class="gaveta" id="gaveta" aria-label="Menu móvel">
+    <a href="#servicos">O que eu faço <span>00</span></a>
     <a href="#sinais">Teste de 30 segundos <span>01</span></a>
     <a href="#resultados">Resultados <span>02</span></a>
-    <a href="#como-ajudo">Como ajudo <span>03</span></a>
+    <a href="#como-ajudo">Consultoria comercial <span>03</span></a>
     <a href="#sistemas">Tecnologia & IA <span>04</span></a>
-    <a href="#metodo">Método <span>05</span></a>
+    <a href="/trafego-pago/">Tráfego pago <span>T</span></a>
+    <a href="#sobre">Sobre a Danny <span>05</span></a>
     <a href="#ferramentas">Diagnóstico grátis <span>06</span></a>
     <a href="#agenda">Agendar conversa <span>07</span></a>
-    <a href="/faro/">Faro · prospecção de empresas <span>F</span></a>
-    <a href="/trafego-pago/">Tráfego pago que vira venda <span>T</span></a>
-    <a href="#sobre">Sobre a Danny <span>08</span></a>
-    <a href="#parceiros">Parceiros <span>P</span></a>
-    <a href="#livros">Livros <span>09</span></a>
-    <a href="#materiais">Materiais <span>10</span></a>
-    <a href="/blog/">Artigos e guias <span>B</span></a>
+    <a href="#materiais">Materiais e artigos <span>08</span></a>
     <a href="#contato">Perguntas frequentes <span>?</span></a>
+    <a href="/faro/">Faro · prospecção de empresas <span>F</span></a>
   </nav>
 </div>
 
@@ -2259,14 +2319,21 @@ button, input, select { font: inherit; color: inherit; }
   </div>
 </section>
 
-<!-- ===================== FAIXA DE PILARES ===================== -->
-<div class="marquee" aria-hidden="true">
-  <div class="trilho">
-    <span><em>Diagnóstico</em> comercial</span><span><em>Criação</em> de sistemas online</span><span><em>Engenharia</em> de prompt</span><span>Funil de vendas</span><span>Agentes de IA</span><span><em>(Re)estruturação</em> de processos</span><span>Dashboards & KPIs</span><span>CRM sob medida</span><span><em>Engenharia</em> de conversão</span>
-    <span><em>Diagnóstico</em> comercial</span><span><em>Criação</em> de sistemas online</span><span><em>Engenharia</em> de prompt</span><span>Funil de vendas</span><span>Agentes de IA</span><span><em>(Re)estruturação</em> de processos</span><span>Dashboards & KPIs</span><span>CRM sob medida</span><span><em>Engenharia</em> de conversão</span>
+<!-- ===================== O QUE EU FAÇO ===================== -->
+<section class="band sec servicos-sec" id="servicos">
+  <div class="wrap">
+    <div class="sec-cab reveal">
+      <span class="eyebrow">O que eu faço</span>
+      <h2>Três frentes, um objetivo: <em>mais vendas todo mês.</em></h2>
+      <p class="lead">Você pode contratar uma frente só ou as três juntas. Em todas, o resultado é medido em venda, não em relatório.</p>
+    </div>
+    <div class="servicos">
+      <a class="servico reveal" href="#como-ajudo"><small>01 · Consultoria comercial</small><b>Organizar o jeito de vender</b><p>Atendimento, roteiro de conversa, retorno a quem não fechou e metas, implantados junto com o seu time.</p><span>Como funciona <i aria-hidden="true">→</i></span></a>
+      <a class="servico reveal" href="#sistemas"><small>02 · Sistemas e IA</small><b>Tecnologia que trabalha pelo time</b><p>Sistema de vendas próprio, painel de resultados e inteligência artificial no atendimento e nas propostas.</p><span>Ver exemplos <i aria-hidden="true">→</i></span></a>
+      <a class="servico destaque-s reveal" href="/trafego-pago/"><small>03 · Tráfego pago</small><b>Anúncio que vira venda</b><p>Meta Ads e Google Ads ligados ao seu WhatsApp e medidos pelo custo de cada venda. Certificada Meta e Google Ads.</p><span>Conhecer o serviço <i aria-hidden="true">→</i></span></a>
+    </div>
   </div>
-</div>
-
+</section>
 <!-- ===================== 1. SINAIS DE ALERTA ===================== -->
 <section class="band sec" id="sinais">
   <div class="wrap">
@@ -2471,18 +2538,7 @@ button, input, select { font: inherit; color: inherit; }
       </li>
     </ol>
 
-    <div class="dev-grid">
-      <div class="tradutor reveal">
-        <h3>Sem tecniquês</h3>
-        <p class="tradutor-lead">Termos que você vai ouvir no projeto, explicados de um jeito simples.</p>
-        <dl>
-          <div><dt>Sistema sob medida</dt><dd>Um programa feito para o jeito da sua empresa trabalhar, no lugar de planilhas soltas. Você não paga por funções que nunca vai usar.</dd></div>
-          <div><dt>CRM</dt><dd>O lugar onde ficam todos os seus clientes, conversas e propostas. Ninguém perde contato quando um vendedor sai.</dd></div>
-          <div><dt>Follow-up</dt><dd>Voltar a falar com quem ainda não comprou, no momento certo, sem depender da memória de ninguém.</dd></div>
-          <div><dt>Engenharia de prompt</dt><dd>Ensinar a inteligência artificial a falar e decidir como a sua empresa: com os seus preços, o seu tom e as suas regras.</dd></div>
-          <div><dt>Painel (dashboard)</dt><dd>Uma tela com os números que importam (vendas, meta, onde o cliente desiste), atualizada sozinha.</dd></div>
-        </dl>
-      </div>
+    <div class="dev-grid so-vitrine">
 
       <aside class="dev-showcase reveal" aria-label="Exemplos de ferramentas entregues">
         <div class="dev-win-bar">
@@ -2513,37 +2569,42 @@ button, input, select { font: inherit; color: inherit; }
   </div>
 </section>
 
-<!-- ===================== 5. MÉTODO & FUNIL ANTES / DEPOIS ===================== -->
-<section class="band navy sec" id="metodo">
-  <div class="wrap metodo-grid">
-    <div class="reveal">
-      <span class="eyebrow">05 · Método</span>
-      <h2 style="font:700 clamp(30px,4vw,50px)/1.08 var(--sans);letter-spacing:-.03em;margin-top:14px">De cada 100 interessados, <em style="font-family:var(--serif);font-weight:400;font-style:italic;color:var(--ouro-claro)">quantos compram?</em></h2>
-      <p style="margin-top:14px;color:var(--suave-e);font-size:16.5px;line-height:1.65;max-width:46ch">Toque em cada fase e veja o que muda quando cada etapa do atendimento ganha método e ferramenta.</p>
-      <ol class="fases" id="fases">
-        <li class="fase on" data-passo="0"><span class="m">01</span><div><small>Raio-x</small><h3>Medir onde o cliente desiste</h3><p>Com dados reais da sua empresa, não com achismo.</p></div></li>
-        <li class="fase" data-passo="0.35"><span class="m">02</span><div><small>Plano</small><h3>Desenhar o novo jeito de vender</h3><p>Quem atende, em quanto tempo, o que perguntar e quando voltar a falar.</p></div></li>
-        <li class="fase" data-passo="0.7"><span class="m">03</span><div><small>Implantação</small><h3>Colocar em prática com o time</h3><p>Ferramentas no ar, roteiros prontos e treinamento.</p></div></li>
-        <li class="fase" data-passo="1"><span class="m">04</span><div><small>Acompanhamento</small><h3>Medir toda semana</h3><p>Meta, vendas e ajustes antes do mês acabar.</p></div></li>
-      </ol>
+<!-- ===================== 8. SOBRE A DANNY ===================== -->
+<section class="band gelo sec" id="sobre">
+  <div class="wrap">
+    <div class="sec-cab reveal">
+      <span class="eyebrow">05 · Quem conduz o projeto</span>
+      <h2>Danielly Araújo, a <em>Danny.</em></h2>
+      <p class="lead">Uma pessoa que entende de vendas e de tecnologia. Você não precisa contratar uma consultoria e depois procurar quem construa as ferramentas.</p>
     </div>
-
-    <div class="funil-box reveal">
-      <div class="funil-topo">
-        <small>Simulação · De cada 100 interessados</small>
-        <div class="estado" role="group" aria-label="Alternar estado do funil">
-          <button type="button" id="bt-antes" class="on">Antes</button>
-          <button type="button" id="bt-depois">Depois</button>
+    <div class="sobre">
+      <figure class="retrato reveal">
+        <img src="assets/fotos/danny-sobre.jpg" alt="Danielly Araújo, a Danny, diretora comercial, consultora e desenvolvedora de sistemas" width="900" height="1489" loading="lazy" onerror="this.style.display='none';document.getElementById('canvas-sobre').style.display='block';">
+        <canvas id="canvas-sobre" width="540" height="650" style="display:none" aria-hidden="true"></canvas>
+        <figcaption class="leg"><span>Danny Araújo · Vendas & Tecnologia</span><span>Natal/RN</span></figcaption>
+      </figure>
+      <div class="bio reveal">
+        <p><strong>Há mais de 15 anos eu organizo vendas</strong> em empresas de saúde, energia, tecnologia e serviços, liderando times de até 150 pessoas. Vi de perto o que trava o crescimento: não é falta de esforço, é falta de método e de ferramenta.</p>
+        <p>Por isso juntei as duas coisas. Sou certificada em <strong>análise de dados pelo Google</strong> e em anúncios pelas duas maiores plataformas, <strong>Meta e Google Ads</strong>, o que me permite cuidar também do <a href="/trafego-pago/">tráfego pago</a> com foco em venda. Estudo Sistemas para Internet no IFRN e construo eu mesma os sistemas, painéis e assistentes de inteligência artificial que o processo precisa.</p>
+        <p>Hoje também sou <strong>Diretora Comercial da Chama Cine</strong>, produtora de audiovisual e performance. Quando o seu projeto precisa de vídeo, anúncios ou site, a equipe da Chama entra junto.</p>
+        <p>Sou pessoa com deficiência (PCD), moro em Natal/RN e escrevo a newsletter <strong>A Arquitetura do Acaso</strong>, sobre gestão e negócios para quem constrói sorte com método.</p>
+        <div class="bio-numeros">
+          <div><b>+15</b><span>anos organizando vendas</span></div>
+          <div><b>150</b><span>pessoas no maior time que liderei</span></div>
+          <div><b>2 em 1</b><span>estratégia de vendas e tecnologia</span></div>
+          <div><b>Meta + Google</b><span>certificada em anúncios nas duas plataformas</span></div>
         </div>
+        <a class="btn ouro" href="#agenda" style="margin-top:22px"><span>Conversar com a Danny</span><span class="seta" aria-hidden="true">→</span></a>
       </div>
-      <div class="etapas-f" id="funil"></div>
-      <div class="funil-res">
-        <p>Vendas fechadas a cada 100 interessados</p>
-        <div class="ganho-badge"><strong id="f-vendas">4</strong><span id="f-mult">cenário atual</span></div>
-      </div>
-      <p class="funil-nota">Exemplo ilustrativo de como o funil muda quando cada etapa ganha processo e suporte de sistema. Não é a média de um cliente específico.</p>
     </div>
-  </div>
+    <div class="parceiros-faixa reveal" id="parceiros">
+      <p><b>Quando o projeto pede mais,</b> trabalho junto com parceiros de confiança:</p>
+      <ul>
+        <li><a href="/trafego-pago/"><b>Chama Cine</b><span>Vídeo, anúncios e site · onde sou Diretora Comercial</span></a></li>
+        <li><a data-wa="Olá Danny! Quero falar sobre o projeto comercial com apoio contábil da Bernardo Consultoria." href="https://wa.me/5584974005115" target="_blank" rel="noopener"><b>Bernardo Consultoria</b><span>Contabilidade e regime de impostos</span></a></li>
+        <li><a data-wa="Olá Danny! Quero falar sobre o projeto comercial com apoio jurídico da Advocacia Ribeiro." href="https://wa.me/5584974005115" target="_blank" rel="noopener"><b>Advocacia Ribeiro</b><span>Contratos e LGPD</span></a></li>
+      </ul>
+    </div>  </div>
 </section>
 
 <!-- ===================== 6. DIAGNÓSTICO GRÁTIS ===================== -->
@@ -2702,146 +2763,11 @@ button, input, select { font: inherit; color: inherit; }
   </div>
 </section>
 
-<!-- ===================== 8. SOBRE A DANNY ===================== -->
-<section class="band gelo sec" id="sobre">
-  <div class="wrap">
-    <div class="sec-cab reveal">
-      <span class="eyebrow">08 · Quem conduz o projeto</span>
-      <h2>Danielly Araújo, a <em>Danny.</em></h2>
-      <p class="lead">Uma pessoa que entende de vendas e de tecnologia. Você não precisa contratar uma consultoria e depois procurar quem construa as ferramentas.</p>
-    </div>
-    <div class="sobre">
-      <figure class="retrato reveal">
-        <img src="assets/fotos/danny-sobre.jpg" alt="Danielly Araújo, a Danny, diretora comercial, consultora e desenvolvedora de sistemas" width="900" height="1489" loading="lazy" onerror="this.style.display='none';document.getElementById('canvas-sobre').style.display='block';">
-        <canvas id="canvas-sobre" width="540" height="650" style="display:none" aria-hidden="true"></canvas>
-        <figcaption class="leg"><span>Danny Araújo · Vendas & Tecnologia</span><span>Natal/RN</span></figcaption>
-      </figure>
-      <div class="bio reveal">
-        <p><strong>Há mais de 15 anos eu organizo vendas</strong> em empresas de saúde, energia, tecnologia e serviços, liderando times de até 150 pessoas. Vi de perto o que trava o crescimento: não é falta de esforço, é falta de método e de ferramenta.</p>
-        <p>Por isso juntei as duas coisas. Sou certificada em <strong>análise de dados pelo Google</strong> e em anúncios pelas duas maiores plataformas, <strong>Meta e Google Ads</strong>, o que me permite cuidar também do <a href="/trafego-pago/">tráfego pago</a> com foco em venda. Estudo Sistemas para Internet no IFRN e construo eu mesma os sistemas, painéis e assistentes de inteligência artificial que o processo precisa.</p>
-        <p>Hoje também sou <strong>Diretora Comercial da Chama Cine</strong>, produtora de audiovisual e performance. Quando o seu projeto precisa de vídeo, anúncios ou site, a equipe da Chama entra junto.</p>
-        <p>Sou pessoa com deficiência (PCD), moro em Natal/RN e escrevo a newsletter <strong>A Arquitetura do Acaso</strong>, sobre gestão e negócios para quem constrói sorte com método.</p>
-        <div class="bio-numeros">
-          <div><b>+15</b><span>anos organizando vendas</span></div>
-          <div><b>150</b><span>pessoas no maior time que liderei</span></div>
-          <div><b>2 em 1</b><span>estratégia de vendas e tecnologia</span></div>
-          <div><b>Meta + Google</b><span>certificada em anúncios nas duas plataformas</span></div>
-        </div>
-        <a class="btn ouro" href="#agenda" style="margin-top:22px"><span>Conversar com a Danny</span><span class="seta" aria-hidden="true">→</span></a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== PARCEIROS (CONTÁBIL & JURÍDICO) ===================== -->
-<section class="band gelo sec" id="parceiros">
-  <div class="wrap">
-    <div class="sec-cab reveal">
-      <span class="eyebrow">Quando o projeto pede mais</span>
-      <h2>Um time de confiança <em>ao redor</em> do seu crescimento.</h2>
-      <p class="lead">Vender mais traz novas necessidades: vídeo e anúncios, contratos, impostos. Você não precisa sair procurando. Trabalho junto com estes parceiros.</p>
-    </div>
-
-    <div class="parceiros-grid tres">
-      <article class="parceiro-card reveal">
-        <div class="parceiro-topo">
-          <span class="parceiro-badge">Vídeo, anúncios e site</span>
-          <div class="emblema-imogen" aria-hidden="true">CC</div>
-        </div>
-        <div>
-          <h3>Chama Cine</h3>
-          <div class="parceiro-handle">@chamacine · onde sou Diretora Comercial</div>
-        </div>
-        <p>Produtora de audiovisual e performance. Cuida de atrair as pessoas certas para que o processo de vendas tenha o que converter.</p>
-        <ul>
-          <li>Vídeos institucionais e para redes sociais</li>
-          <li>Anúncios pagos com foco em venda</li>
-          <li>Sites, páginas de venda e aplicativos</li>
-        </ul>
-        <div class="parceiro-acoes">
-          <a class="btn navy" href="/trafego-pago/"><span>Tráfego pago</span><span class="seta" aria-hidden="true">→</span></a>
-          <a class="btn navy" href="https://www.instagram.com/chamacine/" target="_blank" rel="noopener"><span>Ver @chamacine</span><span class="seta" aria-hidden="true">→</span></a>
-        </div>
-      </article>
-
-      <article class="parceiro-card reveal">
-        <div class="parceiro-topo">
-          <span class="parceiro-badge">Parceiro Contábil</span>
-          <div class="emblema-imogen" aria-hidden="true">BC</div>
-        </div>
-        <div>
-          <h3>Bernardo Consultoria</h3>
-          <div class="parceiro-handle">@bernardo_consultoria</div>
-        </div>
-        <p>Contabilidade que ajuda a decidir: impostos em dia, empresa no regime certo e clareza sobre quanto de fato sobra de cada venda.</p>
-        <ul>
-          <li>Contabilidade e escolha do regime de impostos</li>
-          <li>Abertura e regularização de empresa</li>
-          <li>Leitura de custos, margem e lucro</li>
-        </ul>
-        <div class="parceiro-acoes">
-          <a class="btn navy" href="https://www.instagram.com/bernardo_consultoria/" target="_blank" rel="noopener"><span>Ver @bernardo_consultoria</span><span class="seta" aria-hidden="true">→</span></a>
-          <a class="btn linha" data-wa="Olá Danny! Quero falar sobre o projeto comercial com apoio contábil da Bernardo Consultoria." href="https://wa.me/5584974005115" target="_blank" rel="noopener"><span>Consultar com a Danny</span></a>
-        </div>
-      </article>
-
-      <article class="parceiro-card reveal">
-        <div class="parceiro-topo">
-          <span class="parceiro-badge">Parceiro Jurídico</span>
-          <div class="emblema-imogen" aria-hidden="true">AR</div>
-        </div>
-        <div>
-          <h3>Advocacia Ribeiro</h3>
-          <div class="parceiro-handle">Consultoria Jurídica Parceira</div>
-        </div>
-        <p>Segurança jurídica para vender e crescer: contratos bem feitos e os dados dos seus clientes protegidos como a lei exige.</p>
-        <ul>
-          <li>Contratos, propostas e termos de serviço</li>
-          <li>Adequação à LGPD (dados dos clientes)</li>
-          <li>Proteção jurídica na expansão</li>
-        </ul>
-        <div class="parceiro-acoes">
-          <a class="btn navy" data-wa="Olá Danny! Quero falar sobre o projeto comercial com apoio jurídico da Advocacia Ribeiro." href="https://wa.me/5584974005115" target="_blank" rel="noopener"><span>Falar sobre apoio jurídico</span><span class="seta" aria-hidden="true">→</span></a>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== 9. LIVROS ===================== -->
-<section class="band sec" id="livros">
-  <div class="wrap">
-    <div class="sec-cab reveal">
-      <span class="eyebrow">09 · Livros</span>
-      <h2>Para ler fora do <em>expediente.</em></h2>
-    </div>
-    <article class="livro reveal" id="livro-destaque">
-      <div class="capa-livro">
-        <div class="vol" role="img" aria-label="Capa do livro A Arquitetura do Acaso">
-          <small>Sorte também tem projeto</small>
-          <b>A Arquitetura do <em>Acaso</em></b>
-          <span><img src="assets/logo/danny-araujo-assinatura-negativo.svg" alt="Danny Araujo" width="120" height="20" style="height:14px;width:auto"></span>
-        </div>
-      </div>
-      <div class="livro-txt">
-        <span class="selo-breve">Em breve</span>
-        <span class="fmt">Livro · projeto literário</span>
-        <h3>A Arquitetura do <em>Acaso</em></h3>
-        <p class="sub">Sorte também tem projeto</p>
-        <p class="desc">Gestão, negócios e growth para quem constrói sorte com método. Histórias reais de operação, liderança e vendas, com o que dá para aplicar na segunda-feira.</p>
-        <div>
-          <a class="btn navy" data-wa="Oi Danny! Quero ser avisada(o) do lançamento do livro A Arquitetura do Acaso." href="https://wa.me/5584974005115" target="_blank" rel="noopener"><span>Quero ser avisada(o) do lançamento</span><span class="seta" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </article>
-  </div>
-</section>
-
 <!-- ===================== 10. MATERIAIS, CONTEÚDO & FAQ ===================== -->
 <section class="band gelo sec" id="materiais">
   <div class="wrap">
     <div class="sec-cab reveal">
-      <span class="eyebrow">10 · Materiais e conteúdo</span>
+      <span class="eyebrow">08 · Materiais e conteúdo</span>
       <h2>Ferramentas práticas para a sua <em>liderança.</em></h2>
     </div>
 
@@ -2898,7 +2824,8 @@ button, input, select { font: inherit; color: inherit; }
       <details><summary>Você atende fora de Natal/RN?</summary><p>Sim. O atendimento é presencial em Natal/RN e híbrido ou remoto para empresas de todo o Brasil.</p></details>
       <details><summary>Como funciona o primeiro diagnóstico?</summary><p>É uma conversa gratuita e sem compromisso, de cerca de 45 minutos, para entender como a sua empresa vende hoje, onde as vendas estão escapando e se faz sentido trabalharmos juntos.</p></details>
       <details><summary>Preciso ter um CRM para começar?</summary><p>Não. Parte do trabalho é definir quais dados a operação precisa registrar e escolher — ou desenvolver sob medida — a ferramenta certa para o tamanho da empresa.</p></details>
-      <details><summary>Qual é o investimento?</summary><p>A conversa de diagnóstico é gratuita. O valor do projeto depende do tamanho da empresa e do que ela precisa (organização das vendas, inteligência artificial, sistema sob medida ou a combinação deles) e é apresentado depois do diagnóstico.</p></details>
+      <details><summary>Qual é o investimento?</summary><p>A conversa de diagnóstico é gratuita. O valor do projeto depende do tamanho da empresa e do que ela precisa (organização das vendas, inteligência artificial, sistema sob medida, tráfego pago ou a combinação deles) e é apresentado depois do diagnóstico.</p></details>
+      <details><summary>Você também faz tráfego pago?</summary><p>Sim. Sou certificada Meta e Google Ads e faço a gestão das campanhas ligada ao atendimento e ao WhatsApp, medindo o custo de cada venda. Os vídeos e criativos são produzidos com a equipe da Chama Cine. <a href="/trafego-pago/">Veja como funciona</a>.</p></details>
     </div>
     </div>
 
@@ -3236,6 +3163,7 @@ button, input, select { font: inherit; color: inherit; }
   });
   pintaDev('crm');
 
+  if ($('funil')) { // simulação do funil (seção Método); só roda se ela existir na página
   var etapas = [
     ['Chamaram', 100, 100],
     ['Foram atendidos', 55, 95],
@@ -3275,6 +3203,7 @@ button, input, select { font: inherit; color: inherit; }
       pintaFunil(parseFloat(f.getAttribute('data-passo')) || 0);
     });
   });
+  }
 
   var abas = document.querySelectorAll('[role="tab"]');
   abas.forEach(function (t) {
@@ -3725,6 +3654,36 @@ button, input, select { font: inherit; color: inherit; }
     if (/wa\.me/.test(a.href)) trackEvento('clique_whatsapp', { secao: sec });
     else if (/\.pdf$/i.test(href)) trackEvento('download_material', { arquivo: href });
     else if (href === '#agenda') trackEvento('intencao_agendar', { secao: sec });
+  });
+})();
+</script>
+<script>
+/* Celular: dica "arraste para o lado" com bolinhas de posição embaixo de cada carrossel */
+(function () {
+  document.querySelectorAll('.cases, .oferta, .jornada, .mats, .edicoes, .servicos').forEach(function (trilho) {
+    var dica = document.createElement('p');
+    dica.className = 'arraste';
+    dica.setAttribute('aria-hidden', 'true');
+    dica.innerHTML = '<span>Arraste para o lado →</span><i></i>';
+    trilho.insertAdjacentElement('afterend', dica);
+    var bolas = dica.querySelector('i');
+    function monta() {
+      var n = trilho.children.length;
+      dica.style.visibility = n > 1 ? '' : 'hidden';
+      bolas.innerHTML = new Array(n + 1).join('<b></b>');
+      marca();
+    }
+    function marca() {
+      var itens = trilho.children, perto = 0, menor = Infinity, base = trilho.getBoundingClientRect().left;
+      for (var i = 0; i < itens.length; i++) {
+        var d = Math.abs(itens[i].getBoundingClientRect().left - base);
+        if (d < menor) { menor = d; perto = i; }
+      }
+      bolas.querySelectorAll('b').forEach(function (b, i) { b.classList.toggle('on', i === perto); });
+    }
+    trilho.addEventListener('scroll', function () { window.requestAnimationFrame(marca); }, { passive: true });
+    if ('MutationObserver' in window) new MutationObserver(monta).observe(trilho, { childList: true });
+    monta();
   });
 })();
 </script>

@@ -2900,9 +2900,16 @@ button, input, select { font: inherit; color: inherit; }
     supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlYnZveGZlcmVubW5jdWRka2hzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzE4MjUsImV4cCI6MjExMTIwNzgyNX0.YINEQ9ZfuLhFg7ikOYjgvUng7bRfkPbomq1TUWIYfag',
     analytics: {
       ga4: '',
-      metaPixel: ''
+      metaPixel: '1285157880491546' // Pixel "Danny Araujo Site" (portfólio Danielly Araujo)
     }
   };
+
+  // Pixel da Meta: só carrega se o ID estiver preenchido acima
+  if (CONFIG.analytics.metaPixel && !window.fbq) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', CONFIG.analytics.metaPixel);
+    fbq('track', 'PageView');
+  }
 
   var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -3318,6 +3325,7 @@ button, input, select { font: inherit; color: inherit; }
     var codigo = novoCodigo();
     var link = linkPedido(codigo, msgFallback, lead.nome);
     trackEvento(evento, {});
+    try { if (window.fbq) fbq('track', 'Lead', { content_name: evento }); } catch (e) {}
     // Grava o lead (com o código) em segundo plano
     salvarNoSupabase(Object.assign({
       nome: lead.nome,

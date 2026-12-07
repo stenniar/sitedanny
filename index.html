@@ -2898,6 +2898,13 @@ button, input, select { font: inherit; color: inherit; }
     whatsappDiagnostico: '558499116711',
     supabaseUrl: 'https://lebvoxferenmncuddkhs.supabase.co/rest/v1/',
     supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxlYnZveGZlcmVubW5jdWRka2hzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU2MzE4MjUsImV4cCI6MjExMTIwNzgyNX0.YINEQ9ZfuLhFg7ikOYjgvUng7bRfkPbomq1TUWIYfag',
+    // Tenant do CRM que recebe os leads do site (Central Danny Araújo / CRM-DA).
+    // É o tenant raiz (slug danny-araujo). O site sempre registra neste tenant;
+    // se um dia o site passar a atender outro tenant, troque o ID aqui (e o
+    // slug na Edge Function processar-diagnostico). UUID conferido no Supabase
+    // em 07/12/2026. A chave anônima acima é pública por desenho (igual ao
+    // próprio CRM); nenhum segredo neste arquivo.
+    tenantId: 'd46d5209-6a16-4a4b-97d2-1f3d0d60e089',
     analytics: {
       ga4: '',
       metaPixel: '1285157880491546' // Pixel "Danny Araujo Site" (portfólio Danielly Araujo)
@@ -2964,6 +2971,49 @@ button, input, select { font: inherit; color: inherit; }
     })
       .then(function (r) { return r.json(); })
       .catch(function () { return { ok: false, motivo: 'erro_rede' }; });
+  }
+
+  // Data local de hoje (AAAA-MM-DD). toISOString() viraria o dia às 21h.
+  function hojeISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  // Insere o lead direto na tabela public.leads do CRM (PostgREST, chave anônima).
+  // A política temporária de INSERT anônimo do CRM exige tenant_id do tenant DA
+  // e origem começando por "site_" — por isso o tenant_id (CONFIG.tenantId) e a
+  // origem vão no corpo da linha. É a mesma forma que o próprio CRM insere
+  // (store.criar), sem depender da Edge Function processar-diagnostico.
+  // Retorna uma Promise que nunca rejeita: falha de rede ou do banco só vai para
+  // o console — o visitante nunca é bloqueado.
+  function inserirLeadCRM(linha) {
+    var base = supabaseBaseUrl();
+    if (!base || !CONFIG.supabaseAnonKey || !CONFIG.tenantId) {
+      try { console.warn('[crm] registro do lead ignorado: configuração incompleta'); } catch (e) {}
+      return Promise.resolve({ ok: false, motivo: 'config_pendente' });
+    }
+    return fetch(base + '/rest/v1/leads', {
+      method: 'POST',
+      keepalive: true,
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': CONFIG.supabaseAnonKey,
+        'Authorization': 'Bearer ' + CONFIG.supabaseAnonKey,
+        'Prefer': 'return=minimal'
+      },
+      body: JSON.stringify(linha)
+    })
+      .then(function (r) {
+        if (!r.ok) {
+          try { console.warn('[crm] registro do lead falhou: HTTP ' + r.status); } catch (e) {}
+          return { ok: false, motivo: 'http_' + r.status };
+        }
+        return { ok: true };
+      })
+      .catch(function (err) {
+        try { console.warn('[crm] registro do lead falhou (rede):', err); } catch (e) {}
+        return { ok: false, motivo: 'erro_rede' };
+      });
   }
 
   document.querySelectorAll('[data-wa]').forEach(function (a) {
@@ -3326,15 +3376,79 @@ button, input, select { font: inherit; color: inherit; }
     var link = linkPedido(codigo, msgFallback, lead.nome);
     trackEvento(evento, {});
     try { if (window.fbq) fbq('track', 'Lead', { content_name: evento }); } catch (e) {}
-    // Grava o lead (com o código) em segundo plano
-    salvarNoSupabase(Object.assign({
-      nome: lead.nome,
-      whatsapp: lead.whatsapp,
-      empresa: ($(prefixo + '-empresa') && $(prefixo + '-empresa').value.trim()) || null,
-      consentimento: true,
-      codigo: codigo,
-      pagina: location.href.split('#')[0]
-    }, payload));
+    // Grava o lead em segundo plano (nunca bloqueia o WhatsApp, que abre logo abaixo).
+    var empresaLead = ($(prefixo + '-empresa') && $(prefixo + '-empresa').value.trim()) || null;
+    if (payload.tipo === 'autodiagnostico') {
+      // Diagnóstico: inserção direta na tabela leads do CRM (sem depender da
+      // Edge Function). Mapeia os nomes do formulário para os nomes do CRM
+      // (nivel_maturidade -> nivel, criterios_ativos -> ativos, etc.).
+      var agora = new Date().toISOString();
+      inserirLeadCRM({
+        tenant_id: CONFIG.tenantId,
+        nome: lead.nome,
+        empresa: empresaLead,
+        whatsapp: lead.whatsapp,
+        consentimento: true,
+        origem: 'site_diagnostico',
+        etapa: 'novo',
+        proxima_acao: 'Responder em até 15 min',
+        proxima_data: hojeISO(),
+        whatsapp_enviado: false,
+        checklist: {},
+        dados: {
+          tipo: 'autodiagnostico',
+          pontuacao: payload.pontuacao,
+          nivel: payload.nivel_maturidade,
+          ativos: payload.criterios_ativos || [],
+          pendentes: payload.criterios_pendentes || [],
+          codigo: codigo,
+          origem_utm: ORIGEM || null
+        },
+        historico: [{ em: agora, tipo: 'site', texto: 'Lead pelo site (autodiagnostico): ' + payload.pontuacao + '/9 · ' + payload.nivel_maturidade }]
+      });
+    } else {
+      // Calculadora: a chave anônima só pode inserir, não atualizar — então os
+      // números vão para a Edge Function processar-diagnostico, que anexa os
+      // números ao lead existente (mesmo WhatsApp). Se a função falhar ou ainda
+      // não estiver publicada, registra os números como um lead próprio de
+      // origem site_calculadora, para nada se perder (o CRM mostra os números
+      // na ficha; a duplicidade se resolve quando a função estiver no ar).
+      salvarNoSupabase(Object.assign({
+        nome: lead.nome,
+        whatsapp: lead.whatsapp,
+        empresa: empresaLead,
+        consentimento: true,
+        codigo: codigo,
+        pagina: location.href.split('#')[0]
+      }, payload)).then(function (res) {
+        if (res && res.ok) return;
+        if (payload.tipo !== 'calculadora') return;
+        inserirLeadCRM({
+          tenant_id: CONFIG.tenantId,
+          nome: lead.nome,
+          empresa: empresaLead,
+          whatsapp: lead.whatsapp,
+          consentimento: true,
+          origem: 'site_calculadora',
+          etapa: 'novo',
+          proxima_acao: 'Responder em até 15 min',
+          proxima_data: hojeISO(),
+          whatsapp_enviado: false,
+          checklist: {},
+          dados: {
+            tipo: 'calculadora',
+            leads_mes: payload.leads_mes,
+            ticket_medio: payload.ticket_medio,
+            conversao_atual: payload.conversao_atual,
+            conversao_meta: payload.conversao_meta,
+            receita_mesa_ano: payload.receita_mesa_ano,
+            codigo: codigo,
+            origem_utm: ORIGEM || null
+          },
+          historico: [{ em: new Date().toISOString(), tipo: 'site', texto: 'Lead pelo site (calculadora): ' + payload.leads_mes + ' interessados/mês, ' + payload.conversao_atual + '% de fechamento' }]
+        });
+      });
+    }
     // Abre o WhatsApp já no clique (navegadores bloqueiam se for depois)
     var janela = null;
     try { janela = window.open(link, '_blank'); if (janela) janela.opener = null; } catch (err) {}

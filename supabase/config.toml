@@ -1,0 +1,19 @@
+# =====================================================================
+# Site dannyaraujo.com.br — Edge Functions (Supabase)
+# ---------------------------------------------------------------------
+# A função processar-diagnostico PRECISA ser pública (verify_jwt = false):
+# o site a chama do navegador com a chave anônima, e a função só escreve
+# leads no tenant DA (mesma exposição da política de INSERT anônimo do
+# CRM) — nunca lê outros tenants nem devolve dados de leads.
+# Sem este arquivo (ou sem o deploy com ele), o Supabase rejeita as
+# chamadas com 401 e a calculadora/agenda não registram nada.
+#
+# Deploy (uma vez, no computador da Danny, com o Supabase CLI logado):
+#   supabase link --project-ref lebvoxferenmncuddkhs
+#   supabase functions deploy processar-diagnostico
+# A service_role key já existe como segredo padrão da função; nenhum
+# segredo precisa ser configurado.
+# =====================================================================
+
+[functions.processar-diagnostico]
+verify_jwt = false

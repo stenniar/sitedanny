@@ -350,6 +350,7 @@ footer.rod { padding: 26px 0 40px; color: var(--suave); font-size: 13px; }
     <div class="abas-app">
       <button data-aba="resultados" class="on">Resultados</button>
       <button data-aba="lista">Meus leads <span id="n-lista"></span></button>
+      <button data-aba="credito" title="Raio-X de crédito: sinal de risco por CNPJ com bases públicas gratuitas">Crédito</button>
       <div class="esp" id="filtros-res">
         <label><input type="checkbox" id="f-tel"> com telefone</label>
         <label><input type="checkbox" id="f-semsite"> sem site</label>
@@ -633,6 +634,7 @@ function desenhar() {
   $('#n-lista').textContent = LISTA.length ? '(' + LISTA.length + ')' : '';
   $('#filtros-res').classList.toggle('hidden', ABA !== 'resultados' || !RES.length);
   if (ABA === 'lista') return desenharLista();
+  if (ABA === 'credito') { if (window.FaroCredito) FaroCredito.desenharAba($('#area')); else $('#area').innerHTML = '<p class="vazio">O Raio-X de crédito não carregou. Atualize a página.</p>'; return; }
   if (CARREGANDO && !RES.length) { $('#area').innerHTML = '<div class="carregando"><i></i>Procurando empresas...</div>'; return; }
   if (!ULTIMA) { $('#area').innerHTML = '<p class="vazio">Digite um segmento ou nome e a cidade, ou escolha uma das sugestões acima.</p>'; return; }
   var l = RES.slice();
@@ -909,6 +911,7 @@ function abrir(item) {
         (op.motivos.length ? '<ul class="motivos">' + op.motivos.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '<p class="vazio" style="padding:0">Nenhum sinal forte de oportunidade ainda.</p>') +
         (det ? '' : '<p class="vazio" style="padding:6px 0 0">A nota completa aparece depois da consulta.</p>') + '</div>' +
       (det ? diagnosticoHtml(item, det) : '') +
+      (det && window.FaroCredito ? FaroCredito.cardHtml(item, det) : '') +
       corpo + '</div></aside>';
 }
 function linha(k, v) { return v || v === 0 ? '<div><span>' + esc(k) + '</span><span>' + v + '</span></div>' : ''; }
@@ -1126,7 +1129,7 @@ function ativarModo(m) {
   $('#b-termo').placeholder = m === 'cnpj' ? 'Digite o CNPJ (só números ou com pontos)' : m === 'nome' ? 'Nome da empresa. Ex.: Padaria Pão Quente' : 'Ex.: clínica odontológica, imobiliária, academia';
   $('#b-local').classList.toggle('hidden', m === 'cnpj');
 }
-function achar(id) { return RES.find(function (x) { return String(x.id) === String(id); }) || (LISTA.find(function (l) { return l.chave === id; }) || { dados: {} }).dados.item; }
+function achar(id) { var ca = window.FaroCredito && FaroCredito.itemAba(); if (ca && String(ca.id) === String(id)) return ca; return RES.find(function (x) { return String(x.id) === String(id); }) || (LISTA.find(function (l) { return l.chave === id; }) || { dados: {} }).dados.item; }
 function csv() {
   var q = function (v) { v = v == null ? '' : String(v); return /[";\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   var cab = ['Nome (Google)', 'Nome fantasia', 'Razão social', 'CNPJ', 'Titular / sócios', 'Categoria', 'Atividade (Receita)', 'Porte', 'Regime', 'Abertura', 'Endereço', 'Telefones', 'WhatsApp provável', 'E-mails', 'Site', 'Instagram', 'Facebook', 'Nota Google', 'Avaliações', 'Oportunidade', 'Etapa', 'Com quem fala', 'Valor', 'Próximo passo', 'Data do próximo passo', 'Motivo da perda', 'Contatos registrados', 'Último contato', 'Anotação'];
@@ -1400,5 +1403,7 @@ function entrar() {
   });
 })();
 </script>
+<!-- Raio-X de crédito (aba Crédito + cartão na ficha da empresa) -->
+<script src="credito/raiox-credito.js?v=20261207b"></script>
 </body>
 </html>

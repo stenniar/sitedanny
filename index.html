@@ -5,7 +5,7 @@
 <meta name="business-profile-verification" content="yz9JMwtP52qD_fuZc6o8EGBEEXnSRQDs3pLb6E9DYDs">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Estratégia e processo comercial em Natal/RN | Danny Araújo</title>
-<meta name="description" content="Estratégia e processo comercial para empresas que já têm procura, em Natal/RN e todo o Brasil: funil, follow-up e número na mesa. Comece pelo teste dos 10 segundos.">
+<meta name="description" content="Estratégia e processo comercial para empresas que já têm procura, em Natal/RN e todo o Brasil: funil, follow-up e número na mesa. Comece pelo Raio-X do Atendimento.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://www.dannyaraujo.com.br/">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -30,7 +30,7 @@
 <meta property="og:image:alt" content="Danny Araújo, consultora comercial em Natal/RN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sua empresa tem procura. Eu faço essa procura virar venda | Danny Araújo">
-<meta name="twitter:description" content="Consultoria comercial com método, sistema próprio e inteligência artificial. Diagnóstico gratuito em 2 minutos.">
+<meta name="twitter:description" content="Consultoria comercial com método, sistema próprio e inteligência artificial. Raio-X do Atendimento em 48 horas.">
 <meta name="twitter:image" content="https://www.dannyaraujo.com.br/assets/og-image-2026.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,12 +43,12 @@
       "@type": "ProfessionalService",
       "@id": "https://www.dannyaraujo.com.br/#servico",
       "name": "Danny Araújo · Consultoria Comercial",
-      "description": "Consultoria comercial em Natal/RN e todo o Brasil: organização do processo de vendas, sistemas sob medida, painel de resultados e inteligência artificial aplicada a vendas. Diagnóstico gratuito.",
+      "description": "Consultoria comercial em Natal/RN e todo o Brasil: organização do processo de vendas, sistemas sob medida, painel de resultados e inteligência artificial aplicada a vendas. Raio-X do Atendimento em 48 horas.",
       "url": "https://www.dannyaraujo.com.br/",
       "image": "https://www.dannyaraujo.com.br/assets/og-image-2026.png",
       "logo": "https://www.dannyaraujo.com.br/assets/logo/danny-araujo-simbolo-cor.png",
       "telephone": "+55-84-97400-5115",
-      "priceRange": "Diagnóstico gratuito; projetos sob consulta",
+      "priceRange": "Projetos sob consulta",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Natal",
@@ -64,7 +64,7 @@
         "@type": "OfferCatalog",
         "name": "Serviços",
         "itemListElement": [
-          { "@type": "Offer", "price": "0", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Conversa de diagnóstico comercial (gratuita, 45 min)" } },
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Raio-X do Atendimento" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Diagnóstico comercial completo" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Organização do processo de vendas com o time" } },
           { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sistema de vendas e CRM sob medida" } },
@@ -183,7 +183,7 @@
           "name": "Como funciona o primeiro diagnóstico?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "É uma conversa gratuita e sem compromisso, de cerca de 45 minutos, para entender como a sua empresa vende hoje, onde as vendas estão escapando e se faz sentido trabalharmos juntos."
+            "text": "É a análise das conversas reais de WhatsApp da sua empresa, com a sua autorização, ou de um cliente oculto quando não há acesso. Em 48 horas você recebe tempo de primeira resposta, pedidos sem retorno e sem follow-up, onde a conversa morre, a estimativa do vazamento em pedidos por mês com a conta mostrada, os 3 vazamentos principais e um plano de correção de 14 dias. A apresentação é uma conversa curta de 20 minutos, depois da entrega."
           }
         },
         {
@@ -199,7 +199,7 @@
           "name": "Qual é o investimento?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A conversa inicial de 45 minutos é gratuita. Os valores estão na seção Investimento desta página: o Diagnóstico 360º custa R$ 497, abatidos integralmente no primeiro contrato; o Sprint de 14 dias custa R$ 1.997; a gestão mensal parte de R$ 2.497/mês e o serviço global, de R$ 3.997/mês, ambos com contrato mínimo de 90 dias. A verba de mídia é paga direto na plataforma. O valor final depende do escopo, e você sabe dele antes de assinar qualquer coisa."
+            "text": "Os valores estão na seção Investimento desta página: o Diagnóstico 360º custa R$ 497, abatidos integralmente no primeiro contrato; o Sprint de 14 dias custa R$ 1.997; a gestão mensal parte de R$ 2.497/mês e o serviço global, de R$ 3.997/mês, ambos com contrato mínimo de 90 dias. A verba de mídia é paga direto na plataforma. O valor final depende do escopo, e você sabe dele antes de assinar qualquer coisa."
           }
         },
         {
@@ -1569,6 +1569,8 @@ button, input, select { font: inherit; color: inherit; }
 /* ==========================================================================
    6. AGENDA DIRETA
    ========================================================================== */
+.raio-lista { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.raio-lista li { border-top: 1px solid var(--ln); padding-top: 12px; font-weight: 600; }
 .agenda { display: grid; grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); gap: clamp(24px, 3.5vw, 44px); align-items: start; }
 .ag-info {
   display: flex;
@@ -2265,20 +2267,20 @@ button, input, select { font: inherit; color: inherit; }
       <a href="#sobre">Sobre</a>
       <a href="/blog/">Artigos</a>
       <a href="/faro/" class="livros" title="Faro: empresas, sócios e oportunidades na sua região">Faro</a>
-      <a class="btn ouro" href="#agenda">Diagnóstico gratuito</a>
+      <a class="btn ouro" href="#raio-x">Pedir meu Raio-X do Atendimento</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="gaveta">Menu</button>
     </nav>
   </header>
   <nav class="gaveta" id="gaveta" aria-label="Menu móvel">
     <a href="#servicos">O que eu faço <span>00</span></a>
-    <a href="#sinais">Diagnóstico rápido <span>01</span></a>
+    <a href="#sinais">Sinais de alerta <span>01</span></a>
     <a href="#resultados">Resultados <span>02</span></a>
     <a href="#como-ajudo">Consultoria comercial <span>03</span></a>
     <a href="#sistemas">Tecnologia & IA <span>04</span></a>
     <a href="/trafego-pago/">Tráfego pago <span>T</span></a>
     <a href="#sobre">Sobre a Danny <span>05</span></a>
     <a href="#ferramentas">Autodiagnóstico <span>06</span></a>
-    <a href="#agenda">Agendar conversa <span>07</span></a>
+    <a href="#raio-x">Raio-X do Atendimento <span>07</span></a>
     <a href="#materiais">Materiais e artigos <span>08</span></a>
     <a href="#contato">Perguntas frequentes <span>?</span></a>
     <a href="/faro/">Faro · prospecção de empresas <span>F</span></a>
@@ -2295,8 +2297,8 @@ button, input, select { font: inherit; color: inherit; }
       <h1>Procura não é venda. Eu organizo o <em>caminho</em> <span class="azul">entre as duas.</span></h1>
       <p class="sub">Estratégia e processo comercial para empresas que já têm procura: recepção, funil, follow-up e número na mesa, com automação e IA trabalhando pelo time — não o contrário. Você para de depender de sorte, de planilha e de uma única pessoa boa de venda.</p>
       <div class="acoes">
-        <a class="btn ouro" href="https://wa.me/5584974005115"><span>Fazer o teste dos 10 segundos</span><span class="seta" aria-hidden="true">→</span></a>
-        <a class="btn linha" href="#sinais"><span>Diagnóstico rápido</span><span class="seta" aria-hidden="true">↓</span></a>
+        <a class="btn ouro" href="#raio-x"><span>Pedir meu Raio-X do Atendimento</span><span class="seta" aria-hidden="true">→</span></a>
+        <a class="btn linha" href="#sinais"><span>Ver os sinais de alerta</span><span class="seta" aria-hidden="true">↓</span></a>
       </div>
       <div class="prova-hero">
         <div class="prova-item"><small>Agenda · AmorSaúde Natal</small><b>6 → 40 <em>pacientes/dia</em></b></div>
@@ -2339,7 +2341,7 @@ button, input, select { font: inherit; color: inherit; }
 <section class="band sec" id="sinais">
   <div class="wrap">
     <div class="sec-cab reveal">
-      <span class="eyebrow">01 · Diagnóstico rápido</span>
+      <span class="eyebrow">01 · Sinais de alerta</span>
       <h2>Isso acontece na sua <em>empresa?</em></h2>
       <p class="lead">Toque em tudo o que você reconhece na sua rotina. Quanto mais sinais, mais dinheiro está ficando no caminho entre o interesse do cliente e a venda.</p>
     </div>
@@ -2354,7 +2356,7 @@ button, input, select { font: inherit; color: inherit; }
     <div class="veredito reveal" aria-live="polite">
       <div class="cont"><b id="s-cont">0</b><span> / 6</span></div>
       <p id="s-txt"><b>Cada sinal é uma venda que poderia ter acontecido. Toque nos que você reconhece.</b></p>
-      <a class="btn navy" href="#agenda"><span>Quero resolver isso</span><span class="seta" aria-hidden="true">→</span></a>
+      <a class="btn navy" href="#raio-x"><span>Pedir meu Raio-X do Atendimento</span><span class="seta" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>
@@ -2454,7 +2456,7 @@ button, input, select { font: inherit; color: inherit; }
           <li>Treinamento do time até o novo jeito virar rotina</li>
         </ul>
         <p class="ideal"><b>Você recebe:</b> um time que vende com método e ferramentas feitas para a sua empresa.</p>
-        <a class="btn ouro" href="#agenda"><span>Quero organizar minhas vendas</span><span class="seta" aria-hidden="true">→</span></a>
+        <a class="btn ouro" href="#raio-x"><span>Pedir meu Raio-X do Atendimento</span><span class="seta" aria-hidden="true">→</span></a>
       </article>
 
       <article class="plano reveal">
@@ -2607,7 +2609,7 @@ button, input, select { font: inherit; color: inherit; }
           <div><b>2 em 1</b><span>estratégia de vendas e tecnologia</span></div>
           <div><b>Meta + Google</b><span>certificada em anúncios nas duas plataformas</span></div>
         </div>
-        <a class="btn ouro" href="#agenda" style="margin-top:22px"><span>Conversar com a Danny</span><span class="seta" aria-hidden="true">→</span></a>
+        <a class="btn ouro" href="#raio-x" style="margin-top:22px"><span>Pedir meu Raio-X do Atendimento</span><span class="seta" aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="parceiros-faixa reveal" id="parceiros">
@@ -2720,57 +2722,65 @@ button, input, select { font: inherit; color: inherit; }
   </div>
 </section>
 
-<!-- ===================== 7. AGENDA DIRETA ===================== -->
-<section class="band sec" id="agenda">
+<!-- ===================== 7. RAIO-X DO ATENDIMENTO ===================== -->
+<section class="band sec" id="raio-x">
+  <span id="agenda" aria-hidden="true"></span>
   <div class="wrap">
     <div class="sec-cab reveal">
-      <span class="eyebrow">07 · Agenda</span>
-      <h2>Escolha um horário para a sua <em>conversa de diagnóstico.</em></h2>
-      <p class="lead">Gratuita e sem compromisso: 45 minutos, direto comigo. Você conta como a empresa vende hoje e sai com uma visão clara de onde está o maior problema e por onde começar, mesmo que decida não seguir comigo.</p>
+      <span class="eyebrow">07 · Raio-X do Atendimento</span>
+      <h2>Veja onde as vendas escapam, <em>com a conta mostrada.</em></h2>
+      <p class="lead">Análise das conversas reais de WhatsApp da sua empresa, com a sua autorização, ou de um cliente oculto quando não há acesso. Entrega em 48 horas, sem reunião longa antes: a apresentação é uma conversa curta de 20 minutos, depois da entrega.</p>
     </div>
     <div class="agenda">
       <div>
         <div class="ag-info">
-          <span>Sessão: <b>Conversa de diagnóstico</b></span>
-          <span>Duração: <b>45 min</b></span>
-          <span>Investimento: <b>gratuito</b></span>
-          <span>Formato: <b>Online ou presencial em Natal/RN</b></span>
-          <span>Horário de Brasília</span>
+          <span>Entrega: <b>48 horas</b></span>
+          <span>Base: <b>conversas reais ou cliente oculto</b></span>
+          <span>Apresentação: <b>conversa de 20 min após a entrega</b></span>
         </div>
-        <div class="agenda-card">
-          <div class="semana-nav">
-            <button type="button" id="sem-ant" aria-label="Semana anterior">←</button>
-            <strong id="sem-rot">Esta semana</strong>
-            <button type="button" id="sem-prox" aria-label="Próxima semana">→</button>
-          </div>
-          <div class="dias" id="dias"></div>
-        </div>
+        <ul class="raio-lista">
+          <li>Tempo de primeira resposta ao cliente</li>
+          <li>Pedidos sem retorno e sem follow-up</li>
+          <li>Onde a conversa morre, etapa por etapa</li>
+          <li>Estimativa do vazamento em pedidos por mês, com a conta mostrada</li>
+          <li>Os 3 vazamentos principais, em ordem de impacto</li>
+          <li>Plano de correção de 14 dias, com dono e ordem de execução</li>
+        </ul>
       </div>
 
       <form class="reserva" id="reserva" novalidate>
         <div class="com-quem">
           <img src="assets/fotos/danny-rosto.jpg" alt="" width="56" height="56" loading="lazy" onerror="this.style.display='none';document.getElementById('canvas-avatar').style.display='block';">
           <canvas id="canvas-avatar" width="112" height="112" style="display:none" aria-hidden="true"></canvas>
-          <p>Você conversa <b>direto com a Danny</b>, sem intermediários.</p>
+          <p>Você pede <b>direto para a Danny</b>, sem intermediários.</p>
         </div>
-        <h3>Horário escolhido</h3>
-        <p class="esc" id="esc">Selecione um horário na agenda</p>
+        <h3>Pedir meu Raio-X do Atendimento</h3>
+        <p class="esc" id="esc">Preencha para eu avaliar se a sua empresa tem procura suficiente para o Raio-X fazer sentido.</p>
         <label for="r-nome">Seu nome<input id="r-nome" name="nome" autocomplete="name" placeholder="Como posso te chamar?" required></label>
         <label for="r-whats">Seu WhatsApp<input id="r-whats" name="whatsapp" type="tel" autocomplete="tel" placeholder="(84) 9 9999-9999" required></label>
         <label for="r-empresa">Empresa<input id="r-empresa" name="empresa" autocomplete="organization" placeholder="Nome da sua empresa"></label>
-        <label for="r-desafio">Principal desafio hoje
-          <select id="r-desafio" name="desafio">
-            <option>Faturamento parado no mesmo patamar</option>
-            <option>Muita procura e pouca venda</option>
-            <option>Tudo depende de mim ou de um vendedor</option>
-            <option>Quero um sistema próprio no lugar das planilhas</option>
-            <option>Quero usar inteligência artificial no atendimento</option>
-            <option>Não sei meus números de venda</option>
-            <option>Quero montar o comercial do zero</option>
+        <label for="r-volume">Quantos interessados procuram a empresa por mês?
+          <select id="r-volume" name="volume">
+            <option>Menos de 30</option>
+            <option>De 30 a 100</option>
+            <option>De 100 a 300</option>
+            <option>Mais de 300</option>
+            <option>Não sei medir ainda</option>
           </select>
         </label>
-        <button class="btn ouro" type="submit" id="r-ok" disabled><span>Confirmar pelo WhatsApp</span><span class="seta" aria-hidden="true">→</span></button>
-        <p class="aviso" id="r-aviso">A reserva é registrada automaticamente e confirmada pela Danny no WhatsApp.</p>
+        <label for="r-desafio">Principal desafio hoje
+          <select id="r-desafio" name="desafio">
+            <option>Muita procura e pouca venda</option>
+            <option>Demora para responder no WhatsApp</option>
+            <option>Cliente pede preço e some</option>
+            <option>Ninguém faz follow-up</option>
+            <option>Tudo depende de mim ou de um vendedor</option>
+            <option>Não sei meus números de venda</option>
+          </select>
+        </label>
+        <label class="lead-consent"><input type="checkbox" id="r-consent" required><span>Aceito receber contato da Danny pelo WhatsApp sobre o Raio-X. Ao enviar, o seu WhatsApp abre com a mensagem pronta. <a href="politica-de-privacidade/" target="_blank" rel="noopener">Privacidade</a></span></label>
+        <button class="btn ouro" type="submit" id="r-ok" disabled><span>Pedir meu Raio-X do Atendimento</span><span class="seta" aria-hidden="true">→</span></button>
+        <p class="aviso" id="r-aviso">O pedido é registrado e a Danny confirma os próximos passos pelo WhatsApp.</p>
       </form>
     </div>
   </div>
@@ -2823,9 +2833,9 @@ button, input, select { font: inherit; color: inherit; }
     <div class="faq-layout">
     <div class="sec-cab reveal">
       <span class="eyebrow">Perguntas frequentes</span>
-      <h2>Antes de <em>agendar.</em></h2>
+      <h2>Antes de <em>pedir.</em></h2>
       <p class="lead">Toque na pergunta para ver a resposta. Não achou a sua? Pergunte direto no WhatsApp.</p>
-      <a class="btn linha" data-wa="Oi Danny! Tenho uma dúvida antes de agendar:" href="https://wa.me/5584974005115" target="_blank" rel="noopener" style="align-self:flex-start"><span>Fazer uma pergunta</span><span class="seta" aria-hidden="true">→</span></a>
+      <a class="btn linha" data-wa="Oi Danny! Tenho uma dúvida sobre o Raio-X do Atendimento:" href="https://wa.me/5584974005115" target="_blank" rel="noopener" style="align-self:flex-start"><span>Fazer uma pergunta</span><span class="seta" aria-hidden="true">→</span></a>
     </div>
     <div class="faq">
       <details><summary>Preciso entender de tecnologia ou de inteligência artificial?</summary><p>Não. Eu explico tudo em linguagem simples, construo as ferramentas e treino o seu time para usar. Você só precisa conhecer o seu negócio, e isso você já conhece.</p></details>
@@ -2835,9 +2845,9 @@ button, input, select { font: inherit; color: inherit; }
       <details><summary>O que é "organizar o processo de vendas"?</summary><p>É definir o caminho do cliente do primeiro contato até a compra: quem responde, em quanto tempo, que perguntas faz, como identifica quem tem perfil, quando volta a falar e como cada etapa é medida. Depois, colocar isso em prática com o time.</p></details>
       <details><summary>Para que tipo de empresa é indicada?</summary><p>Para empresas que já têm demanda e equipe comercial, mas sentem que o faturamento bateu em um teto. Não é para quem ainda não tem procura: primeiro a empresa precisa ser procurada; eu organizo o caminho entre a procura e a venda. Atendo operações B2B e B2C de saúde, serviços, energia, tecnologia e varejo.</p></details>
       <details><summary>Você atende fora de Natal/RN?</summary><p>Sim. O atendimento é presencial em Natal/RN e híbrido ou remoto para empresas de todo o Brasil.</p></details>
-      <details><summary>Como funciona o primeiro diagnóstico?</summary><p>É uma conversa gratuita e sem compromisso, de cerca de 45 minutos, para entender como a sua empresa vende hoje, onde as vendas estão escapando e se faz sentido trabalharmos juntos.</p></details>
+      <details><summary>Como funciona o Raio-X do Atendimento?</summary><p>É a análise das conversas reais de WhatsApp da sua empresa, com a sua autorização, ou de um cliente oculto quando não há acesso. Em 48 horas você recebe tempo de primeira resposta, pedidos sem retorno e sem follow-up, onde a conversa morre, a estimativa do vazamento em pedidos por mês com a conta mostrada, os 3 vazamentos principais e um plano de correção de 14 dias. A apresentação é uma conversa curta de 20 minutos, depois da entrega.</p></details>
       <details><summary>Preciso ter um CRM para começar?</summary><p>Não. Parte do trabalho é definir quais dados a operação precisa registrar e escolher — ou desenvolver sob medida — a ferramenta certa para o tamanho da empresa.</p></details>
-      <details><summary>Qual é o investimento?</summary><p>A conversa inicial de 45 minutos é gratuita. Os valores estão na seção Investimento desta página: o Diagnóstico 360º custa R$ 497, abatidos integralmente no primeiro contrato; o Sprint de 14 dias custa R$ 1.997; a gestão mensal parte de R$ 2.497/mês e o serviço global, de R$ 3.997/mês, ambos com contrato mínimo de 90 dias. A verba de mídia é paga direto na plataforma. O valor final depende do escopo, e você sabe dele antes de assinar qualquer coisa.</p></details>
+      <details><summary>Qual é o investimento?</summary><p>Os valores estão na seção Investimento desta página: o Diagnóstico 360º custa R$ 497, abatidos integralmente no primeiro contrato; o Sprint de 14 dias custa R$ 1.997; a gestão mensal parte de R$ 2.497/mês e o serviço global, de R$ 3.997/mês, ambos com contrato mínimo de 90 dias. A verba de mídia é paga direto na plataforma. O valor final depende do escopo, e você sabe dele antes de assinar qualquer coisa.</p></details>
       <details><summary>Você também faz tráfego pago?</summary><p>Sim. Sou certificada Meta e Google Ads e faço a gestão das campanhas ligada ao atendimento e ao WhatsApp, medindo o custo de cada venda. Os vídeos e criativos são produzidos com a equipe da Chama Cine. <a href="/trafego-pago/">Veja como funciona</a>.</p></details>
     </div>
     </div>
@@ -2845,10 +2855,9 @@ button, input, select { font: inherit; color: inherit; }
     <div class="final reveal">
       <div>
         <h2>Vamos projetar o seu <em>crescimento?</em></h2>
-        <p class="lead">Se clientes já procuram a sua empresa, o primeiro passo é uma conversa gratuita de 45 minutos para descobrir onde as vendas estão escapando.</p>
+        <p class="lead">Se clientes já procuram a sua empresa, o primeiro passo é o Raio-X do Atendimento: em 48 horas, você enxerga onde as vendas estão escapando e recebe o plano de correção de 14 dias.</p>
         <div class="acoes">
-          <a class="btn ouro" href="#agenda"><span>Agendar diagnóstico gratuito</span><span class="seta" aria-hidden="true">→</span></a>
-          <a class="btn linha" data-wa="Oi Danny! Vim pelo site e quero conversar sobre minha operação comercial e sistemas online." href="https://wa.me/5584974005115" target="_blank" rel="noopener"><span>Falar no WhatsApp</span><span class="seta" aria-hidden="true">→</span></a>
+          <a class="btn ouro" href="#raio-x"><span>Pedir meu Raio-X do Atendimento</span><span class="seta" aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="contatos">
@@ -2880,8 +2889,7 @@ button, input, select { font: inherit; color: inherit; }
 </footer>
 
 <div class="barra-mob">
-  <a class="btn ouro" href="#agenda">Diagnóstico gratuito</a>
-  <a class="btn linha" data-wa="Oi Danny! Vim pelo site e quero conversar sobre minha operação comercial e sistemas online." href="https://wa.me/5584974005115" target="_blank" rel="noopener" style="color:var(--gelo);border-color:rgba(237,241,242,.4)">WhatsApp</a>
+  <a class="btn ouro" href="#raio-x">Pedir meu Raio-X do Atendimento</a>
 </div>
 
 <!-- Modal dos Materiais -->
@@ -3365,7 +3373,7 @@ button, input, select { font: inherit; color: inherit; }
       '<span>Abri o seu WhatsApp com a mensagem pronta. <b>Toque em enviar</b> e ' + (CONFIG.whatsappDiagnostico ? 'o diagnóstico chega em seguida, nessa mesma conversa.' : 'eu te respondo com o diagnóstico nessa mesma conversa.') + '</span>' +
       '<div class="acoes-ok">' +
         '<a class="btn ouro" href="' + link + '" target="_blank" rel="noopener"><span>Abrir o WhatsApp de novo</span><span class="seta" aria-hidden="true">→</span></a>' +
-        '<a class="btn linha" href="#agenda"><span>Agendar conversa gratuita</span></a>' +
+        '<a class="btn linha" href="#raio-x"><span>Pedir meu Raio-X do Atendimento</span></a>' +
       '</div>' +
       '<small>Quer corrigir algo? <a href="#" data-refazer="' + prefixo + '">Voltar</a></small>';
     $(prefixo + '-form').hidden = true;
@@ -3518,179 +3526,55 @@ button, input, select { font: inherit; color: inherit; }
        ' por ano. Quero receber o plano.', 'calculadora_enviada');
   });
 
-  var porDia = {
-    1: ['09:00', '10:30', '14:30'],
-    2: ['09:00', '10:30', '14:30', '16:00'],
-    3: ['10:30', '14:30'],
-    4: ['09:00', '10:30', '14:30', '16:00'],
-    5: ['09:00', '10:30']
-  };
-  var bloqueados = ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'];
-  var DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
-  var MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-  function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  var limite = new Date(hoje); limite.setDate(limite.getDate() + 21);
-  var minimo = new Date(Date.now() + 24 * 3600e3);
-  function segunda(d) { var x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
-  var semIni = segunda(hoje), semZero = new Date(semIni), escolhido = null, elDias = $('dias');
-  // Horários livres vindos da função "agenda" do Supabase (Google Agenda + reservas + bloqueios).
-  // Enquanto não chegam, ou se a função estiver fora do ar, vale a grade padrão abaixo.
-  var livresServidor = null;
-
-  function slotsDe(d) {
-    if (livresServidor) return (livresServidor[iso(d)] || []).slice();
-    if (bloqueados.indexOf(iso(d)) > -1 || d < hoje || d > limite) return [];
-    return (porDia[d.getDay()] || []).filter(function (h) {
-      var chaveSlot = iso(d) + ' ' + h;
-      if (bloqueados.indexOf(chaveSlot) > -1) return false;
-      var p = h.split(':'), t = new Date(d);
-      t.setHours(+p[0], +p[1], 0, 0);
-      return t >= minimo;
-    });
-  }
-  function temVaga(ini) {
-    for (var i = 0; i < 7; i++) {
-      var d = new Date(ini); d.setDate(d.getDate() + i);
-      if (slotsDe(d).length) return true;
-    }
-    return false;
-  }
-  for (var k = 0; k < 6 && !temVaga(semIni); k++) semIni.setDate(semIni.getDate() + 7);
-
-  function desenhaAgenda() {
-    elDias.innerHTML = '';
-    var f = new Date(semIni); f.setDate(f.getDate() + 4);
-    $('sem-rot').textContent = semIni.getDate() + ' ' + MESES[semIni.getMonth()] + ' — ' + f.getDate() + ' ' + MESES[f.getMonth()];
-    for (var i = 0; i < 5; i++) {
-      var d = new Date(semIni); d.setDate(d.getDate() + i);
-      var col = document.createElement('div'); col.className = 'dia';
-      col.innerHTML = '<div class="d"><small>' + DIAS[d.getDay()] + '</small><b>' + String(d.getDate()).padStart(2, '0') + '</b></div>';
-      var s = slotsDe(d);
-      if (!s.length) {
-        var v = document.createElement('span'); v.className = 'vazio'; v.textContent = 'Sem horários'; col.appendChild(v);
-      }
-      s.forEach(function (h) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = h;
-        var chave = iso(d) + ' ' + h, rot = DIAS[d.getDay()] + ', ' + d.getDate() + ' ' + MESES[d.getMonth()] + ' às ' + h;
-        b.setAttribute('aria-pressed', escolhido && escolhido.chave === chave ? 'true' : 'false');
-        b.addEventListener('click', function () { escolhido = { chave: chave, rot: rot }; atualizaForm(); desenhaAgenda(); });
-        col.appendChild(b);
-      });
-      elDias.appendChild(col);
-    }
-    var prox = new Date(semIni); prox.setDate(prox.getDate() + 7);
-    $('sem-ant').disabled = semIni <= semZero;
-    $('sem-prox').disabled = prox > limite;
-  }
-  $('sem-ant').addEventListener('click', function () { semIni.setDate(semIni.getDate() - 7); desenhaAgenda(); });
-  $('sem-prox').addEventListener('click', function () { semIni.setDate(semIni.getDate() + 7); desenhaAgenda(); });
-
-  var baseUrl = supabaseBaseUrl();
-  function headersSupabase() {
-    return { 'Content-Type': 'application/json', 'apikey': CONFIG.supabaseAnonKey, 'Authorization': 'Bearer ' + CONFIG.supabaseAnonKey };
-  }
-  function carregaHorarios() {
-    if (!baseUrl || !CONFIG.supabaseAnonKey) return;
-    fetch(baseUrl + '/functions/v1/agenda', { headers: headersSupabase() })
-      .then(function (r) { if (!r.ok) throw new Error('agenda ' + r.status); return r.json(); })
-      .then(function (data) {
-        if (!data || !data.livres) return;
-        livresServidor = data.livres;
-        if (escolhido && slotsDe(new Date(escolhido.chave.slice(0, 10) + 'T12:00:00')).indexOf(escolhido.chave.slice(11)) < 0) {
-          escolhido = null;
-          atualizaForm();
-        }
-        semIni = segunda(hoje);
-        for (var k = 0; k < 6 && !temVaga(semIni); k++) semIni.setDate(semIni.getDate() + 7);
-        desenhaAgenda();
-      })
-      .catch(function () { /* sem a função, a agenda usa a grade padrão e a Danny confirma pelo WhatsApp */ });
-  }
-  function reservarHorario(dados) {
-    if (!baseUrl || !CONFIG.supabaseAnonKey) return Promise.resolve({ ok: false, status: 0 });
-    return fetch(baseUrl + '/functions/v1/agenda', { method: 'POST', headers: headersSupabase(), body: JSON.stringify(dados) })
-      .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: !!(r.ok && j.ok), status: r.status }; });
-      })
-      .catch(function () { return { ok: false, status: 0 }; });
-  }
-  function mostraConfirmacao(texto, link) {
-    $('r-aviso').textContent = texto;
-    var a = $('r-wa-link');
-    if (!a) {
-      a = document.createElement('a');
-      a.id = 'r-wa-link'; a.className = 'btn navy'; a.target = '_blank'; a.rel = 'noopener';
-      a.style.marginTop = '12px';
-      a.innerHTML = '<span>Confirmar pelo WhatsApp</span><span class="seta" aria-hidden="true">→</span>';
-      $('r-aviso').insertAdjacentElement('afterend', a);
-    }
-    a.href = link;
-  }
-  carregaHorarios();
-
-  var nome = $('r-nome'), whatsLead = $('r-whats'), ok = $('r-ok');
+  var nome = $('r-nome'), whatsLead = $('r-whats'), ok = $('r-ok'), consent = $('r-consent');
   function atualizaForm() {
-    $('esc').textContent = escolhido ? escolhido.rot : 'Selecione um horário na agenda';
-    ok.disabled = !(escolhido && nome.value.trim() && whatsLead.value.replace(/\D/g, '').length >= 8);
+    ok.disabled = !(nome.value.trim() && whatsLead.value.replace(/\D/g, '').length >= 8 && consent.checked);
   }
   nome.addEventListener('input', atualizaForm);
   whatsLead.addEventListener('input', atualizaForm);
+  consent.addEventListener('change', atualizaForm);
+  atualizaForm();
 
   $('reserva').addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!escolhido || !nome.value.trim()) { nome.focus(); return; }
+    if (!nome.value.trim()) { nome.focus(); return; }
     var waNum = whatsLead.value.replace(/\D/g, '');
     if (waNum.length < 8) { whatsLead.focus(); return; }
-
+    if (!consent.checked) { consent.focus(); return; }
     var emp = $('r-empresa').value.trim();
+    var volume = $('r-volume').value;
     var desafio = $('r-desafio').value;
     var msg = 'Oi Danny! Sou ' + nome.value.trim() + (emp ? ', da ' + emp : '') +
-      '. Quero reservar o Diagnóstico Comercial em ' + escolhido.rot +
-      ' (horário de Brasília). Principal desafio: ' + desafio + '.';
-
-    trackEvento('agendamento_solicitado', { horario: escolhido.chave, desafio: desafio });
-
-    salvarNoSupabase({
-      tipo: 'agendamento',
+      '. Quero pedir o Raio-X do Atendimento. Interessados por mês: ' + volume +
+      '. Principal desafio: ' + desafio + '.';
+    trackEvento('raio_x_solicitado', { volume: volume, desafio: desafio });
+    try { if (window.fbq) fbq('track', 'Lead', { content_name: 'raio_x_solicitado' }); } catch (err) {}
+    inserirLeadCRM({
+      tenant_id: CONFIG.tenantId,
       nome: nome.value.trim(),
       empresa: emp || null,
       whatsapp: waNum,
-      slot_chave: escolhido.chave,
-      horario_escolhido: escolhido.rot,
-      desafio_principal: desafio
+      consentimento: true,
+      origem: 'site_raio_x',
+      etapa: 'novo',
+      proxima_acao: 'Avaliar pedido de Raio-X e responder',
+      proxima_data: hojeISO(),
+      whatsapp_enviado: false,
+      checklist: {},
+      dados: {
+        tipo: 'raio-x-atendimento',
+        volume_interessados: volume,
+        desafio_principal: desafio,
+        origem_utm: ORIGEM || null
+      },
+      historico: [{ em: new Date().toISOString(), tipo: 'site', texto: 'Pedido de Raio-X do Atendimento pelo site: ' + volume + ' interessados/mês · ' + desafio }]
     });
-
-    var reserva = escolhido, linkWa = wa(msg);
-    ok.disabled = true;
-    $('r-aviso').textContent = 'Reservando o horário...';
-    reservarHorario({
-      slot_chave: reserva.chave,
-      nome: nome.value.trim(),
-      whatsapp: waNum,
-      empresa: emp || null,
-      desafio: desafio,
-      origem: ORIGEM || null
-    }).then(function (res) {
-      var dia = reserva.chave.slice(0, 10), hora = reserva.chave.slice(11);
-      if (res.ok) {
-        if (livresServidor && livresServidor[dia]) {
-          livresServidor[dia] = livresServidor[dia].filter(function (h) { return h !== hora; });
-        }
-        if (bloqueados.indexOf(reserva.chave) < 0) bloqueados.push(reserva.chave);
-        mostraConfirmacao('Horário reservado: ' + reserva.rot + '. Ele já está na agenda da Danny. Toque abaixo para confirmar pelo WhatsApp.', linkWa);
-      } else if (res.status === 409) {
-        $('r-aviso').textContent = 'Esse horário acabou de ser ocupado. Escolha outro, por favor.';
-        carregaHorarios();
-      } else {
-        mostraConfirmacao('Não consegui registrar o horário automaticamente. Envie a mensagem pelo WhatsApp e a Danny confirma.', linkWa);
-      }
-      escolhido = null;
-      atualizaForm();
-      desenhaAgenda();
-    });
+    var linkWa = wa(msg);
+    var janela = null;
+    try { janela = window.open(linkWa, '_blank'); if (janela) janela.opener = null; } catch (err) {}
+    $('r-aviso').innerHTML = 'Pedido registrado. Se o WhatsApp não abriu, <a href="' + linkWa + '" target="_blank" rel="noopener">toque aqui para enviar a mensagem</a>. A Danny confirma os próximos passos por lá.';
+    if (!janela && /Android|iPhone|iPad/i.test(navigator.userAgent)) location.href = linkWa;
   });
-  desenhaAgenda();
 
   var capa = document.querySelector('#livro-destaque .capa-livro'), vol = document.querySelector('#livro-destaque .vol');
   if (!calmo && capa && vol && window.matchMedia('(hover: hover)').matches) {
@@ -3788,7 +3672,7 @@ button, input, select { font: inherit; color: inherit; }
     var href = a.getAttribute('href') || '';
     if (/wa\.me/.test(a.href)) trackEvento('clique_whatsapp', { secao: sec });
     else if (/\.pdf$/i.test(href)) trackEvento('download_material', { arquivo: href });
-    else if (href === '#agenda') trackEvento('intencao_agendar', { secao: sec });
+    else if (href === '#raio-x') trackEvento('intencao_raio_x', { secao: sec });
   });
 })();
 </script>
